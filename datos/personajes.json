@@ -1,19 +1,128 @@
 {
   "presentador": {
-    "nombre": "El Presentador",
-    "imagenes": {}
+    "nombre": "Omar",
+    "imagenes": {
+      "neutral": "personajes/omar-neutral.webp",
+      "burlon": "personajes/omar-burlon.webp",
+      "sorprendido": "personajes/omar-sorprendido.webp",
+      "contento": "personajes/omar-contento.webp",
+      "nomelocreo": "personajes/omar-nomelocreo.webp"
+    }
   },
   "amigos": [
+    {
+      "id": "ivan",
+      "nombre": "Iván",
+      "activo": true,
+      "pendienteFicha": true,
+      "imagenes": {
+        "seguro": "personajes/ivan-seguro.webp",
+        "dudando": "personajes/ivan-dudando.webp",
+        "sinidea": "personajes/ivan-sinidea.webp",
+        "contento": "personajes/ivan-contento.webp",
+        "sorprendido": "personajes/ivan-sorprendido.webp"
+      },
+      "temas": {
+        "historia": "defiende",
+        "geografia": "defiende",
+        "ciencia": "defiende",
+        "matematicas": "defiende",
+        "lengua": "defiende",
+        "arte": "defiende",
+        "musica": "defiende",
+        "cine": "defiende",
+        "videojuegos": "defiende",
+        "futbol": "defiende",
+        "deportes": "defiende",
+        "internet": "defiende",
+        "comida": "defiende",
+        "tele": "defiende",
+        "bar": "defiende"
+      },
+      "frases": {
+        "seguro": [
+          "Quillo, la {letra}. Ni lo pienses.",
+          "Es la {letra}, primo. Fijo fijo."
+        ],
+        "dudando": [
+          "Ojú… yo tiraría por la {letra}, pero no te lo juro.",
+          "¿La {letra}? Me suena, pero poco, ¿eh?"
+        ],
+        "sinidea": [
+          "Illo, ni idea. ¿Por qué me llamas a mí?",
+          "Primo, de eso no sé ná de ná."
+        ]
+      }
+    },
+    {
+      "id": "ruben",
+      "nombre": "Rubén",
+      "activo": true,
+      "pendienteFicha": true,
+      "imagenes": {
+        "seguro": "personajes/ruben-seguro.webp",
+        "dudando": "personajes/ruben-dudando.webp",
+        "sinidea": "personajes/ruben-sinidea.webp",
+        "contento": "personajes/ruben-contento.webp",
+        "sorprendido": "personajes/ruben-sorprendido.webp"
+      },
+      "temas": {
+        "historia": "defiende",
+        "geografia": "defiende",
+        "ciencia": "defiende",
+        "matematicas": "defiende",
+        "lengua": "defiende",
+        "arte": "defiende",
+        "musica": "defiende",
+        "cine": "defiende",
+        "videojuegos": "defiende",
+        "futbol": "defiende",
+        "deportes": "defiende",
+        "internet": "defiende",
+        "comida": "defiende",
+        "tele": "defiende",
+        "bar": "defiende"
+      },
+      "frases": {
+        "seguro": [
+          "La {letra}, tío. Eso lo sé yo seguro.",
+          "Ponle la {letra} y no me des las gracias."
+        ],
+        "dudando": [
+          "Mmm… ¿la {letra}? Es que no lo tengo claro.",
+          "Diría la {letra}, pero me la estoy jugando."
+        ],
+        "sinidea": [
+          "Chacho, ni pajolera idea.",
+          "Eso no me lo preguntes a mí, que me pillas en blanco."
+        ]
+      }
+    },
     {
       "id": "curro",
       "nombre": "Curro",
       "activo": false,
       "provisional": true,
-      "temas": { "futbol": "domina", "deportes": "domina", "videojuegos": "defiende", "comida": "defiende", "bar": "defiende" },
+      "temas": {
+        "futbol": "domina",
+        "deportes": "domina",
+        "videojuegos": "defiende",
+        "comida": "defiende",
+        "bar": "defiende"
+      },
       "frases": {
-        "seguro": ["Quillo, es la {letra}, fijo. Me juego el pescaíto.", "La {letra}, primo. Eso lo sé yo con los ojos cerraos."],
-        "dudando": ["Ojú… yo diría la {letra}, pero no me hagas mucho caso.", "Mmm… ¿la {letra}? Es que me suena, pero poco."],
-        "sinidea": ["Primo, ni idea. ¿Tú me has llamado pa esto?", "Illo, de eso no sé ná. Pregúntame de fútbol."]
+        "seguro": [
+          "Quillo, es la {letra}, fijo. Me juego el pescaíto.",
+          "La {letra}, primo. Eso lo sé yo con los ojos cerraos."
+        ],
+        "dudando": [
+          "Ojú… yo diría la {letra}, pero no me hagas mucho caso.",
+          "Mmm… ¿la {letra}? Es que me suena, pero poco."
+        ],
+        "sinidea": [
+          "Primo, ni idea. ¿Tú me has llamado pa esto?",
+          "Illo, de eso no sé ná. Pregúntame de fútbol."
+        ]
       }
     },
     {
@@ -21,11 +130,26 @@
       "nombre": "Lola",
       "activo": false,
       "provisional": true,
-      "temas": { "lengua": "domina", "historia": "domina", "arte": "domina", "cine": "defiende", "geografia": "defiende" },
+      "temas": {
+        "lengua": "domina",
+        "historia": "domina",
+        "arte": "domina",
+        "cine": "defiende",
+        "geografia": "defiende"
+      },
       "frases": {
-        "seguro": ["Es la {letra}, miarma. Eso lo dimos en clase.", "La {letra}, sin duda. Apúntatelo."],
-        "dudando": ["Creo que la {letra}… pero no pongo la mano en el fuego.", "Ay, ¿la {letra}? Lo tengo en la punta de la lengua."],
-        "sinidea": ["Hijo, de eso no tengo ni idea. Suerte.", "Uf, eso no me lo preguntes a mí, que me pillas en blanco."]
+        "seguro": [
+          "Es la {letra}, miarma. Eso lo dimos en clase.",
+          "La {letra}, sin duda. Apúntatelo."
+        ],
+        "dudando": [
+          "Creo que la {letra}… pero no pongo la mano en el fuego.",
+          "Ay, ¿la {letra}? Lo tengo en la punta de la lengua."
+        ],
+        "sinidea": [
+          "Hijo, de eso no tengo ni idea. Suerte.",
+          "Uf, eso no me lo preguntes a mí, que me pillas en blanco."
+        ]
       }
     },
     {
@@ -33,11 +157,26 @@
       "nombre": "Manoli",
       "activo": false,
       "provisional": true,
-      "temas": { "tele": "domina", "musica": "domina", "comida": "domina", "internet": "defiende", "bar": "defiende" },
+      "temas": {
+        "tele": "domina",
+        "musica": "domina",
+        "comida": "domina",
+        "internet": "defiende",
+        "bar": "defiende"
+      },
       "frases": {
-        "seguro": ["¡La {letra}, chiquillo! Eso lo sabe tó el mundo.", "Es la {letra}, que lo vi yo en la tele."],
-        "dudando": ["Ay, pues… ¿la {letra}? Me parece, ¿eh?", "Yo tiraría por la {letra}, pero a lo mejor me equivoco."],
-        "sinidea": ["Cariño, ni idea. Llama a otro.", "¿Y yo qué sé, criatura? Si estoy haciendo la comida."]
+        "seguro": [
+          "¡La {letra}, chiquillo! Eso lo sabe tó el mundo.",
+          "Es la {letra}, que lo vi yo en la tele."
+        ],
+        "dudando": [
+          "Ay, pues… ¿la {letra}? Me parece, ¿eh?",
+          "Yo tiraría por la {letra}, pero a lo mejor me equivoco."
+        ],
+        "sinidea": [
+          "Cariño, ni idea. Llama a otro.",
+          "¿Y yo qué sé, criatura? Si estoy haciendo la comida."
+        ]
       }
     },
     {
@@ -45,11 +184,26 @@
       "nombre": "Juanlu",
       "activo": false,
       "provisional": true,
-      "temas": { "videojuegos": "domina", "internet": "domina", "ciencia": "domina", "matematicas": "defiende", "cine": "defiende" },
+      "temas": {
+        "videojuegos": "domina",
+        "internet": "domina",
+        "ciencia": "domina",
+        "matematicas": "defiende",
+        "cine": "defiende"
+      },
       "frases": {
-        "seguro": ["Es la {letra}, bro. Cien por cien.", "La {letra}. Lo he mirao mil veces, fiate."],
-        "dudando": ["Diría la {letra}, pero no lo tengo claro del todo.", "Mmm, ¿la {letra}? Un sesenta por ciento, como mucho."],
-        "sinidea": ["Ni idea, illo. Eso no sale en ningún juego.", "Puf, eso no lo sé. Llama a Lola."]
+        "seguro": [
+          "Es la {letra}, bro. Cien por cien.",
+          "La {letra}. Lo he mirao mil veces, fiate."
+        ],
+        "dudando": [
+          "Diría la {letra}, pero no lo tengo claro del todo.",
+          "Mmm, ¿la {letra}? Un sesenta por ciento, como mucho."
+        ],
+        "sinidea": [
+          "Ni idea, illo. Eso no sale en ningún juego.",
+          "Puf, eso no lo sé. Llama a Lola."
+        ]
       }
     }
   ]

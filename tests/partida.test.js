@@ -134,3 +134,21 @@ test('no se puede elegir una respuesta eliminada', () => {
   assert.equal(elegirRespuesta(p, mala), false);
   assert.equal(p.estado, 'jugando');
 });
+
+import { premioPorResultado, compararResultados } from '../js/partida.js';
+
+test('premioPorResultado aplica las mismas reglas que premioFinal', () => {
+  assert.equal(premioPorResultado(15, 'ganado'), 1000000);
+  assert.equal(premioPorResultado(7, 'plantado'), 4000);
+  assert.equal(premioPorResultado(0, 'plantado'), 0);
+  assert.equal(premioPorResultado(6, 'fallado'), 1000);
+  assert.equal(premioPorResultado(11, 'fallado'), 32000);
+  assert.equal(premioPorResultado(4, 'fallado'), 0);
+});
+
+test('compararResultados: más lejos gana; a igualdad, más premio; si no, empate', () => {
+  assert.equal(compararResultados({ aciertos: 9, premio: 1000 }, { aciertos: 7, premio: 4000 }), 1);
+  assert.equal(compararResultados({ aciertos: 5, premio: 1000 }, { aciertos: 7, premio: 1000 }), -1);
+  assert.equal(compararResultados({ aciertos: 7, premio: 4000 }, { aciertos: 7, premio: 1000 }), 1);
+  assert.equal(compararResultados({ aciertos: 7, premio: 1000 }, { aciertos: 7, premio: 1000 }), 0);
+});
