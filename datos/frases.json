@@ -1,0 +1,116 @@
+{
+  "inicioPartida": [
+    "¡Quillo, bienvenío! A ver si hoy te llevas una jartá de dinero o te vas pa casa con lo puesto.",
+    "Ozú, otro valiente. Siéntate, miarma, que esto empieza ya.",
+    "¿Preparao, {apodo}? Que aquí se viene a sufrir, ¿eh?",
+    "Bienvenío al concurso donde los listos se forran y los demás… pues hacen gracia.",
+    "Mira quién ha venío. {apodo}, ¿has desayunao? Porque te va a hacer falta.",
+    "Venga, {apodo}, que la gente está deseando verte columpiarte."
+  ],
+  "preguntaFacil": [
+    "Esta está chupá, pisha.",
+    "Esta te la sabes hasta dormío, venga.",
+    "Si fallas esta, me voy yo del plató.",
+    "Tranqui, que esta la sabe hasta mi abuela.",
+    "Calentando motores. Esta es de regalo, quillo.",
+    "Esta es pa ir cogiendo confianza. No me la líes."
+  ],
+  "preguntaMedia": [
+    "Échale cuenta a esta, que tiene su miga.",
+    "Ojú, esta ya pica un poquito…",
+    "Aquí ya empiezan a caer los valientes, ¿eh?",
+    "Esta es de las que separan a los fieras de los empanaos.",
+    "Ahora se ve quién ha estudiao y quién ha estao en el bar.",
+    "Esta ya no es de regalo, miarma."
+  ],
+  "preguntaDificil": [
+    "Ojú, ojú… esta es pa nota.",
+    "Aquí se ha columpiao gente mu lista, te lo digo yo.",
+    "Respira hondo, que esta tiene peligro.",
+    "Esta no la sabe ni el que la ha escrito, quillo.",
+    "Uf… esta pregunta me da hasta fatiga leerla.",
+    "Ahora sí que hay que tener arte. ¿Lo tienes o no lo tienes?"
+  ],
+  "tardar": [
+    "¿Tienes bulla o qué? Porque yo no, ¿eh?",
+    "Quillo, que se me está quedando fría la cerveza.",
+    "Me da fatiga verte pensar, de verdad.",
+    "¿Lo dejamos pa mañana o qué?",
+    "Venga, que no tenemos toda la noche, chiquillo.",
+    "¿Te echo una siesta mientras piensas?",
+    "Se te está quemando la neurona, se huele desde aquí.",
+    "Illo, que me está saliendo barba esperando."
+  ],
+  "cincuenta": [
+    "¿Ya tirando de comodín? Qué poca fe, illo.",
+    "Venga, te quito dos. Ahora no tienes excusa.",
+    "Cincuenta y cincuenta. Como tus notas: o aprobao o suspenso.",
+    "Ea, dos menos. Si fallas ahora, es que tiene delito.",
+    "Te lo he dejao a huevo, ¿eh? No me hagas quedar mal."
+  ],
+  "llamada": [
+    "A ver a quién llamas… que no sea tu primo el de siempre.",
+    "Llama, llama, que pa eso están los amigos.",
+    "Ojalá te coja el teléfono, que esa gente nunca contesta.",
+    "Venga, a ver si tu colega sabe más que tú, que no es difícil.",
+    "Marca, marca. Y reza, que es gratis."
+  ],
+  "publico": [
+    "El público sabe más que tú, eso está claro.",
+    "Vamos a preguntarle a la gente, que pa algo han pagao la entrada.",
+    "Público, ayudadle, que el chiquillo se ahoga.",
+    "A ver qué dice la peña… y que Dios reparta suerte.",
+    "Ojo, que el público a veces se columpia más que tú."
+  ],
+  "acierto": [
+    "¡Arsa! ¡Qué arte tienes!",
+    "Mira tú el fiera, quién lo diría.",
+    "Bueno, bueno… hasta un reloj parao acierta dos veces al día.",
+    "¡Olé! ¡Esto va pa'lante!",
+    "¡Toma ya! ¿Tú has estudiao o has tenío suerte?",
+    "Correcta. No te vengas arriba, que te conozco.",
+    "¡Eso es! Me estás dejando con la boca abierta, illo.",
+    "¡Ole, ole y ole! Esa cabecita sirve pa algo más que pa llevar gorra."
+  ],
+  "fallo": [
+    "Uy, uy, uy… ¡te has columpiao, quillo!",
+    "Ozú, qué malaje. Con lo bien que ibas.",
+    "Vaya tela marinera…",
+    "Ea, pa casa. No pasa ná, otro día será.",
+    "Me has dejao más tieso que la mojama.",
+    "¡Noooo! Si es que lo veía venir, miarma.",
+    "Esa respuesta me ha dolío hasta a mí."
+  ],
+  "plantarse": [
+    "¿Te plantas? Cobardica… pero listo, ¿eh?",
+    "Haces bien, que la siguiente era pa llorar.",
+    "Te vas con {premio}. Más vale pájaro en mano, que dicen.",
+    "Ea, el que se planta no se columpia. Bien jugao."
+  ],
+  "ultima": [
+    "Chacho, que estamos en la última. Esto es un sinvivir.",
+    "Un millón de euros, {apodo}. Un millón. Respira.",
+    "Última pregunta. Me tiemblan hasta las patillas.",
+    "Aquí se acaba todo, pa bien o pa mal. ¡Vamos!"
+  ],
+  "victoria": [
+    "¡ARSA! ¡UN MILLÓN! ¡Eres er mejó, illo!",
+    "¡No me lo puedo creer! ¡{apodo}, eres una máquina!",
+    "¡Millonario! Ahora invita a algo, ¿no?",
+    "¡Qué barbaridad, qué arte, qué de tó! ¡Enhorabuena!"
+  ],
+  "finalMalo": [
+    "Bueno… lo importante es participar. Eso dicen los que pierden.",
+    "Pa la próxima, menos TikTok y más libros, ¿eh?",
+    "No te vengas abajo, que peor lo hizo tu primo.",
+    "Te vas con lo que te vas. Que no es mucho, la verdad.",
+    "Ea, ya está. Mañana más y mejor, miarma."
+  ],
+  "finalBueno": [
+    "¡Olé tú! Eso es pa enseñárselo a los colegas.",
+    "Nada mal, {apodo}, nada mal. Me has sorprendío.",
+    "¡Te vas con {premio}! Eso ya es una jartá.",
+    "Tienes más arte que un tablao, chiquillo.",
+    "Muy bien jugao. Ahora a picar a los amigos."
+  ]
+}

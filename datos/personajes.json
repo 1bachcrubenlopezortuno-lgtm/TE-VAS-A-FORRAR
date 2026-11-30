@@ -1,0 +1,56 @@
+{
+  "presentador": {
+    "nombre": "El Presentador",
+    "imagenes": {}
+  },
+  "amigos": [
+    {
+      "id": "curro",
+      "nombre": "Curro",
+      "activo": false,
+      "provisional": true,
+      "temas": { "futbol": "domina", "deportes": "domina", "videojuegos": "defiende", "comida": "defiende", "bar": "defiende" },
+      "frases": {
+        "seguro": ["Quillo, es la {letra}, fijo. Me juego el pescaíto.", "La {letra}, primo. Eso lo sé yo con los ojos cerraos."],
+        "dudando": ["Ojú… yo diría la {letra}, pero no me hagas mucho caso.", "Mmm… ¿la {letra}? Es que me suena, pero poco."],
+        "sinidea": ["Primo, ni idea. ¿Tú me has llamado pa esto?", "Illo, de eso no sé ná. Pregúntame de fútbol."]
+      }
+    },
+    {
+      "id": "lola",
+      "nombre": "Lola",
+      "activo": false,
+      "provisional": true,
+      "temas": { "lengua": "domina", "historia": "domina", "arte": "domina", "cine": "defiende", "geografia": "defiende" },
+      "frases": {
+        "seguro": ["Es la {letra}, miarma. Eso lo dimos en clase.", "La {letra}, sin duda. Apúntatelo."],
+        "dudando": ["Creo que la {letra}… pero no pongo la mano en el fuego.", "Ay, ¿la {letra}? Lo tengo en la punta de la lengua."],
+        "sinidea": ["Hijo, de eso no tengo ni idea. Suerte.", "Uf, eso no me lo preguntes a mí, que me pillas en blanco."]
+      }
+    },
+    {
+      "id": "manoli",
+      "nombre": "Manoli",
+      "activo": false,
+      "provisional": true,
+      "temas": { "tele": "domina", "musica": "domina", "comida": "domina", "internet": "defiende", "bar": "defiende" },
+      "frases": {
+        "seguro": ["¡La {letra}, chiquillo! Eso lo sabe tó el mundo.", "Es la {letra}, que lo vi yo en la tele."],
+        "dudando": ["Ay, pues… ¿la {letra}? Me parece, ¿eh?", "Yo tiraría por la {letra}, pero a lo mejor me equivoco."],
+        "sinidea": ["Cariño, ni idea. Llama a otro.", "¿Y yo qué sé, criatura? Si estoy haciendo la comida."]
+      }
+    },
+    {
+      "id": "juanlu",
+      "nombre": "Juanlu",
+      "activo": false,
+      "provisional": true,
+      "temas": { "videojuegos": "domina", "internet": "domina", "ciencia": "domina", "matematicas": "defiende", "cine": "defiende" },
+      "frases": {
+        "seguro": ["Es la {letra}, bro. Cien por cien.", "La {letra}. Lo he mirao mil veces, fiate."],
+        "dudando": ["Diría la {letra}, pero no lo tengo claro del todo.", "Mmm, ¿la {letra}? Un sesenta por ciento, como mucho."],
+        "sinidea": ["Ni idea, illo. Eso no sale en ningún juego.", "Puf, eso no lo sé. Llama a Lola."]
+      }
+    }
+  ]
+}
