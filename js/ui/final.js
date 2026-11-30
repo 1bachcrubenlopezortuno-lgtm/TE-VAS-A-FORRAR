@@ -1,6 +1,7 @@
 // Pantalla final: premio, comparación con el reto, retar y compartir.
 import { aciertos as contarAciertos, premioFinal, premioPorResultado, compararResultados } from '../partida.js';
-import { enlaceReto } from '../reto.js';
+import { enlaceReto, textoComparacion } from '../reto.js';
+import { momentoFinal } from '../frases.js';
 import { dibujarTarjeta, tarjetaComoBlob } from '../tarjeta.js';
 import { euros } from '../formato.js';
 
@@ -38,14 +39,12 @@ export function mostrarFinal(p, deps) {
   if (reto) {
     const suyo = { aciertos: reto.aciertos, premio: premioPorResultado(reto.aciertos, reto.estado) };
     const r = compararResultados({ aciertos: n, premio }, suyo);
-    comp.textContent = r > 0 ? `¡Le has ganado a ${reto.apodo}! (${euros(suyo.premio)}). Ya tienes pa vacilarle.`
-      : r < 0 ? `${reto.apodo} te ha ganado con ${euros(suyo.premio)}. Toca revancha, illo.`
-        : `Empate con ${reto.apodo}. Ni pa ti ni pa mí.`;
+    comp.textContent = textoComparacion(r, reto.apodo, reto.aciertos);
   }
 
   const bueno = p.estado === 'ganado' || n >= 10;
   presentador.expresion(p.estado === 'ganado' ? 'nomelocreo' : bueno ? 'contento' : 'burlon');
-  const frase = presentador.decir(p.estado === 'ganado' ? 'victoria' : bueno ? 'finalBueno' : 'finalMalo', vars);
+  const frase = presentador.decir(momentoFinal(p.estado, n), vars);
 
   const resultadoReto = { apodo, aciertos: n, estado: p.estado, semilla: p.semilla, ids: p.preguntas.map((q) => q.id) };
   const base = `${location.origin}${location.pathname}`;

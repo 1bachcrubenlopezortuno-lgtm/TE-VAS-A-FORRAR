@@ -91,3 +91,13 @@ test('validarPersonajes detecta nivel de tema y tema inválidos y frases que fal
   assert.ok(validarPersonajes({ presentador: pres, amigos: [{ ...amigo, frases: { seguro: ['x'], dudando: [] } }] }).length > 0);
   assert.ok(validarPersonajes({ presentador: pres, amigos: [] }).length > 0);
 });
+
+import { momentoFinal } from '../js/frases.js';
+
+test('momentoFinal: plantarse usa sus propias frases', () => {
+  assert.equal(momentoFinal('ganado', 15), 'victoria');
+  assert.equal(momentoFinal('plantado', 7), 'plantarse');
+  assert.equal(momentoFinal('plantado', 12), 'plantarse');
+  assert.equal(momentoFinal('fallado', 11), 'finalBueno');
+  assert.equal(momentoFinal('fallado', 3), 'finalMalo');
+});

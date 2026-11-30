@@ -56,3 +56,14 @@ test('reto válido con ids inexistentes → buscarPorIds null (Review Focus 1)',
   const r = decodificarReto(codificarReto(base));
   assert.equal(buscarPorIds(banco, r.ids), null);
 });
+
+import { textoComparacion } from '../js/reto.js';
+
+test('textoComparacion habla de aciertos del rival, no de su dinero', () => {
+  const pierde = textoComparacion(-1, 'Iván', 9);
+  assert.match(pierde, /Iván/);
+  assert.match(pierde, /9 aciertos/);
+  assert.doesNotMatch(pierde, /€/);
+  assert.match(textoComparacion(1, 'Iván', 1), /1 acierto\b/);
+  assert.match(textoComparacion(0, 'Iván', 7), /Empate/);
+});

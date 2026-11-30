@@ -19,3 +19,10 @@ export function momentoPregunta(nivel) {
   if (nivel <= 10) return 'preguntaMedia';
   return 'preguntaDificil';
 }
+
+/** Momento de frases del presentador en la pantalla final. */
+export function momentoFinal(estado, aciertos) {
+  if (estado === 'ganado') return 'victoria';
+  if (estado === 'plantado') return 'plantarse';
+  return aciertos >= 10 ? 'finalBueno' : 'finalMalo';
+}

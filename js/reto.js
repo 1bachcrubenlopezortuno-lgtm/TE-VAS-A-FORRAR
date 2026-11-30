@@ -53,3 +53,11 @@ export function leerRetoDeHash(hash) {
   const m = /^#?reto=([A-Za-z0-9_-]+)$/.exec(hash || '');
   return m ? decodificarReto(m[1]) : null;
 }
+
+/** Texto de la comparación con quien te retó: r > 0 ganas, r < 0 pierdes, 0 empate. */
+export function textoComparacion(r, apodo, aciertos) {
+  const a = `${aciertos} ${aciertos === 1 ? 'acierto' : 'aciertos'}`;
+  if (r > 0) return `¡Le has ganado a ${apodo}, que se quedó en ${a}! Ya tienes pa vacilarle.`;
+  if (r < 0) return `${apodo} te ha ganado con ${a}. Toca revancha, illo.`;
+  return `Empate con ${apodo}: ${a} cada uno. Ni pa ti ni pa mí.`;
+}
