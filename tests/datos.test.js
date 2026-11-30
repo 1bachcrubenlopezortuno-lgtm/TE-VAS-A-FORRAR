@@ -20,7 +20,7 @@ test('ninguna frase usa la expresión vetada', () => {
 
 import { validarPreguntas } from '../js/validar.js';
 
-const MIN_POR_NIVEL = 26;
+const MIN_POR_NIVEL = 34;
 
 test('preguntas.json valida sin errores', () => {
   assert.deepEqual(validarPreguntas(leer('preguntas.json')), []);
