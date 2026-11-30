@@ -1,0 +1,121 @@
+# ¿Te Vas a Forrar?
+
+Concurso de preguntas gamberro para jugar desde el móvil o el ordenador: 15 preguntas, tres comodines, un presentador que se mete contigo y retos para picar a tus colegas con las mismas preguntas.
+
+Es una web estática (HTML, CSS y JavaScript sin frameworks): no necesita servidor propio ni base de datos.
+
+## Jugar en local
+
+Hace falta un servidor sencillo, porque el navegador no deja cargar los datos abriendo el `index.html` con doble clic. Desde la carpeta del proyecto:
+
+```powershell
+python -m http.server 8080
+```
+
+Y abre <http://localhost:8080>.
+
+## Pasar los tests
+
+Con Node 20 o superior:
+
+```powershell
+npm test
+```
+
+Los tests comprueban la lógica del juego y que los datos (preguntas, frases y personajes) están bien escritos. **Pásalos siempre después de editar los JSON.**
+
+## Añadir o cambiar preguntas
+
+Están en `datos/preguntas.json`. Cada pregunta tiene esta forma:
+
+```json
+{
+  "id": "geo051",
+  "tema": "geografia",
+  "nivel": 7,
+  "pregunta": "¿Cuál es el río más largo del mundo?",
+  "respuestas": ["Nilo", "Amazonas", "Yangtsé", "Misisipi"],
+  "correcta": 0,
+  "curiosidad": "Opcional: una frase que sale después de responder."
+}
+```
+
+- `id`: 3 letras del tema y 3 cifras (`his`, `geo`, `cie`, `mat`, `len`, `art`, `mus`, `cin`, `vid`, `fut`, `dep`, `int`, `com`, `tel`, `bar`). No se puede repetir, y **no cambies los ids existentes**: los enlaces de reto ya enviados los usan.
+- `tema`: uno de `historia`, `geografia`, `ciencia`, `matematicas`, `lengua`, `arte`, `musica`, `cine`, `videojuegos`, `futbol`, `deportes`, `internet`, `comida`, `tele`, `bar` (el «bar» es cultura general de barra).
+- `nivel`: de 1 (regalada) a 15 (para nota).
+- `correcta`: la posición de la buena dentro de `respuestas` (0, 1, 2 o 3). Da igual dónde la pongas: el juego baraja las respuestas.
+
+Para meter muchas de golpe puedes escribirlas en un `.txt`, una por línea:
+
+```
+nivel|tema|pregunta|CORRECTA|mala1|mala2|mala3|curiosidad
+```
+
+y añadirlas con:
+
+```powershell
+python herramientas/generar_preguntas.py mis-preguntas.txt datos/preguntas.json 1234
+```
+
+## Frases del presentador
+
+Están en `datos/frases.json`, agrupadas por momento (`acierto`, `fallo`, `tardar`, `plantarse`…). Puedes usar estos huecos:
+
+- `{apodo}`: el nombre del concursante.
+- `{premio}`: el premio en juego (o el que se lleva al plantarse).
+
+Cada momento necesita al menos 5 frases (3 en `plantarse`, `ultima` y `victoria`). El juego no repite una frase hasta haber dicho todas las de ese momento.
+
+## Amigos de la llamada
+
+Están en `datos/personajes.json`, dentro de `amigos`:
+
+- `activo`: solo salen en el juego los que tengan `true`. Pon `false` a quien no haya dado permiso para salir.
+- `temas`: para cada tema, `domina` (casi siempre acierta), `defiende` (acierta bastante) o `niidea` (a veces ni contesta). Los temas que no pongas cuentan como `niidea`.
+- `frases`: lo que dice según cómo vaya: `seguro`, `dudando` y `sinidea`. En las dos primeras usa `{letra}` para la respuesta que da (por ejemplo «Es la {letra}, fijo»).
+
+Si ningún amigo está activo, salen unos personajes provisionales dibujados.
+
+## Imágenes de los personajes
+
+Van en la carpeta `personajes/`, en WebP, con el nombre `<id>-<expresión>.webp`:
+
+- Presentador: `omar-neutral`, `omar-burlon`, `omar-sorprendido`, `omar-contento`, `omar-nomelocreo`.
+- Cada amigo: `<id>-seguro`, `<id>-dudando`, `<id>-sinidea`, `<id>-contento`, `<id>-sorprendido`.
+
+Si falta una imagen, el juego usa otra expresión del mismo personaje o un dibujo provisional.
+
+Para recortar las hojas de expresiones originales (PNG en la carpeta `imagenes/`, que no se sube al repositorio):
+
+```powershell
+python herramientas/recortar_personajes.py
+```
+
+### Prompt para generar personajes
+
+Una hoja de expresiones por personaje, con fondo blanco liso:
+
+> Character expression sheet, comic pop art style, bold thick black outlines, flat vibrant colors, halftone dot shading, retro 60s comic book look. Same character shown 5 times in a grid, upper body only, facing slightly toward the viewer, consistent face, hair and clothes in every pose. Plain white background, no text, no speech bubbles. Character: [DESCRIPCIÓN]. Expressions: 1) neutral friendly smile, 2) mocking smirk with one eyebrow raised, 3) shocked with mouth wide open, 4) laughing out loud, 5) facepalm in disbelief.
+
+Para los amigos, las expresiones son: 1) confident thumbs up, 2) doubtful scratching head, 3) clueless shrugging.
+
+## Publicar en GitHub Pages
+
+1. Crea un repositorio en GitHub (puede ser público o privado con un plan que permita Pages).
+2. Sube el proyecto a la rama `main`:
+
+   ```powershell
+   git remote add origin https://github.com/TU_USUARIO/TU_REPO.git
+   ```
+
+   ```powershell
+   git push -u origin main
+   ```
+
+3. En el repositorio, ve a **Settings → Pages**.
+4. En **Build and deployment**, elige **Deploy from a branch**, la rama `main` y la carpeta `/ (root)`. Guarda.
+5. En un par de minutos tendrás el juego en `https://TU_USUARIO.github.io/TU_REPO/`. Ese es el enlace para tus amigos.
+
+Antes de publicar, ten en cuenta que todo lo que esté en el repositorio será público: revisa las imágenes y que todos los amigos con `activo: true` estén de acuerdo en salir.
+
+Los enlaces de reto llevan las preguntas en la parte de la dirección que va detrás de `#`, así que funcionan sin servidor.
