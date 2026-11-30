@@ -17,3 +17,41 @@ test('ninguna frase usa la expresión vetada', () => {
   const todo = JSON.stringify(leer('frases.json')) + JSON.stringify(leer('personajes.json'));
   assert.ok(!/cago/i.test(todo));
 });
+
+import { validarPreguntas } from '../js/validar.js';
+
+const MIN_POR_NIVEL = 10;
+
+test('preguntas.json valida sin errores', () => {
+  assert.deepEqual(validarPreguntas(leer('preguntas.json')), []);
+});
+
+test(`cada nivel tiene al menos ${MIN_POR_NIVEL} preguntas`, () => {
+  const p = leer('preguntas.json');
+  for (let n = 1; n <= 15; n++) {
+    const c = p.filter((q) => q.nivel === n).length;
+    assert.ok(c >= MIN_POR_NIVEL, `nivel ${n}: ${c}`);
+  }
+});
+
+test('cada nivel tiene al menos 4 temas distintos', () => {
+  const p = leer('preguntas.json');
+  for (let n = 1; n <= 15; n++) {
+    const t = new Set(p.filter((q) => q.nivel === n).map((q) => q.tema));
+    assert.ok(t.size >= 4, `nivel ${n}: ${t.size} temas`);
+  }
+});
+
+test('la respuesta correcta no cae siempre en la misma posición', () => {
+  const p = leer('preguntas.json');
+  for (let i = 0; i < 4; i++) {
+    const frac = p.filter((q) => q.correcta === i).length / p.length;
+    assert.ok(frac <= 0.4, `posición ${i}: ${frac}`);
+  }
+});
+
+test('no hay preguntas repetidas', () => {
+  const p = leer('preguntas.json');
+  const textos = p.map((q) => q.pregunta.trim().toLowerCase());
+  assert.equal(new Set(textos).size, textos.length);
+});
