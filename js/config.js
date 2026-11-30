@@ -1,0 +1,32 @@
+// Reglas del concurso. Cámbialas aquí sin tocar la lógica.
+
+/** Premio de cada pregunta (1.ª a 15.ª), en euros. */
+export const PREMIOS = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 250000, 500000, 1000000];
+
+/** Números de pregunta que son punto seguro. */
+export const SEGUROS = [5, 10];
+
+/** Tiempos en milisegundos. */
+export const TIEMPOS = { primeraTardanza: 15000, entreTardanzas: 15000, suspense: 1800 };
+
+/** Identificadores de tema (los usan preguntas y personajes). */
+export const TEMAS = ['historia', 'geografia', 'ciencia', 'matematicas', 'lengua', 'arte', 'musica', 'cine',
+  'videojuegos', 'futbol', 'deportes', 'internet', 'comida', 'tele', 'bar'];
+
+export const NOMBRES_TEMA = {
+  historia: 'Historia',
+  geografia: 'Geografía',
+  ciencia: 'Ciencia y naturaleza',
+  matematicas: 'Matemáticas',
+  lengua: 'Lengua y literatura',
+  arte: 'Arte',
+  musica: 'Música',
+  cine: 'Cine y series',
+  videojuegos: 'Videojuegos',
+  futbol: 'Fútbol',
+  deportes: 'Otros deportes',
+  internet: 'Internet y redes',
+  comida: 'Comida',
+  tele: 'Tele y famosos',
+  bar: 'Cultura general de bar',
+};
