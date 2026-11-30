@@ -1,0 +1,77 @@
+// Estado y reglas de una partida. Sin DOM.
+import { PREMIOS, SEGUROS } from './config.js';
+import { crearRng, barajar } from './aleatorio.js';
+
+/** Crea una partida con las 15 preguntas, barajando las respuestas según la semilla. */
+export function crearPartida(preguntas, semilla) {
+  const rng = crearRng(semilla);
+  const copias = preguntas.map((q) => {
+    const orden = barajar([0, 1, 2, 3], rng);
+    return {
+      ...q,
+      respuestas: orden.map((i) => q.respuestas[i]),
+      correcta: orden.indexOf(q.correcta),
+    };
+  });
+  return {
+    semilla,
+    preguntas: copias,
+    indice: 0,
+    estado: 'jugando',
+    comodines: { cincuenta: false, llamada: false, publico: false },
+    eliminadas: [],
+    elegida: null,
+  };
+}
+
+export function preguntaActual(p) {
+  return p.preguntas[p.indice];
+}
+
+/** Marca una respuesta. Devuelve false si no se puede (otra ya elegida, partida acabada o eliminada). */
+export function elegirRespuesta(p, i) {
+  if (p.estado !== 'jugando' || p.eliminadas.includes(i) || i < 0 || i > 3) return false;
+  p.elegida = i;
+  p.estado = 'revelando';
+  return true;
+}
+
+/** Resuelve la respuesta elegida. Devuelve { correcta } o null si no había nada que revelar. */
+export function revelar(p) {
+  if (p.estado !== 'revelando') return null;
+  const correcta = p.elegida === preguntaActual(p).correcta;
+  if (!correcta) {
+    p.estado = 'fallado';
+  } else if (p.indice === p.preguntas.length - 1) {
+    p.estado = 'ganado';
+  } else {
+    p.indice++;
+    p.estado = 'jugando';
+    p.eliminadas = [];
+    p.elegida = null;
+  }
+  return { correcta };
+}
+
+/** Se retira con lo ganado. Solo antes de responder y con al menos un acierto. */
+export function plantarse(p) {
+  if (p.estado !== 'jugando' || p.indice === 0) return false;
+  p.estado = 'plantado';
+  return true;
+}
+
+export function aciertos(p) {
+  return p.estado === 'ganado' ? p.preguntas.length : p.indice;
+}
+
+export function premioFinal(p) {
+  const n = aciertos(p);
+  if (p.estado === 'ganado') return PREMIOS[PREMIOS.length - 1];
+  if (p.estado === 'plantado') return n > 0 ? PREMIOS[n - 1] : 0;
+  const seguro = Math.max(0, ...SEGUROS.filter((s) => s <= n));
+  return seguro > 0 ? PREMIOS[seguro - 1] : 0;
+}
+
+export function premioEnJuego(p) {
+  return PREMIOS[p.indice];
+}
