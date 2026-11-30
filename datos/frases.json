@@ -5,7 +5,8 @@
     "¿Preparao, {apodo}? Que aquí se viene a sufrir, ¿eh?",
     "Bienvenío al concurso donde los listos se forran y los demás… pues hacen gracia.",
     "Mira quién ha venío. {apodo}, ¿has desayunao? Porque te va a hacer falta.",
-    "Venga, {apodo}, que la gente está deseando verte columpiarte."
+    "Venga, {apodo}, que la gente está deseando verte columpiarte.",
+    "Bismillah, empezamos. Y que conste que este concurso es feminista y antifascista, ¿eh, {apodo}?"
   ],
   "preguntaFacil": [
     "Esta está chupá, pisha.",
@@ -13,7 +14,9 @@
     "Si fallas esta, me voy yo del plató.",
     "Tranqui, que esta la sabe hasta mi abuela.",
     "Calentando motores. Esta es de regalo, quillo.",
-    "Esta es pa ir cogiendo confianza. No me la líes."
+    "Esta es pa ir cogiendo confianza. No me la líes.",
+    "Esta la sabe hasta Iván. Bueno… igual Iván no.",
+    "Yallah, que esta es facilita."
   ],
   "preguntaMedia": [
     "Échale cuenta a esta, que tiene su miga.",
@@ -21,7 +24,9 @@
     "Aquí ya empiezan a caer los valientes, ¿eh?",
     "Esta es de las que separan a los fieras de los empanaos.",
     "Ahora se ve quién ha estudiao y quién ha estao en el bar.",
-    "Esta ya no es de regalo, miarma."
+    "Esta ya no es de regalo, miarma.",
+    "Wallah que esta tiene trampa, {apodo}.",
+    "Si la educación pública tuviera más presupuesto, esta la sabrías seguro."
   ],
   "preguntaDificil": [
     "Ojú, ojú… esta es pa nota.",
@@ -39,7 +44,9 @@
     "Venga, que no tenemos toda la noche, chiquillo.",
     "¿Te echo una siesta mientras piensas?",
     "Se te está quemando la neurona, se huele desde aquí.",
-    "Illo, que me está saliendo barba esperando."
+    "Illo, que me está saliendo barba esperando.",
+    "Wallah que te estás durmiendo, {apodo}.",
+    "Yallah, yallah, que no tenemos toda la noche."
   ],
   "cincuenta": [
     "¿Ya tirando de comodín? Qué poca fe, illo.",
@@ -53,7 +60,8 @@
     "Llama, llama, que pa eso están los amigos.",
     "Ojalá te coja el teléfono, que esa gente nunca contesta.",
     "Venga, a ver si tu colega sabe más que tú, que no es difícil.",
-    "Marca, marca. Y reza, que es gratis."
+    "Marca, marca. Y reza, que es gratis.",
+    "¿A quién vas a llamar, a Iván? Pues apaga y vámonos."
   ],
   "publico": [
     "El público sabe más que tú, eso está claro.",
@@ -70,7 +78,9 @@
     "¡Toma ya! ¿Tú has estudiao o has tenío suerte?",
     "Correcta. No te vengas arriba, que te conozco.",
     "¡Eso es! Me estás dejando con la boca abierta, illo.",
-    "¡Ole, ole y ole! Esa cabecita sirve pa algo más que pa llevar gorra."
+    "¡Ole, ole y ole! Esa cabecita sirve pa algo más que pa llevar gorra.",
+    "¡Mashallah! Esa la sabías, {apodo}.",
+    "Bien, {apodo}. Eso es gracias a la educación pública, que no se te olvide."
   ],
   "fallo": [
     "Uy, uy, uy… ¡te has columpiao, quillo!",
@@ -79,7 +89,9 @@
     "Ea, pa casa. No pasa ná, otro día será.",
     "Me has dejao más tieso que la mojama.",
     "¡Noooo! Si es que lo veía venir, miarma.",
-    "Esa respuesta me ha dolío hasta a mí."
+    "Esa respuesta me ha dolío hasta a mí.",
+    "¡Facha! Eso solo lo falla un facha, {apodo}.",
+    "Wallah, qué fallo más feo. Eso lo falla Iván y lo entiendo, pero ¿tú?"
   ],
   "plantarse": [
     "¿Te plantas? Cobardica… pero listo, ¿eh?",
@@ -104,7 +116,8 @@
     "Pa la próxima, menos TikTok y más libros, ¿eh?",
     "No te vengas abajo, que peor lo hizo tu primo.",
     "Te vas con lo que te vas. Que no es mucho, la verdad.",
-    "Ea, ya está. Mañana más y mejor, miarma."
+    "Ea, ya está. Mañana más y mejor, miarma.",
+    "Te vas con {premio}. Y no llores, facha."
   ],
   "finalBueno": [
     "¡Olé tú! Eso es pa enseñárselo a los colegas.",

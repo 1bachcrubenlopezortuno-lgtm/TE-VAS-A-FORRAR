@@ -11,54 +11,9 @@
   },
   "amigos": [
     {
-      "id": "ivan",
-      "nombre": "Iván",
-      "activo": true,
-      "pendienteFicha": true,
-      "imagenes": {
-        "seguro": "personajes/ivan-seguro.webp",
-        "dudando": "personajes/ivan-dudando.webp",
-        "sinidea": "personajes/ivan-sinidea.webp",
-        "contento": "personajes/ivan-contento.webp",
-        "sorprendido": "personajes/ivan-sorprendido.webp"
-      },
-      "temas": {
-        "historia": "defiende",
-        "geografia": "defiende",
-        "ciencia": "defiende",
-        "matematicas": "defiende",
-        "lengua": "defiende",
-        "arte": "defiende",
-        "musica": "defiende",
-        "cine": "defiende",
-        "videojuegos": "defiende",
-        "futbol": "defiende",
-        "deportes": "defiende",
-        "internet": "defiende",
-        "comida": "defiende",
-        "tele": "defiende",
-        "bar": "defiende"
-      },
-      "frases": {
-        "seguro": [
-          "Quillo, la {letra}. Ni lo pienses.",
-          "Es la {letra}, primo. Fijo fijo."
-        ],
-        "dudando": [
-          "Ojú… yo tiraría por la {letra}, pero no te lo juro.",
-          "¿La {letra}? Me suena, pero poco, ¿eh?"
-        ],
-        "sinidea": [
-          "Illo, ni idea. ¿Por qué me llamas a mí?",
-          "Primo, de eso no sé ná de ná."
-        ]
-      }
-    },
-    {
       "id": "ruben",
       "nombre": "Rubén",
       "activo": true,
-      "pendienteFicha": true,
       "imagenes": {
         "seguro": "personajes/ruben-seguro.webp",
         "dudando": "personajes/ruben-dudando.webp",
@@ -69,32 +24,162 @@
       "temas": {
         "historia": "defiende",
         "geografia": "defiende",
-        "ciencia": "defiende",
-        "matematicas": "defiende",
-        "lengua": "defiende",
-        "arte": "defiende",
-        "musica": "defiende",
-        "cine": "defiende",
-        "videojuegos": "defiende",
-        "futbol": "defiende",
+        "ciencia": "domina",
+        "matematicas": "domina",
+        "lengua": "niidea",
+        "arte": "niidea",
+        "musica": "niidea",
+        "cine": "niidea",
+        "videojuegos": "domina",
+        "futbol": "domina",
         "deportes": "defiende",
-        "internet": "defiende",
-        "comida": "defiende",
-        "tele": "defiende",
-        "bar": "defiende"
+        "internet": "domina",
+        "comida": "niidea",
+        "tele": "niidea",
+        "bar": "niidea"
       },
       "frases": {
         "seguro": [
-          "La {letra}, tío. Eso lo sé yo seguro.",
-          "Ponle la {letra} y no me des las gracias."
+          "Por mi padre que es la {letra}, hermano.",
+          "Hermano, la {letra}. Por mi padre te lo digo.",
+          "Pon la {letra} y no me des las gracias, que esto me lo sé yo por Tango."
         ],
         "dudando": [
-          "Mmm… ¿la {letra}? Es que no lo tengo claro.",
-          "Diría la {letra}, pero me la estoy jugando."
+          "Illo, yo te diría que es la {letra}, pero vamos, no te fíes mucho.",
+          "Hermano, la {letra}… creo. No te fíes mucho, ¿eh?"
         ],
         "sinidea": [
-          "Chacho, ni pajolera idea.",
-          "Eso no me lo preguntes a mí, que me pillas en blanco."
+          "Bro, ¿cómo me vas a preguntar eso, cojones? Ni idea.",
+          "Hermano, ahí no te puedo ayudar. ¿Cómo me preguntas eso, cojones?"
+        ]
+      }
+    },
+    {
+      "id": "ivan",
+      "nombre": "Iván",
+      "activo": true,
+      "imagenes": {
+        "seguro": "personajes/ivan-seguro.webp",
+        "dudando": "personajes/ivan-dudando.webp",
+        "sinidea": "personajes/ivan-sinidea.webp",
+        "contento": "personajes/ivan-contento.webp",
+        "sorprendido": "personajes/ivan-sorprendido.webp"
+      },
+      "temas": {
+        "historia": "niidea",
+        "geografia": "niidea",
+        "ciencia": "niidea",
+        "matematicas": "niidea",
+        "lengua": "niidea",
+        "arte": "niidea",
+        "musica": "defiende",
+        "cine": "defiende",
+        "videojuegos": "defiende",
+        "futbol": "domina",
+        "deportes": "domina",
+        "internet": "niidea",
+        "comida": "niidea",
+        "tele": "defiende",
+        "bar": "niidea"
+      },
+      "frases": {
+        "seguro": [
+          "Illo, cabrón, tú pon la {letra}, que la tengo clarísima. Por mi awela te lo juro.",
+          "Cabeza, la {letra}. Por mi awela. ¡Viva er Betis!"
+        ],
+        "dudando": [
+          "Illo, yo qué sé… a mí me suena la {letra}, pero no me hagas mucho caso.",
+          "Picha, la {letra} me suena, pero no me hagas mucho caso, cojones."
+        ],
+        "sinidea": [
+          "Paf, cabrón, ahí me has matado. Pon la que te dé la gana.",
+          "Illo, cabeza, de eso no tengo ni idea. Elige tú, picha."
+        ]
+      }
+    },
+    {
+      "id": "alberto",
+      "nombre": "Alberto",
+      "activo": true,
+      "imagenes": {
+        "seguro": "personajes/alberto-seguro.webp",
+        "dudando": "personajes/alberto-dudando.webp",
+        "sinidea": "personajes/alberto-sinidea.webp",
+        "contento": "personajes/alberto-contento.webp",
+        "sorprendido": "personajes/alberto-sorprendido.webp"
+      },
+      "temas": {
+        "historia": "niidea",
+        "geografia": "niidea",
+        "ciencia": "defiende",
+        "matematicas": "niidea",
+        "lengua": "niidea",
+        "arte": "niidea",
+        "musica": "niidea",
+        "cine": "niidea",
+        "videojuegos": "domina",
+        "futbol": "niidea",
+        "deportes": "niidea",
+        "internet": "domina",
+        "comida": "niidea",
+        "tele": "niidea",
+        "bar": "niidea"
+      },
+      "frases": {
+        "seguro": [
+          "Bro, hazme caso, pon la {letra}.",
+          "Wallah que es la {letra}, bro. Hazme caso."
+        ],
+        "dudando": [
+          "Bismillah… la {letra}, bro. O eso, o me lo he inventado.",
+          "Bro, la {letra}, creo. Pero yo hoy he desayunado Monster, no me hagas caso."
+        ],
+        "sinidea": [
+          "¿A mí me vas a preguntar eso, que no sé ni lo que he comido hoy? Haber llamado al Sidahmed, que es un tío culto.",
+          "Bro, ni idea. Llama al Sidahmed, que es un tío culto."
+        ]
+      }
+    },
+    {
+      "id": "sidi",
+      "nombre": "Sidi",
+      "activo": true,
+      "imagenes": {
+        "seguro": "personajes/sidi-seguro.webp",
+        "dudando": "personajes/sidi-dudando.webp",
+        "sinidea": "personajes/sidi-sinidea.webp",
+        "contento": "personajes/sidi-contento.webp",
+        "sorprendido": "personajes/sidi-sorprendido.webp"
+      },
+      "temas": {
+        "historia": "niidea",
+        "geografia": "domina",
+        "ciencia": "domina",
+        "matematicas": "niidea",
+        "lengua": "niidea",
+        "arte": "niidea",
+        "musica": "niidea",
+        "cine": "defiende",
+        "videojuegos": "domina",
+        "futbol": "niidea",
+        "deportes": "domina",
+        "internet": "niidea",
+        "comida": "niidea",
+        "tele": "defiende",
+        "bar": "niidea"
+      },
+      "frases": {
+        "seguro": [
+          "Bismillah que es la {letra}.",
+          "Por mis muertos que es la {letra}, bismillah."
+        ],
+        "dudando": [
+          "Wallah que creo que es la {letra}, pero no estoy seguro, ¿eh?",
+          "Inshallah sea la {letra}… pero no estoy seguro, ¿eh?"
+        ],
+        "sinidea": [
+          "Estoy cooked, no sé cuál es.",
+          "Wallah que estoy cooked. Ni idea, hermano."
         ]
       }
     },

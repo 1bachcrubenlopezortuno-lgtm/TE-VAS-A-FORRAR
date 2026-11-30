@@ -13,6 +13,10 @@ HOJAS = {
                                    ((170, 516, 697, 1024), 'contento'), ((697, 516, 1350, 1024), 'sorprendido')]),
     'ruben': ('imagenes/ruben.png', [((0, 0, 512, 509), 'seguro'), ((512, 0, 1024, 509), 'dudando'), ((1024, 0, 1536, 509), 'sinidea'),
                                      ((170, 512, 697, 1024), 'contento'), ((697, 512, 1340, 1024), 'sorprendido')]),
+    'alberto': ('imagenes/alberto.png', [((0, 0, 372, 593), 'seguro'), ((418, 0, 836, 593), 'dudando'), ((836, 0, 1254, 593), 'sinidea'),
+                                         ((60, 615, 612, 1254), 'contento'), ((600, 615, 1254, 1254), 'sorprendido')]),
+    'sidi': ('imagenes/sidi.png', [((0, 0, 418, 615), 'seguro'), ((418, 0, 836, 615), 'dudando'), ((836, 0, 1254, 615), 'sinidea'),
+                                   ((20, 618, 600, 1254), 'contento'), ((600, 618, 1254, 1254), 'sorprendido')]),
 }
 
 
