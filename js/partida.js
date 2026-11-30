@@ -65,11 +65,22 @@ export function aciertos(p) {
 }
 
 export function premioFinal(p) {
-  const n = aciertos(p);
-  if (p.estado === 'ganado') return PREMIOS[PREMIOS.length - 1];
-  if (p.estado === 'plantado') return n > 0 ? PREMIOS[n - 1] : 0;
+  return premioPorResultado(aciertos(p), p.estado);
+}
+
+/** Premio según preguntas acertadas y cómo acabó la partida. */
+export function premioPorResultado(n, estado) {
+  if (estado === 'ganado') return PREMIOS[PREMIOS.length - 1];
+  if (estado === 'plantado') return n > 0 ? PREMIOS[n - 1] : 0;
   const seguro = Math.max(0, ...SEGUROS.filter((s) => s <= n));
   return seguro > 0 ? PREMIOS[seguro - 1] : 0;
+}
+
+/** 1 si `a` gana a `b`, -1 si pierde, 0 si empatan. Primero cuenta llegar más lejos; luego el premio. */
+export function compararResultados(a, b) {
+  if (a.aciertos !== b.aciertos) return a.aciertos > b.aciertos ? 1 : -1;
+  if (a.premio !== b.premio) return a.premio > b.premio ? 1 : -1;
+  return 0;
 }
 
 export function premioEnJuego(p) {

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>¿Te Vas a Forrar? · El concurso más gamberro</title>
+  <meta name="description" content="Concurso de preguntas con comodines, un presentador que se mete contigo y retos para picar a tus amigos.">
+  <meta name="theme-color" content="#ffd83d">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <button id="btn-silencio" class="btn-silencio" type="button" aria-pressed="false" aria-label="Silenciar sonido">🔊</button>
+
+  <main id="app">
+    <!-- INICIO -->
+    <section id="inicio" class="pantalla" aria-labelledby="logo-inicio">
+      <h1 id="logo-inicio" class="logo">¿Te Vas a <span>Forrar?</span></h1>
+      <div class="presentador" id="presentador-inicio"></div>
+      <div id="aviso-reto" class="aviso-reto" hidden></div>
+      <form id="form-inicio" class="tarjeta form-inicio">
+        <label for="apodo">¿Cómo te llamas, concursante?</label>
+        <input id="apodo" name="apodo" maxlength="20" autocomplete="nickname" placeholder="Tu apodo" required>
+        <p id="mejor" class="mejor" hidden></p>
+        <button class="btn btn-grande" type="submit">¡A jugar!</button>
+      </form>
+      <p id="error-datos" class="error-datos" role="alert" hidden></p>
+    </section>
+
+    <!-- JUEGO -->
+    <section id="juego" class="pantalla" hidden>
+      <header class="cabecera">
+        <span class="chip-logo">¿Te Vas a Forrar?</span>
+        <span id="chip-pregunta" class="chip"></span>
+        <button id="btn-escalera" class="chip chip-boton" type="button" aria-expanded="false" aria-controls="escalera">💶 Premios</button>
+      </header>
+
+      <div class="juego-cuerpo">
+        <div class="juego-principal">
+          <div class="comodines" role="group" aria-label="Comodines">
+            <button id="c-cincuenta" class="comodin" type="button" aria-label="Comodín cincuenta por ciento">50:50</button>
+            <button id="c-llamada" class="comodin" type="button" aria-label="Comodín llamada a un amigo">📞</button>
+            <button id="c-publico" class="comodin" type="button" aria-label="Comodín del público">👥</button>
+          </div>
+
+          <div class="presentador presentador-juego" id="presentador-juego"></div>
+
+          <div class="pregunta" id="pregunta" aria-live="polite"></div>
+          <div class="respuestas" id="respuestas"></div>
+
+          <div id="tras-respuesta" class="tras-respuesta" hidden>
+            <p id="curiosidad" class="curiosidad" hidden></p>
+            <button id="btn-siguiente" class="btn btn-grande" type="button">Siguiente</button>
+          </div>
+
+          <button id="btn-plantarse" class="btn btn-secundario" type="button">✋ Me planto</button>
+        </div>
+
+        <aside id="escalera" class="escalera" aria-label="Escalera de premios"></aside>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section id="final" class="pantalla" hidden>
+      <h1 class="logo logo-peque">¿Te Vas a <span>Forrar?</span></h1>
+      <div class="tarjeta resultado">
+        <p id="final-titulo" class="final-titulo"></p>
+        <p id="final-premio" class="final-premio"></p>
+        <p id="final-comparacion" class="final-comparacion" hidden></p>
+      </div>
+      <div class="presentador" id="presentador-final"></div>
+      <div class="acciones-final">
+        <button id="btn-retar" class="btn btn-grande" type="button">⚔️ Retar a un amigo</button>
+        <button id="btn-compartir" class="btn" type="button">📸 Compartir resultado</button>
+        <button id="btn-otra" class="btn btn-secundario" type="button">🔁 Jugar otra</button>
+      </div>
+      <p id="aviso-copiado" class="aviso-copiado" role="status" hidden></p>
+    </section>
+  </main>
+
+  <!-- Viñetas de comodines -->
+  <dialog id="vineta" class="vineta" aria-labelledby="vineta-titulo">
+    <h2 id="vineta-titulo" class="vineta-titulo"></h2>
+    <div id="vineta-cuerpo"></div>
+    <button id="vineta-cerrar" class="btn btn-secundario" type="button">Cerrar</button>
+  </dialog>
+
+  <div id="onomatopeya" class="onomatopeya" aria-hidden="true"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
