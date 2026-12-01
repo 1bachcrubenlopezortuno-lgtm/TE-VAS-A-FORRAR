@@ -45,7 +45,7 @@ test('estado inicial', () => {
   const p = crearPartida(falsas(), 1);
   assert.equal(p.indice, 0);
   assert.equal(p.estado, 'jugando');
-  assert.deepEqual(p.comodines, { cincuenta: false, llamada: false, publico: false });
+  assert.deepEqual(p.comodines, { cincuenta: false, llamada: false, publico: false, cambio: false });
   assert.deepEqual(p.eliminadas, []);
   assert.equal(p.elegida, null);
   assert.equal(premioEnJuego(p), 100);
@@ -151,4 +151,29 @@ test('compararResultados: más lejos gana; a igualdad, más premio; si no, empat
   assert.equal(compararResultados({ aciertos: 5, premio: 1000 }, { aciertos: 7, premio: 1000 }), -1);
   assert.equal(compararResultados({ aciertos: 7, premio: 4000 }, { aciertos: 7, premio: 1000 }), 1);
   assert.equal(compararResultados({ aciertos: 7, premio: 1000 }, { aciertos: 7, premio: 1000 }), 0);
+});
+
+import { cambiarPregunta } from '../js/partida.js';
+import { crearRng } from '../js/aleatorio.js';
+
+test('cambiarPregunta sustituye la actual, baraja y gasta el comodín', () => {
+  const p = crearPartida(falsas(), 5);
+  acertar(p);
+  p.eliminadas = [1, 2];
+  const nueva = { id: 'nue001', tema: 'cine', nivel: 2, pregunta: 'Nueva', respuestas: ['bien', 'm1', 'm2', 'm3'], correcta: 0 };
+  assert.equal(p.comodines.cambio, false);
+  assert.equal(cambiarPregunta(p, nueva, crearRng(3)), true);
+  const q = preguntaActual(p);
+  assert.equal(q.id, 'nue001');
+  assert.equal(q.respuestas[q.correcta], 'bien');
+  assert.deepEqual(p.eliminadas, []);
+  assert.equal(p.comodines.cambio, true);
+  assert.equal(p.indice, 1);
+  assert.equal(cambiarPregunta(p, nueva, crearRng(3)), false, 'solo una vez');
+});
+
+test('cambiarPregunta no vale tras responder', () => {
+  const p = crearPartida(falsas(), 5);
+  elegirRespuesta(p, 0);
+  assert.equal(cambiarPregunta(p, falsas()[3], crearRng(1)), false);
 });

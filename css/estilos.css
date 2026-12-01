@@ -95,6 +95,8 @@ button:focus-visible, input:focus-visible {
   outline-offset: 3px;
 }
 
+.btn-voz { right: 66px; }
+.btn-voz[aria-pressed="false"] { opacity: 0.5; text-decoration: line-through; }
 .btn-silencio {
   position: fixed;
   top: 10px;
@@ -378,6 +380,8 @@ button:focus-visible, input:focus-visible {
 .amigo-btn .avatar { width: 64px; height: 64px; }
 .amigo-btn strong { display: block; font-size: 1.15rem; }
 .llamada-amigo { margin-bottom: 14px; }
+.comentario-amigo .avatar { width: 64px; height: 64px; }
+.comentario-amigo .bocadillo { font-size: 0.98rem; }
 .llamada-amigo .avatar { width: 120px; height: 120px; }
 .timbrando { font-weight: 800; animation: timbre 0.4s steps(2) infinite; }
 @keyframes timbre { 50% { opacity: 0.3; } }

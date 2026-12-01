@@ -39,5 +39,8 @@ export function crearAlmacen(storage = storagePorDefecto()) {
 
     leerSilencio: () => leer('silencio') === '1',
     guardarSilencio: (b) => escribir('silencio', b ? '1' : '0'),
+
+    leerVoz: () => leer('voz') !== '0',
+    guardarVoz: (b) => escribir('voz', b ? '1' : '0'),
   };
 }

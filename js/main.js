@@ -8,6 +8,7 @@ import { leerRetoDeHash, recortarApodo } from './reto.js';
 import { validarPreguntas, validarTramos, validarFrases, validarPersonajes } from './validar.js';
 import { euros } from './formato.js';
 import { crearSonido } from './sonido.js';
+import { crearVoz } from './voz.js';
 import { crearPresentador } from './ui/presentador.js';
 import { precargar } from './ui/avatares.js';
 import { mostrar } from './ui/pantallas.js';
@@ -45,11 +46,13 @@ async function arrancar() {
 
   const almacen = crearAlmacen();
   const sonido = crearSonido(almacen);
+  const voz = crearVoz(almacen);
+  const hablar = { decir: (t) => { if (!sonido.silenciado()) voz.decir(t); } };
   const rngFrases = crearRng(semillaNueva());
   const frasero = crearFrasero(frases, rngFrases);
-  const presInicio = crearPresentador($('presentador-inicio'), personajes, frasero);
-  const presJuego = crearPresentador($('presentador-juego'), personajes, frasero);
-  const presFinal = crearPresentador($('presentador-final'), personajes, frasero);
+  const presInicio = crearPresentador($('presentador-inicio'), personajes, frasero, hablar);
+  const presJuego = crearPresentador($('presentador-juego'), personajes, frasero, hablar);
+  const presFinal = crearPresentador($('presentador-final'), personajes, frasero, hablar);
   precargar(personajes);
   prepararVinetas();
 
@@ -61,8 +64,19 @@ async function arrancar() {
     btnSil.setAttribute('aria-pressed', String(s));
     btnSil.setAttribute('aria-label', s ? 'Activar sonido' : 'Silenciar sonido');
   };
-  btnSil.onclick = () => { sonido.silenciar(!sonido.silenciado()); pintarSilencio(); };
+  btnSil.onclick = () => { sonido.silenciar(!sonido.silenciado()); if (sonido.silenciado()) voz.callar(); pintarSilencio(); };
   pintarSilencio();
+
+  // Voz de Omar
+  const btnVoz = $('btn-voz');
+  const pintarVoz = () => {
+    const on = voz.activa();
+    btnVoz.setAttribute('aria-pressed', String(on));
+    btnVoz.setAttribute('aria-label', on ? 'Quitar la voz de Omar' : 'Poner la voz de Omar');
+  };
+  btnVoz.hidden = !voz.disponible();
+  btnVoz.onclick = () => { voz.activar(!voz.activa()); pintarVoz(); };
+  pintarVoz();
 
   let reto = null;
 
@@ -105,6 +119,7 @@ async function arrancar() {
       presentador: presJuego,
       sonido,
       personajes,
+      banco,
       rng: crearRng(semillaNueva()),
       apodo,
       alTerminar(partida) {

@@ -1,11 +1,12 @@
 // Pantalla de pregunta: escalera, comodines, respuestas, suspense y revelación.
 import { TIEMPOS, PREMIOS, SEGUROS, NOMBRES_TEMA } from '../config.js';
-import { preguntaActual, elegirRespuesta, revelar, plantarse, premioEnJuego } from '../partida.js';
-import { cincuenta, publico, llamada } from '../comodines.js';
+import { preguntaActual, elegirRespuesta, revelar, plantarse, premioEnJuego, cambiarPregunta } from '../partida.js';
+import { cincuenta, publico, llamada, preguntaDeCambio, comentarioLlamada } from '../comodines.js';
 import { momentoPregunta, crearFrasero } from '../frases.js';
 import { amigosActivos } from '../personajes.js';
 import { euros, letra } from '../formato.js';
 import { abrirLlamada, mostrarRespuestaLlamada, abrirPublico } from './vinetas.js';
+import { pintarAvatar } from './avatares.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -29,14 +30,15 @@ function temblar() {
 }
 
 /**
- * Juega la partida `p`. deps: { presentador, sonido, personajes, rng, apodo, alTerminar(p) }
+ * Juega la partida `p`. deps: { presentador, sonido, personajes, banco, rng, apodo, alTerminar(p) }
  */
 export function iniciarJuego(p, deps) {
-  const { presentador, sonido, personajes, rng, apodo, alTerminar } = deps;
+  const { presentador, sonido, personajes, banco, rng, apodo, alTerminar } = deps;
   const vars = () => ({ apodo, premio: euros(premioEnJuego(p)) });
   const nivel = () => p.indice + 1;
   let bloqueado = false;
   let primera = true;
+  let consejo = null; // { amigo, respuesta, indice } de la llamada en la pregunta actual
 
   function pintarEscalera() {
     const items = PREMIOS.map((premio, i) => {
@@ -48,7 +50,7 @@ export function iniciarJuego(p, deps) {
   }
 
   function pintarComodines() {
-    for (const [clave, id] of [['cincuenta', 'c-cincuenta'], ['llamada', 'c-llamada'], ['publico', 'c-publico']]) {
+    for (const [clave, id] of [['cincuenta', 'c-cincuenta'], ['llamada', 'c-llamada'], ['publico', 'c-publico'], ['cambio', 'c-cambio']]) {
       const b = $(id);
       b.classList.toggle('usado', p.comodines[clave]);
       b.disabled = p.comodines[clave] || p.estado !== 'jugando';
@@ -87,6 +89,7 @@ export function iniciarJuego(p, deps) {
     $('pregunta').querySelector('.tema-pregunta').textContent = NOMBRES_TEMA[q.tema] ?? q.tema;
     $('pregunta').querySelector('.texto').textContent = q.pregunta;
     $('tras-respuesta').hidden = true;
+    sonido?.tension(nivel() <= 5 ? 0 : nivel() <= 10 ? 1 : 2);
     pintarEscalera();
     pintarComodines();
     pintarRespuestas();
@@ -111,13 +114,14 @@ export function iniciarJuego(p, deps) {
     presentador.expresion('burlon');
     presentador.decirTexto('¿Respuesta definitiva? Piénsalo bien, que aquí no hay segunda vuelta.');
 
+    const respondida = p.indice;
     setTimeout(() => {
       const { correcta } = revelar(p);
       const q = p.preguntas[p.estado === 'jugando' ? p.indice - 1 : p.indice];
       botones[q.correcta].classList.remove('elegida');
       botones[q.correcta].classList.add('correcta');
       if (correcta) {
-        sonido?.efecto('acierto');
+        sonido?.efecto(p.estado === 'ganado' ? 'victoria' : 'acierto');
         lanzarOnomatopeya(ONOMATOPEYAS_BUENAS[Math.floor(rng() * ONOMATOPEYAS_BUENAS.length)]);
         presentador.expresion(p.estado === 'ganado' ? 'nomelocreo' : 'contento');
         presentador.decir(p.estado === 'ganado' ? 'victoria' : 'acierto', vars());
@@ -130,6 +134,7 @@ export function iniciarJuego(p, deps) {
         presentador.expresion(p.indice >= 13 ? 'nomelocreo' : 'sorprendido');
         presentador.decir('fallo', vars());
       }
+      pintarComentarioAmigo(q.correcta, respondida);
       const cur = $('curiosidad');
       cur.hidden = !q.curiosidad;
       cur.textContent = q.curiosidad ?? '';
@@ -149,7 +154,7 @@ export function iniciarJuego(p, deps) {
   $('btn-plantarse').onclick = () => {
     if (bloqueado || !plantarse(p)) return;
     presentador.pararTardanza();
-    sonido?.efecto('clic');
+    sonido?.efecto('plantarse');
     terminar();
   };
 
@@ -181,6 +186,7 @@ export function iniciarJuego(p, deps) {
   $('c-publico').onclick = () => {
     if (!usarComodin('publico')) return;
     p.comodines.publico = true;
+    sonido?.efecto('publico');
     presentador.decir('publico', vars());
     abrirPublico(publico(preguntaActual(p), nivel(), rng, p.eliminadas), reanudar);
   };
@@ -193,9 +199,32 @@ export function iniciarJuego(p, deps) {
       pintarComodines();
       const r = llamada(preguntaActual(p), nivel(), amigo, rng, p.eliminadas);
       const frase = crearFrasero(amigo.frases ?? {}, rng).decir(r.tono) || (r.indice === null ? 'Ni idea, illo.' : 'Yo diría la {letra}.');
+      consejo = { amigo, respuesta: r, indice: p.indice };
+      sonido?.efecto('ring');
       mostrarRespuestaLlamada(amigo, r, frase);
     }, reanudar);
   };
+
+  $('c-cambio').onclick = () => {
+    if (bloqueado || p.estado !== 'jugando' || p.comodines.cambio) return;
+    const nueva = preguntaDeCambio(banco ?? [], preguntaActual(p), new Set(p.preguntas.map((q) => q.id)), rng);
+    if (!usarComodin('cambio') || !cambiarPregunta(p, nueva, rng)) return;
+    sonido?.efecto('cambio');
+    consejo = null;
+    mostrarPregunta();
+    presentador.expresion('burlon');
+    presentador.decir('cambio', vars());
+  };
+
+  function pintarComentarioAmigo(correcta, respondida) {
+    const caja = $('comentario-amigo');
+    const c = consejo && consejo.indice === respondida ? comentarioLlamada(consejo.amigo, consejo.respuesta, correcta, rng) : null;
+    caja.hidden = !c;
+    if (!c) return;
+    caja.querySelector('.nombre-personaje').textContent = consejo.amigo.nombre;
+    caja.querySelector('.texto').textContent = c.texto;
+    pintarAvatar(caja.querySelector('.avatar'), consejo.amigo, c.expresion);
+  }
 
   // Escalera desplegable en móvil
   $('btn-escalera').onclick = () => {

@@ -66,3 +66,16 @@ test('no hay preguntas repetidas', () => {
   const textos = p.map((q) => q.pregunta.trim().toLowerCase());
   assert.equal(new Set(textos).size, textos.length);
 });
+
+import { MOMENTOS } from '../js/validar.js';
+
+test('Omar tiene frases para el comodín de cambiar pregunta', () => {
+  assert.ok(MOMENTOS.includes('cambio'));
+});
+
+test('cada amigo activo comenta si acertó o falló en la llamada', () => {
+  for (const a of leer('personajes.json').amigos.filter((x) => x.activo)) {
+    assert.ok(a.frases.acierta?.length >= 2, `${a.nombre}: faltan frases «acierta»`);
+    assert.ok(a.frases.falla?.length >= 2, `${a.nombre}: faltan frases «falla»`);
+  }
+});

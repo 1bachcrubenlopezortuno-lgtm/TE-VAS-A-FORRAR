@@ -92,3 +92,41 @@ test('tema ausente en amigo.temas cuenta como niidea', () => {
   for (let i = 0; i < 1000; i++) if (llamada(Q(0, 'arte'), 1, { temas: {} }, rng).indice === null) nulos++;
   assert.ok(nulos > 350 && nulos < 650);
 });
+
+import { preguntaDeCambio, comentarioLlamada } from '../js/comodines.js';
+
+const banco = [
+  { id: 'a01', tema: 'bar', nivel: 3 }, { id: 'a02', tema: 'cine', nivel: 3 }, { id: 'a03', tema: 'arte', nivel: 4 },
+  { id: 'a04', tema: 'bar', nivel: 12 }, { id: 'a05', tema: 'bar', nivel: 7 },
+];
+
+test('preguntaDeCambio da otra del mismo nivel que no esté en la partida', () => {
+  for (let s = 0; s < 50; s++) {
+    const q = preguntaDeCambio(banco, banco[0], new Set(['a01']), crearRng(s));
+    assert.equal(q.id, 'a02');
+  }
+});
+
+test('preguntaDeCambio sin nada del mismo nivel coge otra del mismo tramo', () => {
+  const q = preguntaDeCambio(banco, banco[0], new Set(['a01', 'a02']), crearRng(1));
+  assert.equal(q.id, 'a03');
+});
+
+test('preguntaDeCambio devuelve null si no queda ninguna del tramo', () => {
+  assert.equal(preguntaDeCambio(banco, banco[3], new Set(['a04']), crearRng(1)), null);
+});
+
+const amigo = { frases: { acierta: ['¡Te lo dije!'], falla: ['Perdona, bro.'] } };
+
+test('comentarioLlamada: si el amigo dijo la correcta, presume', () => {
+  assert.deepEqual(comentarioLlamada(amigo, { indice: 2 }, 2, crearRng(1)), { texto: '¡Te lo dije!', expresion: 'contento' });
+});
+
+test('comentarioLlamada: si el amigo se equivocó, se disculpa', () => {
+  assert.deepEqual(comentarioLlamada(amigo, { indice: 1 }, 2, crearRng(1)), { texto: 'Perdona, bro.', expresion: 'sorprendido' });
+});
+
+test('comentarioLlamada: sin respuesta o sin frases no comenta', () => {
+  assert.equal(comentarioLlamada(amigo, { indice: null }, 2, crearRng(1)), null);
+  assert.equal(comentarioLlamada({ frases: {} }, { indice: 2 }, 2, crearRng(1)), null);
+});

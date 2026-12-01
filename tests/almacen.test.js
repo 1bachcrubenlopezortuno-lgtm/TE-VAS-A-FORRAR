@@ -64,3 +64,10 @@ for (const [nombre, st] of [['storage que lanza', roto], ['storage undefined', u
     assert.equal(a.leerSilencio(), false);
   });
 }
+
+test('voz de Omar: activada por defecto y se guarda', () => {
+  const a = crearAlmacen(memoria());
+  assert.equal(a.leerVoz(), true);
+  a.guardarVoz(false);
+  assert.equal(a.leerVoz(), false);
+});

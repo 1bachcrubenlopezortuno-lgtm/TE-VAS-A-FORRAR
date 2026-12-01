@@ -1,5 +1,6 @@
 // Comodines simulados. Sin DOM.
 import { barajar, elegir } from './aleatorio.js';
+import { TRAMOS } from './config.js';
 
 const DISPONIBLES = (eliminadas) => [0, 1, 2, 3].filter((i) => !eliminadas.includes(i));
 
@@ -58,4 +59,23 @@ export function llamada(pregunta, nivel, amigo, rng, eliminadas = []) {
   const malas = DISPONIBLES(eliminadas).filter((i) => i !== pregunta.correcta);
   const indice = rng() < pAcierto || malas.length === 0 ? pregunta.correcta : elegir(malas, rng);
   return { indice, tono: dominio === 'domina' ? 'seguro' : 'dudando' };
+}
+
+/** Cambiar pregunta → otra del mismo nivel que no esté en la partida; si no hay, del mismo tramo; si no, null. */
+export function preguntaDeCambio(banco, actual, usadas, rng) {
+  const libres = banco.filter((q) => !usadas.has(q.id) && q.id !== actual.id);
+  const mismoNivel = libres.filter((q) => q.nivel === actual.nivel);
+  if (mismoNivel.length) return elegir(mismoNivel, rng);
+  const tramo = TRAMOS.find((t) => actual.nivel >= t.desde && actual.nivel <= t.hasta);
+  const delTramo = tramo ? libres.filter((q) => q.nivel >= tramo.desde && q.nivel <= tramo.hasta) : [];
+  return delTramo.length ? elegir(delTramo, rng) : null;
+}
+
+/** Lo que dice el amigo al ver si su respuesta era buena → { texto, expresion } o null si no hay nada que decir. */
+export function comentarioLlamada(amigo, respuesta, correcta, rng) {
+  if (respuesta?.indice === null || respuesta?.indice === undefined) return null;
+  const acierta = respuesta.indice === correcta;
+  const lista = amigo?.frases?.[acierta ? 'acierta' : 'falla'];
+  if (!Array.isArray(lista) || lista.length === 0) return null;
+  return { texto: elegir(lista, rng), expresion: acierta ? 'contento' : 'sorprendido' };
 }

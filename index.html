@@ -11,6 +11,7 @@
 </head>
 <body>
   <button id="btn-silencio" class="btn-silencio" type="button" aria-pressed="false" aria-label="Silenciar sonido">🔊</button>
+  <button id="btn-voz" class="btn-silencio btn-voz" type="button" aria-pressed="true" aria-label="Quitar la voz de Omar" title="Voz de Omar">🗣️</button>
 
   <main id="app">
     <!-- INICIO -->
@@ -41,6 +42,7 @@
             <button id="c-cincuenta" class="comodin" type="button" aria-label="Comodín cincuenta por ciento">50:50</button>
             <button id="c-llamada" class="comodin" type="button" aria-label="Comodín llamada a un amigo">📞</button>
             <button id="c-publico" class="comodin" type="button" aria-label="Comodín del público">👥</button>
+            <button id="c-cambio" class="comodin" type="button" aria-label="Comodín cambiar de pregunta">🔄</button>
           </div>
 
           <div class="presentador presentador-juego" id="presentador-juego"></div>
@@ -49,6 +51,7 @@
           <div class="respuestas" id="respuestas"></div>
 
           <div id="tras-respuesta" class="tras-respuesta" hidden>
+            <div id="comentario-amigo" class="presentador comentario-amigo" hidden><div class="avatar"></div><p class="bocadillo"><span class="nombre-personaje"></span><span class="texto"></span></p></div>
             <p id="curiosidad" class="curiosidad" hidden></p>
             <button id="btn-siguiente" class="btn btn-grande" type="button">Siguiente</button>
           </div>

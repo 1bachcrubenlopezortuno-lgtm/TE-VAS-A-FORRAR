@@ -3,22 +3,20 @@ import { PREMIOS, SEGUROS } from './config.js';
 import { crearRng, barajar } from './aleatorio.js';
 
 /** Crea una partida con las 15 preguntas, barajando las respuestas según la semilla. */
+function barajarRespuestas(q, rng) {
+  const orden = barajar([0, 1, 2, 3], rng);
+  return { ...q, respuestas: orden.map((i) => q.respuestas[i]), correcta: orden.indexOf(q.correcta) };
+}
+
 export function crearPartida(preguntas, semilla) {
   const rng = crearRng(semilla);
-  const copias = preguntas.map((q) => {
-    const orden = barajar([0, 1, 2, 3], rng);
-    return {
-      ...q,
-      respuestas: orden.map((i) => q.respuestas[i]),
-      correcta: orden.indexOf(q.correcta),
-    };
-  });
+  const copias = preguntas.map((q) => barajarRespuestas(q, rng));
   return {
     semilla,
     preguntas: copias,
     indice: 0,
     estado: 'jugando',
-    comodines: { cincuenta: false, llamada: false, publico: false },
+    comodines: { cincuenta: false, llamada: false, publico: false, cambio: false },
     eliminadas: [],
     elegida: null,
   };
@@ -51,6 +49,15 @@ export function revelar(p) {
     p.elegida = null;
   }
   return { correcta };
+}
+
+/** Comodín de cambiar pregunta: pone `nueva` en lugar de la actual. Solo una vez y antes de responder. */
+export function cambiarPregunta(p, nueva, rng) {
+  if (p.estado !== 'jugando' || p.comodines.cambio || !nueva) return false;
+  p.preguntas[p.indice] = barajarRespuestas(nueva, rng);
+  p.eliminadas = [];
+  p.comodines.cambio = true;
+  return true;
 }
 
 /** Se retira con lo ganado. Solo antes de responder y con al menos un acierto. */

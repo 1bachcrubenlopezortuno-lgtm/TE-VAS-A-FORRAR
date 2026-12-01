@@ -51,6 +51,16 @@
         "sinidea": [
           "Bro, ¿cómo me vas a preguntar eso, cojones? Ni idea.",
           "Hermano, ahí no te puedo ayudar. ¿Cómo me preguntas eso, cojones?"
+        ],
+        "acierta": [
+          "¿Ves, hermano? Por mi padre que te lo dije.",
+          "Hermano, esto me lo sé yo por Tango. Me debes una.",
+          "Bro, ¿quién es el que sabe? Pues eso."
+        ],
+        "falla": [
+          "Hermano, perdona… por mi padre que estaba seguro.",
+          "Bro, la he cagado, cojones. Te invito a algo.",
+          "¿Cómo que no era esa? Hermano, eso está mal, reclama."
         ]
       }
     },
@@ -94,6 +104,16 @@
         "sinidea": [
           "Paf, cabrón, ahí me has matado. Pon la que te dé la gana.",
           "Illo, cabeza, de eso no tengo ni idea. Elige tú, picha."
+        ],
+        "acierta": [
+          "¡Illo, cabrón! ¿Lo ves? Por mi awela que lo sabía.",
+          "¡Toma ya, picha! ¡Viva er Betis y viva yo!",
+          "Cabeza, a mí no me vuelvas a dudar en tu vida."
+        ],
+        "falla": [
+          "Paf, illo… eso ha sido culpa del árbitro.",
+          "Picha, perdona, que me he liao. ¡Pero viva er Betis!",
+          "Illo, cabrón, ¿y por qué me haces caso a mí?"
         ]
       }
     },
@@ -137,6 +157,16 @@
         "sinidea": [
           "¿A mí me vas a preguntar eso, que no sé ni lo que he comido hoy? Haber llamado al Sidahmed, que es un tío culto.",
           "Bro, ni idea. Llama al Sidahmed, que es un tío culto."
+        ],
+        "acierta": [
+          "Wallah, bro, ¿ves? Hazme caso siempre.",
+          "Bro, el Monster me ha dado poderes. Te lo dije.",
+          "Hamdulillah, bro. Ya sabes a quién llamar."
+        ],
+        "falla": [
+          "Bro… te dije que llamaras al Sidahmed.",
+          "Wallah que lo siento, bro. Culpa del Monster.",
+          "Bro, me lo he inventao todo, perdona."
         ]
       }
     },
@@ -180,6 +210,16 @@
         "sinidea": [
           "Estoy cooked, no sé cuál es.",
           "Wallah que estoy cooked. Ni idea, hermano."
+        ],
+        "acierta": [
+          "Hamdulillah, te lo dije, hermano.",
+          "Bismillah y para dentro. ¿Ves cómo sé?",
+          "Wallah que lo sabía. Ya me invitarás."
+        ],
+        "falla": [
+          "Wallah que estoy cooked, hermano. Perdona.",
+          "Hermano, perdona, que me he liado. Estoy cooked.",
+          "Inshallah la próxima acierto, de verdad que lo siento."
         ]
       }
     },
