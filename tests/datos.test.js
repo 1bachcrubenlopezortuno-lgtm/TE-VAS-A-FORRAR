@@ -20,17 +20,19 @@ test('ninguna frase usa la expresión vetada', () => {
 
 import { validarPreguntas } from '../js/validar.js';
 
-const MIN_POR_NIVEL = 50;
+import { TRAMOS } from '../js/config.js';
+
+const MIN_POR_TRAMO = 250;
 
 test('preguntas.json valida sin errores', () => {
   assert.deepEqual(validarPreguntas(leer('preguntas.json')), []);
 });
 
-test(`cada nivel tiene al menos ${MIN_POR_NIVEL} preguntas`, () => {
+test(`cada tramo de dificultad tiene al menos ${MIN_POR_TRAMO} preguntas`, () => {
   const p = leer('preguntas.json');
-  for (let n = 1; n <= 15; n++) {
-    const c = p.filter((q) => q.nivel === n).length;
-    assert.ok(c >= MIN_POR_NIVEL, `nivel ${n}: ${c}`);
+  for (const { nombre, desde, hasta } of TRAMOS) {
+    const c = p.filter((q) => q.nivel >= desde && q.nivel <= hasta).length;
+    assert.ok(c >= MIN_POR_TRAMO, `${nombre}: ${c}`);
   }
 });
 
