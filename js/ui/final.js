@@ -64,7 +64,7 @@ export function mostrarFinal(p, deps) {
     sonido?.efecto('clic');
     const canvas = dibujarTarjeta(document.createElement('canvas'), { apodo, aciertos: n, premio, frase, estado: p.estado });
     const blob = await tarjetaComoBlob(canvas);
-    if (!blob) { avisar('No he podido crear la imagen, quillo.'); return; }
+    if (!blob) { avisar('No he podido crear la imagen.'); return; }
     const archivo = new File([blob], 'te-vas-a-forrar.png', { type: 'image/png' });
     if (navigator.canShare?.({ files: [archivo] })) {
       try { await navigator.share({ files: [archivo], text: textoReto }); return; } catch (e) { if (e?.name === 'AbortError') return; }

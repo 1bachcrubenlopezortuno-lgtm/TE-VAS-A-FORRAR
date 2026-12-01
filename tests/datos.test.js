@@ -13,6 +13,15 @@ test('datos/personajes.json valida sin errores', () => {
   assert.deepEqual(validarPersonajes(leer('personajes.json')), []);
 });
 
+test('Omar habla en español estándar, sin andaluz', () => {
+  const todo = JSON.stringify(leer('frases.json'));
+  assert.doesNotMatch(todo, /(?<!\p{L})(quillo|illo|miarma|ozú|ojú|pisha|arsa|chacho|jartá|bienvenío|pa casa)(?!\p{L})/iu);
+});
+
+test('Omar no menciona Marruecos', () => {
+  assert.doesNotMatch(JSON.stringify(leer('frases.json')), /marruec/i);
+});
+
 test('ninguna frase usa la expresión vetada', () => {
   const todo = JSON.stringify(leer('frases.json')) + JSON.stringify(leer('personajes.json'));
   assert.ok(!/cago/i.test(todo));

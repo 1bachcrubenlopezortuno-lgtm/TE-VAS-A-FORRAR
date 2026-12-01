@@ -9,7 +9,7 @@ import { abrirLlamada, mostrarRespuestaLlamada, abrirPublico } from './vinetas.j
 
 const $ = (id) => document.getElementById(id);
 
-const ONOMATOPEYAS_BUENAS = ['¡ZAS!', '¡OLÉ!', '¡ARSA!', '¡TOMA!'];
+const ONOMATOPEYAS_BUENAS = ['¡ZAS!', '¡OLÉ!', '¡BOOM!', '¡TOMA!'];
 const ONOMATOPEYAS_MALAS = ['¡BOING!', '¡CATAPLÁN!', '¡CRASH!', '¡OJÚ!'];
 
 export function lanzarOnomatopeya(texto, mala = false) {
@@ -109,7 +109,7 @@ export function iniciarJuego(p, deps) {
     botones.forEach((b) => { b.disabled = true; });
     botones[i].classList.add('elegida');
     presentador.expresion('burlon');
-    presentador.decirTexto('¿Respuesta definitiva? Uy, uy, uy…');
+    presentador.decirTexto('¿Respuesta definitiva? Piénsalo bien, que aquí no hay segunda vuelta.');
 
     setTimeout(() => {
       const { correcta } = revelar(p);

@@ -58,6 +58,6 @@ export function leerRetoDeHash(hash) {
 export function textoComparacion(r, apodo, aciertos) {
   const a = `${aciertos} ${aciertos === 1 ? 'acierto' : 'aciertos'}`;
   if (r > 0) return `¡Le has ganado a ${apodo}, que se quedó en ${a}! Ya tienes pa vacilarle.`;
-  if (r < 0) return `${apodo} te ha ganado con ${a}. Toca revancha, illo.`;
+  if (r < 0) return `${apodo} te ha ganado con ${a}. Toca revancha.`;
   return `Empate con ${apodo}: ${a} cada uno. Ni pa ti ni pa mí.`;
 }

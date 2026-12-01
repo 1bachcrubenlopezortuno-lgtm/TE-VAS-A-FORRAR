@@ -77,7 +77,7 @@ async function arrancar() {
         const suyo = premioPorResultado(r.aciertos, r.estado);
         aviso.textContent = `⚔️ ${r.apodo} te reta: sacó ${euros(suyo)} (${r.aciertos} de 15). Mismas preguntas. ¿Le superas?`;
       } else {
-        aviso.textContent = 'Este reto ya no vale, quillo. ¡Juega una normal!';
+        aviso.textContent = 'Este reto ya no vale. ¡Juega una normal!';
       }
       aviso.hidden = false;
     }
