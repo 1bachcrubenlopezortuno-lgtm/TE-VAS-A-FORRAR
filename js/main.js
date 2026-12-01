@@ -5,7 +5,7 @@ import { crearFrasero } from './frases.js';
 import { crearPartida, aciertos, premioFinal, premioPorResultado } from './partida.js';
 import { seleccionarPreguntas, buscarPorIds } from './seleccion.js';
 import { leerRetoDeHash, recortarApodo } from './reto.js';
-import { validarPreguntas, validarFrases, validarPersonajes } from './validar.js';
+import { validarPreguntas, validarTramos, validarFrases, validarPersonajes } from './validar.js';
 import { euros } from './formato.js';
 import { crearSonido } from './sonido.js';
 import { crearPresentador } from './ui/presentador.js';
@@ -40,7 +40,7 @@ async function arrancar() {
     mostrarError([e.message]);
     return;
   }
-  const errores = [...validarPreguntas(banco), ...validarFrases(frases), ...validarPersonajes(personajes)];
+  const errores = [...validarPreguntas(banco), ...validarTramos(banco), ...validarFrases(frases), ...validarPersonajes(personajes)];
   if (errores.length) { mostrarError(errores); return; }
 
   const almacen = crearAlmacen();

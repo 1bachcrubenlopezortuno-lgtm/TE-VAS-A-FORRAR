@@ -1,5 +1,5 @@
 // Comprueba que los datos editados a mano están bien. Devuelve errores legibles (vacío = todo bien).
-import { TEMAS } from './config.js';
+import { TEMAS, TRAMOS, POR_TRAMO } from './config.js';
 
 export const MOMENTOS = ['inicioPartida', 'preguntaFacil', 'preguntaMedia', 'preguntaDificil', 'tardar', 'cincuenta',
   'llamada', 'publico', 'acierto', 'fallo', 'plantarse', 'ultima', 'victoria', 'finalMalo', 'finalBueno'];
@@ -30,6 +30,15 @@ export function validarPreguntas(arr) {
     if (!Number.isInteger(q?.correcta) || q.correcta < 0 || q.correcta > 3) errores.push(`${d}: «correcta» debe ser 0, 1, 2 o 3`);
   });
   return errores;
+}
+
+/** Cada tramo de dificultad necesita al menos POR_TRAMO preguntas para poder montar una partida. */
+export function validarTramos(arr) {
+  if (!Array.isArray(arr)) return [];
+  return TRAMOS.flatMap(({ nombre, desde, hasta }) => {
+    const n = arr.filter((q) => q?.nivel >= desde && q?.nivel <= hasta).length;
+    return n < POR_TRAMO ? [`Preguntas: faltan preguntas ${nombre} (niveles ${desde} a ${hasta}): hay ${n} y hacen falta ${POR_TRAMO}`] : [];
+  });
 }
 
 export function validarFrases(obj) {

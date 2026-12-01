@@ -6,6 +6,14 @@ export const PREMIOS = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000
 /** Números de pregunta que son punto seguro. */
 export const SEGUROS = [5, 10];
 
+/** Tramos de dificultad: la partida coge POR_TRAMO preguntas de cada uno, en este orden. */
+export const TRAMOS = [
+  { nombre: 'fáciles', desde: 1, hasta: 5 },
+  { nombre: 'medias', desde: 6, hasta: 10 },
+  { nombre: 'difíciles', desde: 11, hasta: 15 },
+];
+export const POR_TRAMO = 5;
+
 /** Tiempos en milisegundos. */
 export const TIEMPOS = { primeraTardanza: 15000, entreTardanzas: 15000, suspense: 1800 };
 

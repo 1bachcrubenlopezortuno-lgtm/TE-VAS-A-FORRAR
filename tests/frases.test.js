@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { crearFrasero, momentoPregunta } from '../js/frases.js';
 import { amigosActivos } from '../js/personajes.js';
-import { validarPreguntas, validarFrases, validarPersonajes } from '../js/validar.js';
+import { validarPreguntas, validarFrases, validarPersonajes, validarTramos } from '../js/validar.js';
 import { crearRng } from '../js/aleatorio.js';
 
 test('frasero no repite hasta agotar', () => {
@@ -100,4 +100,14 @@ test('momentoFinal: plantarse usa sus propias frases', () => {
   assert.equal(momentoFinal('plantado', 12), 'plantarse');
   assert.equal(momentoFinal('fallado', 11), 'finalBueno');
   assert.equal(momentoFinal('fallado', 3), 'finalMalo');
+});
+
+test('validarPreguntas avisa si un tramo tiene menos de 5 preguntas', () => {
+  const q = (id, nivel) => ({ id, tema: 'bar', nivel, pregunta: '¿?', respuestas: ['a', 'b', 'c', 'd'], correcta: 0 });
+  const banco = [];
+  for (let n = 1; n <= 10; n++) banco.push(q(`bar${String(n).padStart(3, '0')}`, n));
+  banco.push(q('bar011', 11), q('bar012', 14));
+  const errores = validarTramos(banco);
+  assert.ok(errores.some((e) => e.includes('difíciles')), errores.join('; '));
+  assert.ok(!errores.some((e) => e.includes('fáciles')));
 });
