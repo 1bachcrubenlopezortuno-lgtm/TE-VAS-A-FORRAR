@@ -377,7 +377,6 @@ button:focus-visible, input:focus-visible {
 .amigo-btn:hover { background: #ffe77a; }
 .amigo-btn .avatar { width: 64px; height: 64px; }
 .amigo-btn strong { display: block; font-size: 1.15rem; }
-.amigo-btn small { display: block; font-size: 0.85rem; }
 .llamada-amigo { margin-bottom: 14px; }
 .llamada-amigo .avatar { width: 120px; height: 120px; }
 .timbrando { font-weight: 800; animation: timbre 0.4s steps(2) infinite; }

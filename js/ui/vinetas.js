@@ -1,5 +1,4 @@
 // Viñetas emergentes de los comodines de llamada y público.
-import { NOMBRES_TEMA } from '../config.js';
 import { letra } from '../formato.js';
 import { pintarAvatar } from './avatares.js';
 
@@ -31,11 +30,6 @@ export function cerrarVineta() {
   if (dialogo().open) dialogo().close();
 }
 
-function temasFuertes(amigo) {
-  const fuertes = Object.entries(amigo.temas ?? {}).filter(([, n]) => n === 'domina').map(([t]) => NOMBRES_TEMA[t] ?? t);
-  return fuertes.length ? `Controla de: ${fuertes.join(', ')}` : 'Un poco de todo… o de nada';
-}
-
 /** Lista de amigos para elegir a quién llamar. */
 export function abrirLlamada(amigos, alElegir, onClose) {
   abrir('📞 ¿A quién llamas?', '<div class="lista-amigos"></div>', onClose);
@@ -44,10 +38,9 @@ export function abrirLlamada(amigos, alElegir, onClose) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'amigo-btn';
-    b.innerHTML = '<span class="avatar"></span><span><strong></strong><small></small></span>';
+    b.innerHTML = '<span class="avatar"></span><strong></strong>';
     pintarAvatar(b.querySelector('.avatar'), amigo, 'seguro');
     b.querySelector('strong').textContent = amigo.nombre;
-    b.querySelector('small').textContent = temasFuertes(amigo);
     b.onclick = () => alElegir(amigo);
     lista.appendChild(b);
   }
