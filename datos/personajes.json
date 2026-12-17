@@ -224,6 +224,61 @@
       }
     },
     {
+      "id": "isaac",
+      "nombre": "Isaac",
+      "activo": true,
+      "imagenes": {
+        "seguro": "personajes/isaac-seguro.webp",
+        "dudando": "personajes/isaac-dudando.webp",
+        "sinidea": "personajes/isaac-sinidea.webp",
+        "contento": "personajes/isaac-contento.webp",
+        "sorprendido": "personajes/isaac-sorprendido.webp"
+      },
+      "temas": {
+        "historia": "defiende",
+        "geografia": "domina",
+        "ciencia": "domina",
+        "matematicas": "defiende",
+        "lengua": "defiende",
+        "arte": "domina",
+        "musica": "defiende",
+        "cine": "domina",
+        "videojuegos": "domina",
+        "futbol": "defiende",
+        "deportes": "defiende",
+        "internet": "defiende",
+        "comida": "defiende",
+        "tele": "defiende",
+        "bar": "defiende"
+      },
+      "frases": {
+        "seguro": [
+          "És la {letra}, nano. Ho tinc tan clar com la independència de Catalunya.",
+          "Posa la {letra}, tio. Això ho guanyo jo amb referèndum o sense.",
+          "La {letra}, i no en parlem més. Visca Catalunya lliure!"
+        ],
+        "dudando": [
+          "Home, jo diria que la {letra}… però no m'hi jugo la independència.",
+          "Ostres, la {letra}, em sembla. Si m'equivoco, la culpa és de Madrid.",
+          "La {letra}, potser. Si vols, fem un referèndum i ho decidim."
+        ],
+        "sinidea": [
+          "Ni idea, nano. Quan siguem independents, això no ho preguntaran.",
+          "Ostres, tio, no ho sé pas. Truca a un altre, que jo tinc una república per muntar."
+        ],
+        "acierta": [
+          "Ho veus, nano? Avui la pregunta, demà la independència!",
+          "Visca! Ja t'ho deia jo. Ara em deus un pa amb tomàquet.",
+          "Molt bé, tio! Un pas més cap a la República Catalana."
+        ],
+        "falla": [
+          "Ostres, nano, perdona. M'ha durat menys que la República: vuit segons.",
+          "Ho sento, tio… Això amb una Catalunya independent no passava.",
+          "Collons, quina vergonya. Digues que ha estat culpa de Madrid."
+        ]
+      }
+    },
+    {
       "id": "curro",
       "nombre": "Curro",
       "activo": false,

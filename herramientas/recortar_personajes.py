@@ -17,6 +17,8 @@ HOJAS = {
                                          ((60, 615, 612, 1254), 'contento'), ((600, 615, 1254, 1254), 'sorprendido')]),
     'sidi': ('imagenes/sidi.png', [((0, 0, 418, 615), 'seguro'), ((418, 0, 836, 615), 'dudando'), ((836, 0, 1254, 615), 'sinidea'),
                                    ((20, 618, 600, 1254), 'contento'), ((600, 618, 1254, 1254), 'sorprendido')]),
+    'isaac': ('imagenes/isaac.webp', [((0, 0, 388, 612), 'seguro'), ((388, 0, 780, 612), 'dudando'), ((780, 0, 1254, 612), 'sinidea'),
+                                      ((20, 614, 585, 1254), 'contento'), ((585, 614, 1254, 1254), 'sorprendido')]),
 }
 
 

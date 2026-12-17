@@ -91,3 +91,13 @@ Si quieres algún tema que no esté en la lista, añádelo.
   - "Por mis muertos", "Inshallah"
 - **Aspecto (pelo, ropa típica, rasgos, accesorios):** Imagen en carpeta
 - **¿Está de acuerdo con salir en el juego?** Sí
+
+---
+
+## Amigo 5
+
+- **Nombre o apodo:** Isaac
+- **Temas que domina (lo sabe casi seguro):** Películas, series, videojuegos, naturaleza, culturas
+- **Temas en los que se defiende (a veces acierta):** El resto
+- **Coletillas o frases típicas:** Habla en catalán y alude a la independencia de Catalunya
+- **Aspecto (pelo, ropa típica, rasgos, accesorios):** Imagen en carpeta
