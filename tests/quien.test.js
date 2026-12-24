@@ -84,7 +84,7 @@ test('no se avanza sin contestar y la partida acaba tras el décimo', () => {
 
 test('las fichas son válidas y hay una gran batería', () => {
   assert.deepEqual(validarFichas(datos), []);
-  assert.ok(fichas.length >= 480, `solo hay ${fichas.length}`);
+  assert.ok(fichas.length >= 1490, `solo hay ${fichas.length}`);
   for (const g of grupos) assert.ok(fichas.filter((f) => f.grupo === g.id).length >= 8, g.id);
 });
 

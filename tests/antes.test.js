@@ -99,7 +99,7 @@ test('anoTexto', () => {
 
 test('los hechos son válidos y hay una batería amplia', () => {
   assert.deepEqual(validarHechos(datos), []);
-  assert.ok(hechos.length >= 550, `solo hay ${hechos.length}`);
+  assert.ok(hechos.length >= 1700, `solo hay ${hechos.length}`);
 });
 
 test('ningún hecho chiva su fecha', () => {
