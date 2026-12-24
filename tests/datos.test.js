@@ -31,7 +31,7 @@ import { validarPreguntas } from '../js/validar.js';
 
 import { TRAMOS } from '../js/config.js';
 
-const MIN_POR_TRAMO = 450;
+const MIN_POR_TRAMO = 900;
 
 test('preguntas.json valida sin errores', () => {
   assert.deepEqual(validarPreguntas(leer('preguntas.json')), []);

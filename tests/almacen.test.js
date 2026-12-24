@@ -27,12 +27,12 @@ test('guardarSiMejor solo sobrescribe si hay más premio', () => {
   assert.deepEqual(a.leerMejor(), { aciertos: 10, premio: 32000 });
 });
 
-test('anotarVistas conserva las últimas 600', () => {
+test('anotarVistas conserva las últimas 2000', () => {
   const a = crearAlmacen(memoria());
-  a.anotarVistas(Array.from({ length: 590 }, (_, i) => `a${i}`));
+  a.anotarVistas(Array.from({ length: 1990 }, (_, i) => `a${i}`));
   a.anotarVistas(Array.from({ length: 20 }, (_, i) => `b${i}`));
   const v = a.leerVistas();
-  assert.equal(v.size, 600);
+  assert.equal(v.size, 2000);
   assert.ok(v.has('b19') && v.has('a10') && !v.has('a9'));
 });
 

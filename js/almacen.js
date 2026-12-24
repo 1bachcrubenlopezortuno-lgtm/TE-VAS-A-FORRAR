@@ -2,7 +2,7 @@
 // el juego sigue funcionando sin guardar nada.
 
 const P = 'tvaf:';
-const MAX_VISTAS = 600;
+const MAX_VISTAS = 2000;
 
 function storagePorDefecto() {
   try { return globalThis.localStorage; } catch { return undefined; }
