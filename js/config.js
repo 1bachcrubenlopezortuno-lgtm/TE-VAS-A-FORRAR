@@ -20,6 +20,18 @@ export const SUPERVIVENCIA = { vidas: 3, porNivel: 2, tope: 13 };
 /** Modo por temas: cuántas preguntas salen de cada tramo (fáciles, medias y difíciles). */
 export const REPARTO_TEMA = [4, 3, 3];
 
+/**
+ * Modo «¿Verdad o trola?»: afirmaciones por tramo, puntos por acierto, tope del multiplicador por racha,
+ * tiempo para contestar y pausas antes de pasar a la siguiente (en milisegundos).
+ */
+export const TROLA = {
+  reparto: [7, 7, 6],
+  puntos: 100,
+  maxMultiplicador: 5,
+  tiempo: { minimo: 7000, maximo: 11000, letrasMinimo: 50, porLetra: 50 },
+  pausas: { acierto: 1300, conCorreccion: 2200, fallo: 3200 },
+};
+
 /** Tiempos en milisegundos. */
 export const TIEMPOS = { primeraTardanza: 15000, entreTardanzas: 15000, suspense: 1800 };
 

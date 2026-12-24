@@ -6,8 +6,9 @@ import { crearPartida, aciertos, premioFinal, premioPorResultado } from './parti
 import { TEMAS, NOMBRES_TEMA, ICONOS_TEMA } from './config.js';
 import { seleccionarPreguntas, seleccionarSupervivencia, seleccionarPorTema, buscarPorIds } from './seleccion.js';
 import { leerRetoDeHash, recortarApodo } from './reto.js';
-import { validarPreguntas, validarTramos, validarFrases, validarPersonajes } from './validar.js';
-import { euros } from './formato.js';
+import { seleccionarAfirmaciones, crearPartidaTrola } from './trola.js';
+import { validarPreguntas, validarTramos, validarAfirmaciones, validarFrases, validarPersonajes } from './validar.js';
+import { euros, puntos } from './formato.js';
 import { crearSonido } from './sonido.js';
 import { crearVoz } from './voz.js';
 import { crearPresentador } from './ui/presentador.js';
@@ -15,6 +16,7 @@ import { precargar } from './ui/avatares.js';
 import { mostrar } from './ui/pantallas.js';
 import { prepararVinetas, cerrarVineta } from './ui/vinetas.js';
 import { iniciarJuego } from './ui/juego.js';
+import { iniciarTrola } from './ui/trola.js';
 import { mostrarFinal } from './ui/final.js';
 
 const $ = (id) => document.getElementById(id);
@@ -33,26 +35,29 @@ function mostrarError(lineas) {
 }
 
 async function arrancar() {
-  let banco, frases, personajes;
+  let banco, frases, personajes, afirmaciones;
   try {
-    [banco, frases, personajes] = await Promise.all([
+    [banco, frases, personajes, afirmaciones] = await Promise.all([
       cargar('datos/preguntas.json'), cargar('datos/frases.json'), cargar('datos/personajes.json'),
+      cargar('datos/afirmaciones.json'),
     ]);
   } catch (e) {
     mostrarError([e.message]);
     return;
   }
-  const errores = [...validarPreguntas(banco), ...validarTramos(banco), ...validarFrases(frases), ...validarPersonajes(personajes)];
+  const errores = [...validarPreguntas(banco), ...validarTramos(banco), ...validarAfirmaciones(afirmaciones, banco), ...validarFrases(frases), ...validarPersonajes(personajes)];
   if (errores.length) { mostrarError(errores); return; }
 
   const almacen = crearAlmacen();
   const sonido = crearSonido(almacen);
   const voz = crearVoz(almacen);
-  const hablar = { decir: (t) => { if (!sonido.silenciado()) voz.decir(t); } };
+  const hablar = { decir: (t) => { if (!sonido.silenciado()) voz.decir(t); }, callar: () => voz.callar() };
   const rngFrases = crearRng(semillaNueva());
   const frasero = crearFrasero(frases, rngFrases);
   const presInicio = crearPresentador($('presentador-inicio'), personajes, frasero, hablar);
   const presJuego = crearPresentador($('presentador-juego'), personajes, frasero, hablar);
+  // En «¿Verdad o trola?» la voz lee las afirmaciones; los comentarios de Omar van solo por escrito.
+  const presTrola = crearPresentador($('presentador-trola'), personajes, frasero);
   const presFinal = crearPresentador($('presentador-final'), personajes, frasero, hablar);
   precargar(personajes);
   prepararVinetas();
@@ -87,6 +92,8 @@ async function arrancar() {
     poner('mejor', mejor && `Tu mejor marca: ${euros(mejor.premio)} (${mejor.aciertos} de 15)`);
     const sup = almacen.leerRecord('supervivencia');
     poner('record-supervivencia', sup && `Tu récord: ${sup === 1 ? '1 acierto' : `${sup} aciertos`}`);
+    const trola = almacen.leerRecord('trola');
+    poner('record-trola', trola && `Tu récord: ${puntos(trola)}`);
     const jugados = TEMAS.filter((t) => almacen.leerRecord(`tema:${t}`) > 0).length;
     poner('record-temas', jugados && `Temas con récord: ${jugados} de ${TEMAS.length}`);
 
@@ -136,6 +143,27 @@ async function arrancar() {
     mostrar('inicio');
   }
 
+  function empezarTrola(apodo) {
+    const semilla = semillaNueva();
+    const p = crearPartidaTrola(seleccionarAfirmaciones(afirmaciones, banco, crearRng(semilla), almacen.leerVistas()), semilla);
+    const anotar = () => almacen.anotarVistas(p.preguntas.slice(0, p.indice + 1).map((a) => a.id));
+    mostrar('trola');
+    iniciarTrola(p, {
+      presentador: presTrola, hablar, sonido, apodo,
+      alSalir() { if (p.indice > 0) anotar(); prepararInicio(); },
+      alTerminar() {
+        anotar();
+        const esRecord = almacen.guardarRecord('trola', p.puntos);
+        mostrar('final');
+        mostrarFinal(p, {
+          apodo, reto: null, tema: null, record: almacen.leerRecord('trola'), esRecord, presentador: presFinal, sonido,
+          alJugarOtra() { empezarTrola(apodo); },
+          alMenu() { prepararInicio(); },
+        });
+      },
+    });
+  }
+
   /** `eleccion`: 'clasico', 'supervivencia' o 'tema:<tema>'. Un reto se juega siempre en clásico. */
   function empezar(apodo, eleccion) {
     const tema = !reto && eleccion.startsWith('tema:') ? eleccion.slice(5) : null;
@@ -182,7 +210,9 @@ async function arrancar() {
     const apodo = recortarApodo($('apodo').value.trim()) || 'Concursante';
     almacen.guardarApodo(apodo);
     sonido.efecto('clic');
-    empezar(apodo, ev.submitter?.value || 'clasico');
+    const eleccion = ev.submitter?.value || 'clasico';
+    if (eleccion === 'trola' && !reto) empezarTrola(apodo);
+    else empezar(apodo, eleccion);
   };
   $('btn-sin-reto').onclick = () => { sonido.efecto('clic'); quitarReto(); prepararInicio(); };
   $('btn-temas').onclick = () => {
@@ -198,7 +228,7 @@ async function arrancar() {
     $('btn-temas').focus({ preventScroll: true });
   };
 
-  window.addEventListener('hashchange', () => { if ($('juego').hidden) prepararInicio(); });
+  window.addEventListener('hashchange', () => { if ($('juego').hidden && $('trola').hidden) prepararInicio(); });
   prepararInicio();
 }
 

@@ -161,5 +161,52 @@
     "¡Mashallah, {apodo}! ¡Récord nuevo! Esto sí que es progreso.",
     "¡Nuevo récord! Y sin explotar a nadie, que es como hay que conseguir las cosas.",
     "¡Récord! Esto se celebra: día festivo para toda la plantilla."
+  ],
+  "inicioTrola": [
+    "Yo suelto cosas, {apodo}, y tú me dices si cuelan. Practica, que luego vienen las tertulias.",
+    "¿Verdad o trola? Entrenamiento antibulos, {apodo}. Debería ser asignatura obligatoria.",
+    "Hoy voy a mentir la mitad del rato. Como en una campaña electoral de derechas.",
+    "Contrasta tus fuentes, {apodo}. Aquí la fuente soy yo, así que mal vamos."
+  ],
+  "trolaAcierto": [
+    "¡Mashallah! No te la cuelo.",
+    "¡Eso es! Pensamiento crítico.",
+    "¡Bien! Contrastando fuentes.",
+    "Correcto. Educación pública en vena.",
+    "¡Bien visto, {apodo}!",
+    "Ni un bulo te cuelan.",
+    "¡Exacto! Sigue así.",
+    "Wallah que vas fino."
+  ],
+  "trolaRacha": [
+    "¡Menuda racha! Te nombro ministerio antibulos.",
+    "¡Imparable, {apodo}! Ni una asamblea va tan bien.",
+    "¡Qué racha! Esto es conciencia de clase.",
+    "¡Otra más! Vas mejor que el transporte público gratuito."
+  ],
+  "trolaPicaste": [
+    "¡Era trola! Así ganan elecciones algunos.",
+    "¡Has picado! Menos cadenas de WhatsApp, {apodo}.",
+    "Te la he colado. Como un bulo en un grupo familiar.",
+    "¡Trola! Y tú, tragando como un cuñado.",
+    "Te lo has creído. Mañana, a la biblioteca."
+  ],
+  "trolaDesconfiado": [
+    "¡Era verdad! Tampoco seas negacionista.",
+    "¡Verdad verdadera! Como el cambio climático.",
+    "Era cierto, {apodo}. La ciencia existe.",
+    "No era trola. Aquí también digo verdades.",
+    "¡Verdad! Desconfía de los ricos, no de mí."
+  ],
+  "trolaTiempo": [
+    "¡Tiempo! Ni la burocracia tarda tanto.",
+    "Se acabó el tiempo, {apodo}. Descansar está bien, pero aquí no.",
+    "¡Tarde! El planeta tampoco espera."
+  ],
+  "finalTrola": [
+    "Con {premio} te vas, {apodo}. Y la próxima vez que te llegue un bulo, no lo compartas.",
+    "Se acabaron las trolas. Bueno, las mías; las de la tele siguen.",
+    "Ya está, {apodo}. Un pueblo informado es un pueblo libre.",
+    "Terminado. Recuerda: dudar es sano, y pagar impuestos también."
   ]
 }

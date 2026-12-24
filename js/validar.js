@@ -3,9 +3,10 @@ import { TEMAS, TRAMOS, POR_TRAMO } from './config.js';
 
 export const MOMENTOS = ['inicioPartida', 'preguntaFacil', 'preguntaMedia', 'preguntaDificil', 'tardar', 'cincuenta',
   'llamada', 'publico', 'cambio', 'acierto', 'fallo', 'plantarse', 'ultima', 'victoria', 'finalMalo', 'finalBueno',
-  'inicioSupervivencia', 'pierdeVida', 'ultimaVida', 'finalSupervivencia', 'inicioTemas', 'finalTemas', 'record'];
+  'inicioSupervivencia', 'pierdeVida', 'ultimaVida', 'finalSupervivencia', 'inicioTemas', 'finalTemas', 'record',
+  'inicioTrola', 'trolaAcierto', 'trolaRacha', 'trolaPicaste', 'trolaDesconfiado', 'trolaTiempo', 'finalTrola'];
 const MINIMO_REDUCIDO = ['plantarse', 'ultima', 'victoria', 'inicioSupervivencia', 'pierdeVida', 'ultimaVida',
-  'finalSupervivencia', 'inicioTemas', 'finalTemas', 'record'];
+  'finalSupervivencia', 'inicioTemas', 'finalTemas', 'record', 'inicioTrola', 'trolaRacha', 'trolaTiempo', 'finalTrola'];
 const NIVELES_TEMA = ['domina', 'defiende', 'niidea'];
 const TONOS = ['seguro', 'dudando', 'sinidea'];
 
@@ -41,6 +42,23 @@ export function validarTramos(arr) {
     const n = arr.filter((q) => q?.nivel >= desde && q?.nivel <= hasta).length;
     return n < POR_TRAMO ? [`Preguntas: faltan preguntas ${nombre} (niveles ${desde} a ${hasta}): hay ${n} y hacen falta ${POR_TRAMO}`] : [];
   });
+}
+
+/** Afirmaciones de «¿Verdad o trola?»: cada una apunta a una pregunta del banco y tiene un solo hueco {}. */
+export function validarAfirmaciones(arr, banco) {
+  if (!Array.isArray(arr)) return ['afirmaciones.json debe ser una lista'];
+  const errores = [];
+  const ids = new Set(banco.map((q) => q.id));
+  const vistos = new Set();
+  arr.forEach((a, i) => {
+    const d = `Afirmación ${a?.id ?? `#${i + 1}`}`;
+    if (!ids.has(a?.id)) errores.push(`${d}: no hay ninguna pregunta con ese id`);
+    if (vistos.has(a?.id)) errores.push(`${d}: id repetido`);
+    vistos.add(a?.id);
+    if (!textoValido(a?.t) || a.t.split('{}').length !== 2) errores.push(`${d}: la frase debe tener un hueco {} y solo uno`);
+    if (a?.r !== undefined && !(Array.isArray(a.r) && a.r.length === 4 && a.r.every(textoValido))) errores.push(`${d}: «r» debe tener 4 respuestas`);
+  });
+  return errores;
 }
 
 export function validarFrases(obj) {

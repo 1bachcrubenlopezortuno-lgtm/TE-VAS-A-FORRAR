@@ -1,6 +1,6 @@
 # ¿Te Vas a Forrar?
 
-Concurso de preguntas gamberro para jugar desde el móvil o el ordenador: tres modos, cuatro comodines, un presentador que se mete contigo y retos para picar a tus colegas con las mismas preguntas.
+Concurso de preguntas gamberro para jugar desde el móvil o el ordenador: cuatro modos, cuatro comodines, un presentador que se mete contigo y retos para picar a tus colegas con las mismas preguntas.
 
 Es una web estática (HTML, CSS y JavaScript sin frameworks): no necesita servidor propio ni base de datos.
 
@@ -9,6 +9,7 @@ Es una web estática (HTML, CSS y JavaScript sin frameworks): no necesita servid
 - **Clásico:** 15 preguntas con premios hasta el millón. Un fallo acaba la partida. Es el único modo que se puede mandar como reto.
 - **Supervivencia:** 3 vidas y preguntas cada vez más difíciles hasta perderlas todas. Guarda el récord de aciertos.
 - **Por temas:** 10 preguntas de un solo tema, de fácil a difícil. Fallar no acaba la partida. Guarda un récord por tema.
+- **¿Verdad o trola?:** 20 afirmaciones contra el reloj, mitad verdad y mitad mentira. Cada acierto seguido vale más, hasta x5. Guarda el récord de puntos. En ordenador se puede jugar con las teclas V y T.
 
 Las vidas, el ritmo de subida y el reparto de dificultad se cambian en `js/config.js`. Los récords se guardan en el navegador de cada jugador.
 
@@ -52,6 +53,12 @@ Están en `datos/preguntas.json`. Cada pregunta tiene esta forma:
 - `tema`: uno de `historia`, `geografia`, `ciencia`, `matematicas`, `lengua`, `arte`, `musica`, `cine`, `videojuegos`, `futbol`, `deportes`, `internet`, `comida`, `tele`, `bar` (el «bar» es cultura general de barra).
 - `nivel`: de 1 (regalada) a 15 (para nota).
 - `correcta`: la posición de la buena dentro de `respuestas` (0, 1, 2 o 3). Da igual dónde la pongas: el juego baraja las respuestas.
+
+### Afirmaciones de «¿Verdad o trola?»
+
+Están en `datos/afirmaciones.json`, una por línea, y cada una sale de una pregunta: `{"id": "geo001", "t": "La capital de España es {}"}`. El hueco `{}` se rellena con la respuesta buena o con una mala. Si las respuestas no encajan tal cual en la frase, se ponen las 4 adaptadas en `r`, en el mismo orden que en la pregunta. **Si cambias las respuestas de una pregunta, revisa también su afirmación.** No todas las preguntas necesitan una.
+
+### Meter muchas preguntas de golpe
 
 Para meter muchas de golpe puedes escribirlas en un `.txt`, una por línea:
 

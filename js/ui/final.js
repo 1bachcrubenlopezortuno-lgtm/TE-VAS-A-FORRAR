@@ -3,7 +3,7 @@ import { aciertos as contarAciertos, premioFinal, premioPorResultado, compararRe
 import { enlaceReto, textoComparacion } from '../reto.js';
 import { momentoFinal } from '../frases.js';
 import { dibujarTarjeta, tarjetaComoBlob, textosClasico } from '../tarjeta.js';
-import { euros } from '../formato.js';
+import { euros, puntos } from '../formato.js';
 import { NOMBRES_TEMA } from '../config.js';
 
 const $ = (id) => document.getElementById(id);
@@ -22,8 +22,19 @@ async function copiar(texto) {
   try { await navigator.clipboard.writeText(texto); return true; } catch { return false; }
 }
 
-/** Títulos y textos de la pantalla final en supervivencia y por temas. */
+/** Títulos y textos de la pantalla final en supervivencia, por temas y ¿Verdad o trola? */
 function resultadoSinPremio(p, tema, n, record, esRecord) {
+  if (p.modo === 'trola') {
+    const total = p.preguntas.length;
+    return {
+      titulo: n === total ? '¡No hay quien te engañe!' : n >= 14 ? 'Detector de trolas' : n >= 10 ? 'Te la cuelan a medias' : 'Te lo crees todo',
+      grande: puntos(p.puntos),
+      marca: `${n} de ${total} · mejor racha: ${p.mejorRacha} · ${esRecord ? '🏆 ¡Nuevo récord!' : record > 0 ? `Tu récord: ${puntos(record)}` : '¡A la próxima estrenas récord!'}`,
+      bueno: n >= 14, momento: 'finalTrola',
+      resumen: '¿Verdad o trola?', nota: `${n} de ${total} acertadas · racha de ${p.mejorRacha}`,
+      texto: `He sacado ${puntos(p.puntos)} en ¿Verdad o trola? de ¿Te Vas a Forrar? ¿Me superas?`,
+    };
+  }
   const cuantos = n === 1 ? '1 acierto' : `${n} aciertos`;
   const marca = esRecord ? '🏆 ¡Nuevo récord!' : record > 0 ? `Tu récord: ${record}` : '¡A la próxima estrenas récord!';
   if (p.modo === 'temas') {
@@ -50,7 +61,7 @@ export function mostrarFinal(p, deps) {
   const clasico = p.modo === 'clasico';
   const n = contarAciertos(p);
   const premio = clasico ? premioFinal(p) : 0;
-  const vars = { apodo, premio: euros(premio) };
+  const vars = { apodo, premio: p.modo === 'trola' ? puntos(p.puntos) : euros(premio) };
   const sin = clasico ? null : resultadoSinPremio(p, tema, n, record, esRecord);
 
   $('final-titulo').textContent = sin?.titulo ?? TITULOS[p.estado] ?? '';

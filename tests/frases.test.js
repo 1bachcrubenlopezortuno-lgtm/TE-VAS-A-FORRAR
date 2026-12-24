@@ -72,10 +72,12 @@ test('validarPreguntas detecta pregunta vacía', () => {
   assert.ok(validarPreguntas([buena({ pregunta: '  ' })]).length > 0);
 });
 
-test('validarFrases exige los 23 momentos con mínimos', () => {
+test('validarFrases exige todos los momentos con mínimos', () => {
   const ok = Object.fromEntries(['inicioPartida', 'preguntaFacil', 'preguntaMedia', 'preguntaDificil', 'tardar', 'cincuenta',
     'llamada', 'publico', 'cambio', 'acierto', 'fallo', 'finalMalo', 'finalBueno'].map((m) => [m, ['1', '2', '3', '4', '5']]));
-  for (const m of ['inicioSupervivencia', 'pierdeVida', 'ultimaVida', 'finalSupervivencia', 'inicioTemas', 'finalTemas', 'record']) ok[m] = ['1', '2', '3'];
+  for (const m of ['inicioSupervivencia', 'pierdeVida', 'ultimaVida', 'finalSupervivencia', 'inicioTemas', 'finalTemas', 'record',
+    'inicioTrola', 'trolaRacha', 'trolaTiempo', 'finalTrola']) ok[m] = ['1', '2', '3'];
+  for (const m of ['trolaAcierto', 'trolaPicaste', 'trolaDesconfiado']) ok[m] = ['1', '2', '3', '4', '5'];
   Object.assign(ok, { plantarse: ['1', '2', '3'], ultima: ['1', '2', '3'], victoria: ['1', '2', '3'] });
   assert.deepEqual(validarFrases(ok), []);
   assert.ok(validarFrases({ ...ok, acierto: ['1'] }).length > 0);

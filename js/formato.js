@@ -9,3 +9,8 @@ export function euros(n) {
 export function letra(i) {
   return 'ABCD'[i];
 }
+
+/** 1234 → «1.234 puntos». */
+export function puntos(n) {
+  return `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} ${n === 1 ? 'punto' : 'puntos'}`;
+}

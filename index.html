@@ -41,6 +41,10 @@
             <span class="modo-icono" aria-hidden="true">🎯</span>
             <span class="modo-texto"><strong>Por temas</strong><span>Elige tema y responde 10 preguntas solo de eso.</span><span id="record-temas" class="modo-record" hidden></span></span>
           </button>
+          <button class="modo modo-trola" type="submit" value="trola">
+            <span class="modo-icono" aria-hidden="true">🤥</span>
+            <span class="modo-texto"><strong>¿Verdad o trola?</strong><span>Omar suelta algo y tú dices si cuela. A toda velocidad.</span><span id="record-trola" class="modo-record" hidden></span></span>
+          </button>
         </div>
 
         <div id="menu-temas" class="modos" hidden>
@@ -86,6 +90,28 @@
         </div>
 
         <aside id="escalera" class="escalera" aria-label="Escalera de premios"></aside>
+      </div>
+    </section>
+
+    <!-- ¿VERDAD O TROLA? -->
+    <section id="trola" class="pantalla" aria-label="¿Verdad o trola?" hidden>
+      <header class="cabecera">
+        <span class="chip-logo">¿Verdad o trola?</span>
+        <span id="trola-numero" class="chip"></span>
+        <span id="trola-puntos" class="chip" role="img"></span>
+        <span id="trola-racha" class="chip chip-racha" role="img"></span>
+      </header>
+      <div class="trola-cuerpo">
+        <div class="presentador presentador-juego" id="presentador-trola"></div>
+        <div id="trola-reloj" class="trola-reloj" aria-hidden="true"><span></span></div>
+        <div class="pregunta" id="afirmacion" aria-live="polite"><span class="tema-pregunta"></span><span class="texto"></span></div>
+        <button id="btn-empezar-trola" class="btn btn-grande" type="button">¡Empezar!</button>
+        <div id="trola-botones" class="trola-botones" role="group" aria-label="¿Es verdad o trola?" hidden>
+          <button id="btn-verdad" class="btn-vt btn-verdad" type="button" aria-keyshortcuts="V">👍 Verdad</button>
+          <button id="btn-trola" class="btn-vt btn-trola" type="button" aria-keyshortcuts="T">🤥 Trola</button>
+        </div>
+        <p id="trola-resultado" class="trola-resultado" role="status"></p>
+        <button id="btn-salir-trola" class="btn btn-secundario" type="button">🏠 Salir</button>
       </div>
     </section>
 

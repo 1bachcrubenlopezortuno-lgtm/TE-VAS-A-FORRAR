@@ -13,3 +13,11 @@ test('euros con punto de miles también en 4 cifras', () => {
 test('letra de respuesta', () => {
   assert.deepEqual([0, 1, 2, 3].map(letra), ['A', 'B', 'C', 'D']);
 });
+
+import { puntos } from '../js/formato.js';
+
+test('puntos con separador de miles', () => {
+  assert.equal(puntos(0), '0 puntos');
+  assert.equal(puntos(900), '900 puntos');
+  assert.equal(puntos(9000), '9.000 puntos');
+});
