@@ -7,7 +7,9 @@ import { TEMAS, NOMBRES_TEMA, ICONOS_TEMA } from './config.js';
 import { seleccionarPreguntas, seleccionarSupervivencia, seleccionarPorTema, buscarPorIds } from './seleccion.js';
 import { leerRetoDeHash, recortarApodo } from './reto.js';
 import { seleccionarAfirmaciones, crearPartidaTrola } from './trola.js';
-import { validarPreguntas, validarTramos, validarAfirmaciones, validarFrases, validarPersonajes } from './validar.js';
+import { seleccionarPersonajes, crearPartidaQuien } from './quien.js';
+import { crearPartidaAntes } from './antes.js';
+import { validarPreguntas, validarTramos, validarAfirmaciones, validarFichas, validarHechos, validarFrases, validarPersonajes } from './validar.js';
 import { euros, puntos } from './formato.js';
 import { crearSonido } from './sonido.js';
 import { crearVoz } from './voz.js';
@@ -17,6 +19,8 @@ import { mostrar } from './ui/pantallas.js';
 import { prepararVinetas, cerrarVineta } from './ui/vinetas.js';
 import { iniciarJuego } from './ui/juego.js';
 import { iniciarTrola } from './ui/trola.js';
+import { iniciarQuien } from './ui/quien.js';
+import { iniciarAntes } from './ui/antes.js';
 import { mostrarFinal } from './ui/final.js';
 
 const $ = (id) => document.getElementById(id);
@@ -35,17 +39,18 @@ function mostrarError(lineas) {
 }
 
 async function arrancar() {
-  let banco, frases, personajes, afirmaciones;
+  let banco, frases, personajes, afirmaciones, fichas, hechos;
   try {
-    [banco, frases, personajes, afirmaciones] = await Promise.all([
+    [banco, frases, personajes, afirmaciones, fichas, hechos] = await Promise.all([
       cargar('datos/preguntas.json'), cargar('datos/frases.json'), cargar('datos/personajes.json'),
-      cargar('datos/afirmaciones.json'),
+      cargar('datos/afirmaciones.json'), cargar('datos/personajes-quien.json'), cargar('datos/hechos.json'),
     ]);
   } catch (e) {
     mostrarError([e.message]);
     return;
   }
-  const errores = [...validarPreguntas(banco), ...validarTramos(banco), ...validarAfirmaciones(afirmaciones, banco), ...validarFrases(frases), ...validarPersonajes(personajes)];
+  const errores = [...validarPreguntas(banco), ...validarTramos(banco), ...validarAfirmaciones(afirmaciones, banco),
+    ...validarFichas(fichas), ...validarHechos(hechos), ...validarFrases(frases), ...validarPersonajes(personajes)];
   if (errores.length) { mostrarError(errores); return; }
 
   const almacen = crearAlmacen();
@@ -56,8 +61,10 @@ async function arrancar() {
   const frasero = crearFrasero(frases, rngFrases);
   const presInicio = crearPresentador($('presentador-inicio'), personajes, frasero, hablar);
   const presJuego = crearPresentador($('presentador-juego'), personajes, frasero, hablar);
-  // En «¿Verdad o trola?» la voz lee las afirmaciones; los comentarios de Omar van solo por escrito.
+  // En los modos con pantalla propia la voz lee las afirmaciones, las pistas o los hechos; los comentarios de Omar van solo por escrito.
   const presTrola = crearPresentador($('presentador-trola'), personajes, frasero);
+  const presQuien = crearPresentador($('presentador-quien'), personajes, frasero);
+  const presAntes = crearPresentador($('presentador-antes'), personajes, frasero);
   const presFinal = crearPresentador($('presentador-final'), personajes, frasero, hablar);
   precargar(personajes);
   prepararVinetas();
@@ -94,6 +101,10 @@ async function arrancar() {
     poner('record-supervivencia', sup && `Tu récord: ${sup === 1 ? '1 acierto' : `${sup} aciertos`}`);
     const trola = almacen.leerRecord('trola');
     poner('record-trola', trola && `Tu récord: ${puntos(trola)}`);
+    const quien = almacen.leerRecord('quien');
+    poner('record-quien', quien && `Tu récord: ${puntos(quien)}`);
+    const antes = almacen.leerRecord('antes');
+    poner('record-antes', antes && `Tu récord: ${antes === 1 ? '1 acierto' : `${antes} aciertos`}`);
     const jugados = TEMAS.filter((t) => almacen.leerRecord(`tema:${t}`) > 0).length;
     poner('record-temas', jugados && `Temas con récord: ${jugados} de ${TEMAS.length}`);
 
@@ -143,21 +154,39 @@ async function arrancar() {
     mostrar('inicio');
   }
 
-  function empezarTrola(apodo) {
-    const semilla = semillaNueva();
-    const p = crearPartidaTrola(seleccionarAfirmaciones(afirmaciones, banco, crearRng(semilla), almacen.leerVistas()), semilla);
-    const anotar = () => almacen.anotarVistas(p.preguntas.slice(0, p.indice + 1).map((a) => a.id));
-    mostrar('trola');
-    iniciarTrola(p, {
-      presentador: presTrola, hablar, sonido, apodo,
-      alSalir() { if (p.indice > 0) anotar(); prepararInicio(); },
+  /** Modos con pantalla y datos propios: cómo se crea la partida, qué pantalla la lleva y dónde se apunta lo visto. */
+  const MODOS_PROPIOS = {
+    trola: {
+      crear: (semilla) => crearPartidaTrola(seleccionarAfirmaciones(afirmaciones, banco, crearRng(semilla), almacen.leerVistas()), semilla),
+      iniciar: iniciarTrola, presentador: presTrola, vistas: undefined, resultado: (p) => p.puntos,
+    },
+    quien: {
+      crear: (semilla) => crearPartidaQuien(seleccionarPersonajes(fichas.fichas, crearRng(semilla), almacen.leerVistas('quien')), semilla),
+      iniciar: iniciarQuien, presentador: presQuien, vistas: 'quien', resultado: (p) => p.puntos,
+    },
+    antes: {
+      crear: (semilla) => crearPartidaAntes(hechos.hechos, crearRng(semilla), semilla, almacen.leerVistas('antes')),
+      iniciar: iniciarAntes, presentador: presAntes, vistas: 'antes', resultado: (p) => p.acertadas,
+    },
+  };
+
+  function empezarModoPropio(modo, apodo) {
+    const { crear, iniciar, presentador, vistas, resultado } = MODOS_PROPIOS[modo];
+    const p = crear(semillaNueva());
+    // En «¿Qué fue antes?» la lista ya solo lleva lo que ha salido; en los demás, hasta la actual.
+    const anotar = () => almacen.anotarVistas((modo === 'antes' ? p.preguntas : p.preguntas.slice(0, p.indice + 1)).map((x) => x.id), vistas);
+    const empezada = () => (modo === 'antes' ? p.ronda > 1 : p.indice > 0);
+    mostrar(modo);
+    iniciar(p, {
+      presentador, hablar, sonido, apodo,
+      alSalir() { if (empezada()) anotar(); prepararInicio(); },
       alTerminar() {
         anotar();
-        const esRecord = almacen.guardarRecord('trola', p.puntos);
+        const esRecord = almacen.guardarRecord(modo, resultado(p));
         mostrar('final');
         mostrarFinal(p, {
-          apodo, reto: null, tema: null, record: almacen.leerRecord('trola'), esRecord, presentador: presFinal, sonido,
-          alJugarOtra() { empezarTrola(apodo); },
+          apodo, reto: null, tema: null, record: almacen.leerRecord(modo), esRecord, presentador: presFinal, sonido,
+          alJugarOtra() { empezarModoPropio(modo, apodo); },
           alMenu() { prepararInicio(); },
         });
       },
@@ -211,7 +240,7 @@ async function arrancar() {
     almacen.guardarApodo(apodo);
     sonido.efecto('clic');
     const eleccion = ev.submitter?.value || 'clasico';
-    if (eleccion === 'trola' && !reto) empezarTrola(apodo);
+    if (Object.hasOwn(MODOS_PROPIOS, eleccion) && !reto) empezarModoPropio(eleccion, apodo);
     else empezar(apodo, eleccion);
   };
   $('btn-sin-reto').onclick = () => { sonido.efecto('clic'); quitarReto(); prepararInicio(); };
@@ -228,7 +257,7 @@ async function arrancar() {
     $('btn-temas').focus({ preventScroll: true });
   };
 
-  window.addEventListener('hashchange', () => { if ($('juego').hidden && $('trola').hidden) prepararInicio(); });
+  window.addEventListener('hashchange', () => { if (['juego', 'trola', 'quien', 'antes'].every((id) => $(id).hidden)) prepararInicio(); });
   prepararInicio();
 }
 

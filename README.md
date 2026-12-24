@@ -1,6 +1,6 @@
 # ¿Te Vas a Forrar?
 
-Concurso de preguntas gamberro para jugar desde el móvil o el ordenador: cuatro modos, cuatro comodines, un presentador que se mete contigo y retos para picar a tus colegas con las mismas preguntas.
+Concurso de preguntas gamberro para jugar desde el móvil o el ordenador: seis modos, cuatro comodines, un presentador que se mete contigo y retos para picar a tus colegas con las mismas preguntas.
 
 Es una web estática (HTML, CSS y JavaScript sin frameworks): no necesita servidor propio ni base de datos.
 
@@ -10,6 +10,8 @@ Es una web estática (HTML, CSS y JavaScript sin frameworks): no necesita servid
 - **Supervivencia:** 3 vidas y preguntas cada vez más difíciles hasta perderlas todas. Guarda el récord de aciertos.
 - **Por temas:** 10 preguntas de un solo tema, de fácil a difícil. Fallar no acaba la partida. Guarda un récord por tema.
 - **¿Verdad o trola?:** 20 afirmaciones contra el reloj, mitad verdad y mitad mentira. Cada acierto seguido vale más, hasta x5. Guarda el récord de puntos. En ordenador se puede jugar con las teclas V y T.
+- **¿Quién soy?:** 10 personajes con 5 pistas cada uno, de difícil a fácil, y 4 nombres para elegir. Con una pista se ganan 500 puntos; con las cinco, 100. Guarda el récord de puntos. Teclas: 1-4 para responder y P para otra pista.
+- **¿Qué fue antes?:** dos hechos históricos y hay que decir cuál pasó primero. Los acertados van a la línea del tiempo y cada vez están más juntos. 3 vidas y 40 rondas como mucho. Guarda el récord de aciertos. Teclas: 1 y 2.
 
 Las vidas, el ritmo de subida y el reparto de dificultad se cambian en `js/config.js`. Los récords se guardan en el navegador de cada jugador.
 
@@ -57,6 +59,14 @@ Están en `datos/preguntas.json`. Cada pregunta tiene esta forma:
 ### Afirmaciones de «¿Verdad o trola?»
 
 Están en `datos/afirmaciones.json`, una por línea, y cada una sale de una pregunta: `{"id": "geo001", "t": "La capital de España es {}"}`. El hueco `{}` se rellena con la respuesta buena o con una mala. Si las respuestas no encajan tal cual en la frase, se ponen las 4 adaptadas en `r`, en el mismo orden que en la pregunta. **Si cambias las respuestas de una pregunta, revisa también su afirmación.** No todas las preguntas necesitan una.
+
+## Personajes de «¿Quién soy?»
+
+Están en `datos/personajes-quien.json`: `{"id": "ciencia-01", "grupo": "ciencia", "nivel": 1, "nombre": "…", "pistas": [5 pistas, de difícil a fácil]}`. Los otros tres nombres salen del mismo grupo, así que las pistas no pueden valer para nadie más de ese grupo. Las pistas van en primera persona, sin punto final y sin decir el nombre.
+
+## Hechos de «¿Qué fue antes?»
+
+Están en `datos/hechos.json`, uno por línea: `{"id": "he001", "y": 1492, "n": 1, "t": "Colón llega a América"}`. `y` es el año (negativo si es antes de Cristo), `n` la dificultad (1 a 3) y `aprox: true` marca las fechas aproximadas. El texto no puede llevar el año.
 
 ### Meter muchas preguntas de golpe
 

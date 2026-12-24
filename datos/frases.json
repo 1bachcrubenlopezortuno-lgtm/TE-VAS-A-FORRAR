@@ -208,5 +208,62 @@
     "Se acabaron las trolas. Bueno, las mías; las de la tele siguen.",
     "Ya está, {apodo}. Un pueblo informado es un pueblo libre.",
     "Terminado. Recuerda: dudar es sano, y pagar impuestos también."
+  ],
+  "inicioQuien": [
+    "Hoy soy muchas personas, {apodo}. Como cualquier trabajador con tres empleos.",
+    "Te doy pistas y tú me dices quién soy. Sin prejuicios, {apodo}.",
+    "Tengo cinco pistas. Cuantas menos gastes, mejor: consumo responsable."
+  ],
+  "quienPrimera": [
+    "¿Con una sola pista? ¡Mashallah, {apodo}! Patrimonio público ya.",
+    "¡A la primera! Esto es lo que consigue una buena biblioteca de barrio.",
+    "¡Una pista y lo clavas! Que te suban el sueldo y te bajen la jornada."
+  ],
+  "quienAcierto": [
+    "¡Ese soy yo! Bien visto.",
+    "¡Correcto! La cultura es un derecho y tú lo ejerces.",
+    "¡Eso es! Viva la escuela pública.",
+    "Me has pillado, {apodo}. Ni la prensa independiente investiga tan bien.",
+    "¡Ahí está! Memoria histórica de la buena.",
+    "¡Muy bien! Compartir pistas es redistribuir."
+  ],
+  "quienFallo": [
+    "No era yo. Confundir a la gente es muy de tertuliano.",
+    "Uy, no. Hay que invertir más en educación, {apodo}.",
+    "Ese no soy. Pero toda persona merece respeto, incluso la que has dicho.",
+    "Fallaste. Tranquilidad: aquí no hay reválida.",
+    "No, {apodo}. Lee más y mira menos la tele de los millonarios.",
+    "Nada, nada. A la biblioteca, que es gratis y de todos."
+  ],
+  "finalQuien": [
+    "{premio}, {apodo}. Detrás de cada nombre hay mucha gente que no sale en los libros.",
+    "Se acabaron los disfraces. Yo vuelvo a ser Omar, el de la sanidad pública.",
+    "Ya está. Has conocido a más gente hoy que en una red social."
+  ],
+  "inicioAntes": [
+    "Dos hechos, {apodo}: dime cuál pasó antes. La memoria histórica empieza aquí.",
+    "Vamos a ordenar la historia, que algunos la quieren contar a su manera.",
+    "Quien olvida su historia la repite. Y tú solo tienes tres vidas, {apodo}."
+  ],
+  "antesAcierto": [
+    "¡Eso es! A la línea del tiempo.",
+    "¡Bien! Tú no te saltabas la clase de Historia.",
+    "¡Correcto! La memoria es un músculo, y también un derecho.",
+    "¡Ahí va! Ordenas mejor que un archivo público.",
+    "¡Muy bien, {apodo}! La historia la hacen los pueblos.",
+    "¡Mashallah, qué memoria!"
+  ],
+  "antesFallo": [
+    "Al revés, {apodo}. Te cargas la historia peor que un revisionista.",
+    "No, no. Primero fue el otro. Hacen falta más horas de Historia.",
+    "Casi. Bueno, casi no: justo lo contrario.",
+    "Uy, has viajado en el tiempo. Y sin billete, que el transporte debería ser gratis.",
+    "Ese pasó después. Pero no pasa nada, los datos se aprenden.",
+    "Mal ordenado, {apodo}. Como la riqueza."
+  ],
+  "finalAntes": [
+    "Hasta aquí tu línea del tiempo, {apodo}. La historia la seguimos escribiendo entre todos.",
+    "Se acabó. Y recuerda: ningún derecho cayó del cielo.",
+    "Bonita línea del tiempo. Las ocho horas de trabajo también tienen fecha, ¿eh?"
   ]
 }

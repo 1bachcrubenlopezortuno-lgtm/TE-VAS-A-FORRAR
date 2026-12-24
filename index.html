@@ -45,6 +45,14 @@
             <span class="modo-icono" aria-hidden="true">🤥</span>
             <span class="modo-texto"><strong>¿Verdad o trola?</strong><span>Omar suelta algo y tú dices si cuela. A toda velocidad.</span><span id="record-trola" class="modo-record" hidden></span></span>
           </button>
+          <button class="modo modo-quien" type="submit" value="quien">
+            <span class="modo-icono" aria-hidden="true">🕵️</span>
+            <span class="modo-texto"><strong>¿Quién soy?</strong><span>Adivina el personaje. Cuantas menos pistas, más puntos.</span><span id="record-quien" class="modo-record" hidden></span></span>
+          </button>
+          <button class="modo modo-antes" type="submit" value="antes">
+            <span class="modo-icono" aria-hidden="true">📅</span>
+            <span class="modo-texto"><strong>¿Qué fue antes?</strong><span>Dos hechos: di cuál pasó primero y monta tu línea del tiempo.</span><span id="record-antes" class="modo-record" hidden></span></span>
+          </button>
         </div>
 
         <div id="menu-temas" class="modos" hidden>
@@ -111,7 +119,54 @@
           <button id="btn-trola" class="btn-vt btn-trola" type="button" aria-keyshortcuts="T">🤥 Trola</button>
         </div>
         <p id="trola-resultado" class="trola-resultado" role="status"></p>
-        <button id="btn-salir-trola" class="btn btn-secundario" type="button">🏠 Salir</button>
+        <button id="btn-salir-trola" class="btn btn-secundario btn-salir" type="button">🏠 Salir</button>
+      </div>
+    </section>
+
+    <!-- ¿QUIÉN SOY? -->
+    <section id="quien" class="pantalla" aria-label="¿Quién soy?" hidden>
+      <header class="cabecera">
+        <span class="chip-logo">¿Quién soy?</span>
+        <span id="quien-numero" class="chip"></span>
+        <span id="quien-puntos" class="chip" role="img"></span>
+      </header>
+      <div class="trola-cuerpo">
+        <div class="presentador presentador-juego" id="presentador-quien"></div>
+        <div class="pregunta" id="quien-panel">
+          <span id="quien-valor" class="tema-pregunta"></span>
+          <span id="quien-reglas" class="texto"></span>
+          <ol id="quien-pistas" class="pistas" hidden></ol>
+        </div>
+        <button id="btn-empezar-quien" class="btn btn-grande" type="button">¡Empezar!</button>
+        <button id="btn-pista" class="btn btn-pista" type="button" aria-keyshortcuts="P" hidden></button>
+        <button id="btn-siguiente-quien" class="btn btn-pista btn-sigue" type="button" hidden>Siguiente</button>
+        <div id="quien-opciones" class="respuestas" role="group" aria-label="¿Quién soy?" hidden></div>
+        <p id="quien-resultado" class="trola-resultado" role="status" hidden></p>
+        <p id="quien-aviso" class="solo-lector" role="status"></p>
+        <button id="btn-salir-quien" class="btn btn-secundario btn-salir" type="button">🏠 Salir</button>
+      </div>
+    </section>
+
+    <!-- ¿QUÉ FUE ANTES? -->
+    <section id="antes" class="pantalla" aria-label="¿Qué fue antes?" hidden>
+      <header class="cabecera">
+        <span class="chip-logo">¿Qué fue antes?</span>
+        <span id="antes-ronda" class="chip"></span>
+        <span id="antes-vidas" class="chip" role="img"></span>
+        <span id="antes-aciertos" class="chip" role="img"></span>
+      </header>
+      <div class="trola-cuerpo">
+        <div class="presentador presentador-juego" id="presentador-antes"></div>
+        <div class="pregunta" id="antes-panel"><span id="antes-tema" class="tema-pregunta"></span><span id="antes-pregunta" class="texto"></span></div>
+        <button id="btn-empezar-antes" class="btn btn-grande" type="button">¡Empezar!</button>
+        <div id="antes-opciones" class="hechos" role="group" aria-label="¿Qué fue antes?" hidden></div>
+        <button id="btn-siguiente-antes" class="btn btn-grande" type="button" hidden>Siguiente</button>
+        <p id="antes-resultado" class="trola-resultado" role="status" hidden></p>
+        <div id="antes-linea-caja" hidden>
+          <h2 id="titulo-linea" class="titulo-linea">Tu línea del tiempo</h2>
+          <ol id="antes-linea" class="linea" tabindex="0" aria-labelledby="titulo-linea"></ol>
+        </div>
+        <button id="btn-salir-antes" class="btn btn-secundario btn-salir" type="button">🏠 Salir</button>
       </div>
     </section>
 

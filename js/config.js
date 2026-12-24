@@ -32,6 +32,29 @@ export const TROLA = {
   pausas: { acierto: 1300, conCorreccion: 2200, fallo: 3200 },
 };
 
+/**
+ * Modo «¿Quién soy?»: personajes de cada nivel (muy famosos, conocidos y difíciles) y puntos por acertar
+ * con 1, 2, 3, 4 o 5 pistas.
+ */
+export const QUIEN = { reparto: [4, 4, 2], puntos: [500, 400, 300, 200, 100] };
+
+/**
+ * Modo «¿Qué fue antes?»: vidas, rondas y etapas. En cada etapa (`hasta` esa ronda) salen hechos de nivel
+ * `nivel` o menos separados entre `min` y `max` años. Las fechas aproximadas piden `minimoAprox` años.
+ */
+export const ANTES = {
+  vidas: 3,
+  maxRondas: 40,
+  minimo: 3,
+  minimoAprox: 150,
+  etapas: [
+    { hasta: 4, nivel: 1, min: 150, max: Infinity },
+    { hasta: 9, nivel: 2, min: 50, max: 400 },
+    { hasta: 15, nivel: 3, min: 15, max: 100 },
+    { hasta: Infinity, nivel: 3, min: 3, max: 30 },
+  ],
+};
+
 /** Tiempos en milisegundos. */
 export const TIEMPOS = { primeraTardanza: 15000, entreTardanzas: 15000, suspense: 1800 };
 

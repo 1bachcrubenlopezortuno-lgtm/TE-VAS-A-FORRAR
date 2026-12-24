@@ -1,12 +1,15 @@
 // Comprueba que los datos editados a mano están bien. Devuelve errores legibles (vacío = todo bien).
-import { TEMAS, TRAMOS, POR_TRAMO } from './config.js';
+import { TEMAS, TRAMOS, POR_TRAMO, QUIEN } from './config.js';
 
 export const MOMENTOS = ['inicioPartida', 'preguntaFacil', 'preguntaMedia', 'preguntaDificil', 'tardar', 'cincuenta',
   'llamada', 'publico', 'cambio', 'acierto', 'fallo', 'plantarse', 'ultima', 'victoria', 'finalMalo', 'finalBueno',
   'inicioSupervivencia', 'pierdeVida', 'ultimaVida', 'finalSupervivencia', 'inicioTemas', 'finalTemas', 'record',
-  'inicioTrola', 'trolaAcierto', 'trolaRacha', 'trolaPicaste', 'trolaDesconfiado', 'trolaTiempo', 'finalTrola'];
+  'inicioTrola', 'trolaAcierto', 'trolaRacha', 'trolaPicaste', 'trolaDesconfiado', 'trolaTiempo', 'finalTrola',
+  'inicioQuien', 'quienPrimera', 'quienAcierto', 'quienFallo', 'finalQuien',
+  'inicioAntes', 'antesAcierto', 'antesFallo', 'finalAntes'];
 const MINIMO_REDUCIDO = ['plantarse', 'ultima', 'victoria', 'inicioSupervivencia', 'pierdeVida', 'ultimaVida',
-  'finalSupervivencia', 'inicioTemas', 'finalTemas', 'record', 'inicioTrola', 'trolaRacha', 'trolaTiempo', 'finalTrola'];
+  'finalSupervivencia', 'inicioTemas', 'finalTemas', 'record', 'inicioTrola', 'trolaRacha', 'trolaTiempo', 'finalTrola',
+  'inicioQuien', 'quienPrimera', 'finalQuien', 'inicioAntes', 'finalAntes'];
 const NIVELES_TEMA = ['domina', 'defiende', 'niidea'];
 const TONOS = ['seguro', 'dudando', 'sinidea'];
 
@@ -57,6 +60,46 @@ export function validarAfirmaciones(arr, banco) {
     vistos.add(a?.id);
     if (!textoValido(a?.t) || a.t.split('{}').length !== 2) errores.push(`${d}: la frase debe tener un hueco {} y solo uno`);
     if (a?.r !== undefined && !(Array.isArray(a.r) && a.r.length === 4 && a.r.every(textoValido))) errores.push(`${d}: «r» debe tener 4 respuestas`);
+  });
+  return errores;
+}
+
+/** Fichas de «¿Quién soy?»: cada grupo necesita al menos 4 personajes para poder sacar las 4 opciones. */
+export function validarFichas(datos) {
+  if (!Array.isArray(datos?.grupos) || !Array.isArray(datos?.fichas)) return ['personajes-quien.json debe tener «grupos» y «fichas»'];
+  const errores = [];
+  const cuenta = new Map(datos.grupos.map((g) => [g.id, 0]));
+  const ids = new Set();
+  const nombres = new Set();
+  datos.fichas.forEach((f, i) => {
+    const d = `Personaje ${f?.nombre ?? `#${i + 1}`}`;
+    if (!textoValido(f?.id) || ids.has(f.id)) errores.push(`${d}: id vacío o repetido`);
+    ids.add(f?.id);
+    if (!textoValido(f?.nombre) || nombres.has(f.nombre)) errores.push(`${d}: nombre vacío o repetido`);
+    nombres.add(f?.nombre);
+    if (cuenta.has(f?.grupo)) cuenta.set(f.grupo, cuenta.get(f.grupo) + 1);
+    else errores.push(`${d}: grupo desconocido «${f?.grupo}»`);
+    if (![1, 2, 3].includes(f?.nivel)) errores.push(`${d}: el nivel debe ser 1, 2 o 3`);
+    if (!Array.isArray(f?.pistas) || f.pistas.length !== QUIEN.puntos.length || !f.pistas.every(textoValido)) errores.push(`${d}: debe tener ${QUIEN.puntos.length} pistas`);
+  });
+  for (const [id, n] of cuenta) if (n < 4) errores.push(`Personajes: el grupo «${id}» necesita al menos 4`);
+  return errores;
+}
+
+/** Hechos de «¿Qué fue antes?»: año (negativo si es antes de Cristo), nivel de 1 a 3 y texto. */
+export function validarHechos(datos) {
+  if (!Array.isArray(datos?.hechos)) return ['hechos.json debe tener una lista «hechos»'];
+  const errores = [];
+  const ids = new Set();
+  const textos = new Set();
+  datos.hechos.forEach((h, i) => {
+    const d = `Hecho ${h?.id ?? `#${i + 1}`}`;
+    if (!textoValido(h?.id) || ids.has(h.id)) errores.push(`${d}: id vacío o repetido`);
+    ids.add(h?.id);
+    if (!Number.isInteger(h?.y) || h.y === 0) errores.push(`${d}: «y» debe ser un año`);
+    if (![1, 2, 3].includes(h?.n)) errores.push(`${d}: el nivel debe ser 1, 2 o 3`);
+    if (!textoValido(h?.t) || textos.has(h.t)) errores.push(`${d}: texto vacío o repetido`);
+    textos.add(h?.t);
   });
   return errores;
 }

@@ -71,3 +71,13 @@ test('voz de Omar: activada por defecto y se guarda', () => {
   a.guardarVoz(false);
   assert.equal(a.leerVoz(), false);
 });
+
+test('las vistas de cada modo van aparte', () => {
+  const m = new Map();
+  const a = crearAlmacen({ getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) });
+  a.anotarVistas(['geo001']);
+  a.anotarVistas(['reyes-01', 'reyes-02'], 'quien');
+  a.anotarVistas(['reyes-01'], 'quien');
+  assert.deepEqual([...a.leerVistas()], ['geo001']);
+  assert.deepEqual([...a.leerVistas('quien')], ['reyes-02', 'reyes-01']);
+});

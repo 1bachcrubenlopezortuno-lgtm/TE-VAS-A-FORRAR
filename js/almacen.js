@@ -28,7 +28,7 @@ export function crearAlmacen(storage = storagePorDefecto()) {
       return true;
     },
 
-    /** Récords de aciertos de los modos nuevos. Claves: 'supervivencia' y 'tema:<tema>'. */
+    /** Récords de aciertos de los modos nuevos. Claves: 'supervivencia', 'antes' y 'tema:<tema>'; en 'trola' y 'quien' son puntos. */
     leerRecord(clave) {
       const n = leerJson('records')?.[clave];
       return Number.isInteger(n) && n > 0 ? n : 0;
@@ -40,13 +40,14 @@ export function crearAlmacen(storage = storagePorDefecto()) {
       return true;
     },
 
-    leerVistas() {
-      const v = leerJson('vistas');
+    /** Lo que ya ha salido, de más antiguo a más reciente. Los modos con datos propios usan su `modo`. */
+    leerVistas(modo) {
+      const v = leerJson(modo ? `vistas:${modo}` : 'vistas');
       return new Set(Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
     },
-    anotarVistas(ids) {
-      const lista = [...this.leerVistas()].filter((x) => !ids.includes(x)).concat(ids);
-      escribir('vistas', JSON.stringify(lista.slice(-MAX_VISTAS)));
+    anotarVistas(ids, modo) {
+      const lista = [...this.leerVistas(modo)].filter((x) => !ids.includes(x)).concat(ids);
+      escribir(modo ? `vistas:${modo}` : 'vistas', JSON.stringify(lista.slice(-MAX_VISTAS)));
     },
 
     leerSilencio: () => leer('silencio') === '1',

@@ -22,7 +22,7 @@ async function copiar(texto) {
   try { await navigator.clipboard.writeText(texto); return true; } catch { return false; }
 }
 
-/** Títulos y textos de la pantalla final en supervivencia, por temas y ¿Verdad o trola? */
+/** Títulos y textos de la pantalla final en los modos sin premios. */
 function resultadoSinPremio(p, tema, n, record, esRecord) {
   if (p.modo === 'trola') {
     const total = p.preguntas.length;
@@ -35,6 +35,17 @@ function resultadoSinPremio(p, tema, n, record, esRecord) {
       texto: `He sacado ${puntos(p.puntos)} en ¿Verdad o trola? de ¿Te Vas a Forrar? ¿Me superas?`,
     };
   }
+  if (p.modo === 'quien') {
+    const total = p.preguntas.length;
+    return {
+      titulo: p.puntos >= 4000 ? '¡Lo tuyo es espiar!' : p.puntos >= 2500 ? 'Buen detective' : p.puntos >= 1200 ? 'Detective en prácticas' : 'No conoces a nadie',
+      grande: puntos(p.puntos),
+      marca: `${n} de ${total} · con una sola pista: ${p.aLaPrimera} · ${esRecord ? '🏆 ¡Nuevo récord!' : record > 0 ? `Tu récord: ${puntos(record)}` : '¡A la próxima estrenas récord!'}`,
+      bueno: p.puntos >= 2500, momento: 'finalQuien',
+      resumen: '¿Quién soy?', nota: `${n} de ${total} personajes adivinados`,
+      texto: `He sacado ${puntos(p.puntos)} en ¿Quién soy? de ¿Te Vas a Forrar? ¿Me superas?`,
+    };
+  }
   const cuantos = n === 1 ? '1 acierto' : `${n} aciertos`;
   const marca = esRecord ? '🏆 ¡Nuevo récord!' : record > 0 ? `Tu récord: ${record}` : '¡A la próxima estrenas récord!';
   if (p.modo === 'temas') {
@@ -43,6 +54,14 @@ function resultadoSinPremio(p, tema, n, record, esRecord) {
       titulo: NOMBRES_TEMA[tema], grande: `${n} de ${total}`, marca, bueno: n >= 7, momento: 'finalTemas',
       resumen: NOMBRES_TEMA[tema], nota: n === total ? 'Pleno absoluto' : 'Modo por temas',
       texto: `He acertado ${n} de ${total} en ${NOMBRES_TEMA[tema]} jugando a ¿Te Vas a Forrar? ¿Me superas?`,
+    };
+  }
+  if (p.modo === 'antes') {
+    return {
+      titulo: p.estado === 'ganado' ? '¡Eres un libro de Historia!' : n >= 20 ? 'Memoria de elefante' : n >= 10 ? 'Buena cronología' : 'Perdido en el tiempo',
+      grande: cuantos, marca, bueno: n >= 10, momento: 'finalAntes',
+      resumen: '¿Qué fue antes?', nota: `Llegó a la ronda ${p.ronda}`,
+      texto: `He ordenado bien ${n === 1 ? '1 pareja de hechos' : `${n} parejas de hechos`} en ¿Qué fue antes? de ¿Te Vas a Forrar? ¿Me superas?`,
     };
   }
   return {
@@ -61,7 +80,7 @@ export function mostrarFinal(p, deps) {
   const clasico = p.modo === 'clasico';
   const n = contarAciertos(p);
   const premio = clasico ? premioFinal(p) : 0;
-  const vars = { apodo, premio: p.modo === 'trola' ? puntos(p.puntos) : euros(premio) };
+  const vars = { apodo, premio: ['trola', 'quien'].includes(p.modo) ? puntos(p.puntos) : euros(premio) };
   const sin = clasico ? null : resultadoSinPremio(p, tema, n, record, esRecord);
 
   $('final-titulo').textContent = sin?.titulo ?? TITULOS[p.estado] ?? '';

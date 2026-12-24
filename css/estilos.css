@@ -31,6 +31,7 @@ body {
 }
 
 [hidden] { display: none !important; }
+.solo-lector { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 #app {
   max-width: 1100px;
@@ -193,6 +194,8 @@ button:focus-visible, input:focus-visible {
 .modo-supervivencia { background: #ffb3b0; }
 .modo-temas { background: #b9d0ff; }
 .modo-trola { background: #bdeec0; }
+.modo-quien { background: #dcc6ff; }
+.modo-antes { background: #ffcf9e; }
 .modo-icono { flex: 0 0 auto; font-size: 2rem; }
 .modo-texto { display: grid; gap: 2px; font-weight: 600; line-height: 1.3; }
 .modo-texto strong { font-family: var(--titulo); font-weight: 400; font-size: 1.4rem; letter-spacing: 1px; text-transform: uppercase; }
@@ -385,8 +388,35 @@ button:focus-visible, input:focus-visible {
 .trola-resultado.bien, .trola-resultado.mal { background: var(--blanco); border-color: var(--verde); }
 .trola-resultado.mal { border-color: var(--rojo); }
 /* Alto fijo del bocadillo: así los botones no se mueven con cada comentario. */
-#trola .bocadillo { min-height: 78px; }
-#btn-salir-trola { justify-self: start; }
+#trola .bocadillo, #quien .bocadillo, #antes .bocadillo { min-height: 78px; }
+.btn-salir { justify-self: start; }
+
+/* ---------- ¿Quién soy? ---------- */
+#quien-panel, #antes-panel { outline: none; }
+.pistas { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: pista; text-align: left; font-size: 1.05rem; }
+.pistas li { counter-increment: pista; display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 5px 10px; background: var(--blanco); color: var(--negro); border: 2px solid var(--negro); }
+.pistas li::before { content: counter(pista); flex: 0 0 auto; font-family: var(--titulo); color: var(--azul); }
+.pistas li.nueva { background: var(--amarillo); }
+.pistas li.tapada { background: transparent; color: var(--blanco); border: 2px dashed var(--blanco); }
+.pistas li.tapada::before { color: var(--blanco); }
+.pistas li.sobrante { background: #d9e3ff; }
+.btn-pista { width: 100%; min-height: 52px; }
+.btn-pista:disabled { opacity: 0.55; cursor: default; }
+#quien .respuestas { margin-top: 0; }
+#quien .trola-resultado { min-height: 54px; }
+
+/* ---------- ¿Qué fue antes? ---------- */
+.hechos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hecho { flex-direction: column; justify-content: space-between; min-height: 150px; text-align: center; }
+.hecho .texto { display: grid; place-items: center; flex: 1; }
+.hecho .ano { font-family: var(--titulo); font-weight: 400; font-size: 1.5rem; letter-spacing: 1px; }
+.titulo-linea { margin: 0 0 6px; font-family: var(--titulo); font-weight: 400; font-size: 1.3rem; letter-spacing: 1px; text-transform: uppercase; }
+#antes-linea-caja { min-width: 0; }
+.trola-cuerpo { grid-template-columns: minmax(0, 1fr); }
+.linea { position: relative; display: flex; gap: 10px; margin: 0; padding: 4px 4px 14px; list-style: none; overflow-x: auto; }
+.linea li { flex: 0 0 150px; display: grid; align-content: start; gap: 4px; padding: 8px 10px; background: var(--blanco); border: var(--borde); border-top: 8px solid var(--azul); font-size: 0.85rem; font-weight: 600; }
+.linea li strong { font-family: var(--titulo); font-weight: 400; font-size: 1.15rem; letter-spacing: 1px; }
+.linea li.nuevo { background: #d5f7de; border-top-color: var(--verde); }
 
 /* Modos sin premios: fuera la escalera, a una columna */
 .sin-premios .escalera, .sin-premios #btn-escalera { display: none; }
@@ -504,5 +534,10 @@ button:focus-visible, input:focus-visible {
   .cabecera { padding-right: 56px; }
   .btn-silencio.btn-voz { top: 66px; right: 10px; }
   #trola .bocadillo { min-height: 134px; }
+  #quien .bocadillo, #antes .bocadillo { min-height: 112px; }
+  .pistas { font-size: 0.95rem; line-height: 1.2; }
+  .hecho { padding: 10px 8px; font-size: 1rem; }
+  #quien .respuestas { grid-template-columns: 1fr 1fr; gap: 10px; }
+  #quien .respuesta { gap: 8px; padding: 8px; font-size: 0.95rem; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
   #afirmacion { min-height: 150px; }
 }
