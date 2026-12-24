@@ -1,6 +1,6 @@
 // Pantalla de pregunta: escalera, comodines, respuestas, suspense y revelación.
-import { TIEMPOS, PREMIOS, SEGUROS, NOMBRES_TEMA } from '../config.js';
-import { preguntaActual, elegirRespuesta, revelar, plantarse, premioEnJuego, cambiarPregunta } from '../partida.js';
+import { TIEMPOS, PREMIOS, SEGUROS, NOMBRES_TEMA, SUPERVIVENCIA } from '../config.js';
+import { preguntaActual, elegirRespuesta, revelar, plantarse, premioEnJuego, cambiarPregunta, nivelActual, aciertos } from '../partida.js';
 import { cincuenta, publico, llamada, preguntaDeCambio, comentarioLlamada } from '../comodines.js';
 import { momentoPregunta, crearFrasero } from '../frases.js';
 import { amigosActivos } from '../personajes.js';
@@ -34,13 +34,31 @@ function temblar() {
  */
 export function iniciarJuego(p, deps) {
   const { presentador, sonido, personajes, banco, rng, apodo, alTerminar } = deps;
-  const vars = () => ({ apodo, premio: euros(premioEnJuego(p)) });
-  const nivel = () => p.indice + 1;
+  const clasico = p.modo === 'clasico';
+  const vars = () => ({ apodo, premio: clasico ? euros(premioEnJuego(p)) : '' });
+  const nivel = () => nivelActual(p);
   let bloqueado = false;
   let primera = true;
   let consejo = null; // { amigo, respuesta, indice } de la llamada en la pregunta actual
 
+  function pintarMarcador() {
+    const n = p.indice + 1;
+    $('chip-pregunta').textContent = clasico ? `Pregunta ${n} · ${euros(premioEnJuego(p))}`
+      : p.modo === 'temas' ? `Pregunta ${n} de ${p.preguntas.length}` : `Pregunta ${n}`;
+    const vidas = $('chip-vidas');
+    vidas.hidden = p.vidas === null;
+    if (p.vidas !== null) {
+      vidas.textContent = '❤️'.repeat(p.vidas) + '🖤'.repeat(SUPERVIVENCIA.vidas - p.vidas);
+      vidas.setAttribute('aria-label', p.vidas === 1 ? 'Te queda 1 vida' : `Te quedan ${p.vidas} vidas`);
+    }
+    $('chip-aciertos').hidden = clasico;
+    $('chip-aciertos').textContent = `✅ ${aciertos(p)}`;
+    $('chip-aciertos').setAttribute('aria-label', `Aciertos: ${aciertos(p)}`);
+  }
+
   function pintarEscalera() {
+    $('juego').classList.toggle('sin-premios', !clasico);
+    if (!clasico) return;
     const items = PREMIOS.map((premio, i) => {
       const n = i + 1;
       const clases = [SEGUROS.includes(n) ? 'seguro' : '', i < p.indice ? 'superada' : '', i === p.indice ? 'actual' : ''].join(' ');
@@ -78,13 +96,21 @@ export function iniciarJuego(p, deps) {
   function pintarPlantarse() {
     const btn = $('btn-plantarse');
     btn.hidden = p.indice === 0 || p.estado !== 'jugando';
-    if (!btn.hidden) btn.textContent = `✋ Me planto con ${euros(PREMIOS[p.indice - 1])}`;
+    if (p.modo === 'temas') btn.hidden = true;
+    if (!btn.hidden) btn.textContent = clasico ? `✋ Me planto con ${euros(PREMIOS[p.indice - 1])}` : '✋ Lo dejo aquí';
+  }
+
+  /** Frase de Omar al salir una pregunta. */
+  function momentoAlPreguntar() {
+    if (primera) return { clasico: 'inicioPartida', supervivencia: 'inicioSupervivencia', temas: 'inicioTemas' }[p.modo];
+    if (clasico && nivel() === 15) return 'ultima';
+    return momentoPregunta(nivel());
   }
 
   function mostrarPregunta() {
     bloqueado = false;
     const q = preguntaActual(p);
-    $('chip-pregunta').textContent = `Pregunta ${nivel()} · ${euros(premioEnJuego(p))}`;
+    pintarMarcador();
     $('pregunta').innerHTML = '<span class="tema-pregunta"></span><span class="texto"></span>';
     $('pregunta').querySelector('.tema-pregunta').textContent = NOMBRES_TEMA[q.tema] ?? q.tema;
     $('pregunta').querySelector('.texto').textContent = q.pregunta;
@@ -95,7 +121,7 @@ export function iniciarJuego(p, deps) {
     pintarRespuestas();
     pintarPlantarse();
     presentador.expresion('neutral');
-    presentador.decir(primera ? 'inicioPartida' : nivel() === 15 ? 'ultima' : momentoPregunta(nivel()), vars());
+    presentador.decir(momentoAlPreguntar(), vars());
     primera = false;
     presentador.iniciarTardanza(vars());
   }
@@ -112,29 +138,32 @@ export function iniciarJuego(p, deps) {
     botones.forEach((b) => { b.disabled = true; });
     botones[i].classList.add('elegida');
     presentador.expresion('burlon');
-    presentador.decirTexto('¿Respuesta definitiva? Piénsalo bien, que aquí no hay segunda vuelta.');
+    presentador.decirTexto(p.modo === 'supervivencia'
+      ? '¿Respuesta definitiva? Mira que te juegas una vida.'
+      : '¿Respuesta definitiva? Piénsalo bien, que aquí no hay segunda vuelta.');
 
     const respondida = p.indice;
+    const q = preguntaActual(p);
     setTimeout(() => {
       const { correcta } = revelar(p);
-      const q = p.preguntas[p.estado === 'jugando' ? p.indice - 1 : p.indice];
       botones[q.correcta].classList.remove('elegida');
       botones[q.correcta].classList.add('correcta');
       if (correcta) {
         sonido?.efecto(p.estado === 'ganado' ? 'victoria' : 'acierto');
         lanzarOnomatopeya(ONOMATOPEYAS_BUENAS[Math.floor(rng() * ONOMATOPEYAS_BUENAS.length)]);
         presentador.expresion(p.estado === 'ganado' ? 'nomelocreo' : 'contento');
-        presentador.decir(p.estado === 'ganado' ? 'victoria' : 'acierto', vars());
+        presentador.decir(clasico && p.estado === 'ganado' ? 'victoria' : 'acierto', vars());
       } else {
         botones[i].classList.remove('elegida');
         botones[i].classList.add('incorrecta');
         sonido?.efecto('fallo');
         lanzarOnomatopeya(ONOMATOPEYAS_MALAS[Math.floor(rng() * ONOMATOPEYAS_MALAS.length)], true);
         temblar();
-        presentador.expresion(p.indice >= 13 ? 'nomelocreo' : 'sorprendido');
-        presentador.decir('fallo', vars());
+        presentador.expresion(clasico && p.indice >= 13 ? 'nomelocreo' : 'sorprendido');
+        presentador.decir(p.vidas === 1 ? 'ultimaVida' : p.vidas > 1 ? 'pierdeVida' : 'fallo', vars());
       }
       pintarComentarioAmigo(q.correcta, respondida);
+      if (!clasico) { const n = $('chip-pregunta').textContent; pintarMarcador(); $('chip-pregunta').textContent = n; }
       const cur = $('curiosidad');
       cur.hidden = !q.curiosidad;
       cur.textContent = q.curiosidad ?? '';
@@ -207,7 +236,10 @@ export function iniciarJuego(p, deps) {
 
   $('c-cambio').onclick = () => {
     if (bloqueado || p.estado !== 'jugando' || p.comodines.cambio) return;
-    const nueva = preguntaDeCambio(banco ?? [], preguntaActual(p), new Set(p.preguntas.map((q) => q.id)), rng);
+    // En supervivencia la lista incluye todo el banco: solo cuentan como usadas las que ya han salido.
+    const usadas = p.modo === 'supervivencia' ? p.preguntas.slice(0, p.indice + 1) : p.preguntas;
+    const posibles = p.modo === 'temas' ? banco.filter((q) => q.tema === preguntaActual(p).tema) : banco;
+    const nueva = preguntaDeCambio(posibles, preguntaActual(p), new Set(usadas.map((q) => q.id)), rng);
     if (!usarComodin('cambio') || !cambiarPregunta(p, nueva, rng)) return;
     sonido?.efecto('cambio');
     consejo = null;

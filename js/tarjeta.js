@@ -24,8 +24,18 @@ function textoContorno(ctx, texto, x, y, relleno, grosor = 10) {
   ctx.fillText(texto, x, y);
 }
 
+/** Textos de la tarjeta en el modo clásico. */
+export function textosClasico({ aciertos, premio, estado }) {
+  return {
+    grande: euros(premio),
+    malo: estado === 'fallado' && premio === 0,
+    resumen: estado === 'ganado' ? '¡15 de 15! ¡MILLONARIO!' : `${aciertos} de 15 acertadas`,
+    nota: estado === 'plantado' ? 'Se plantó a tiempo' : estado === 'fallado' ? 'Cayó con todo el equipo' : 'Leyenda absoluta',
+  };
+}
+
 /** Dibuja la tarjeta en `canvas` (lo redimensiona a 1080×1080). */
-export function dibujarTarjeta(canvas, { apodo, aciertos, premio, frase, estado }) {
+export function dibujarTarjeta(canvas, { apodo, frase, grande, malo = false, resumen, nota }) {
   const S = 1080;
   canvas.width = S;
   canvas.height = S;
@@ -76,15 +86,18 @@ export function dibujarTarjeta(canvas, { apodo, aciertos, premio, frase, estado 
   ctx.fillStyle = '#111';
   ctx.fillText(String(apodo).toUpperCase(), S / 2, 420);
 
-  ctx.font = `150px ${FUENTE}`;
-  textoContorno(ctx, euros(premio), S / 2, 560, estado === 'fallado' && premio === 0 ? '#e8262a' : '#12823a', 14);
+  // El texto grande encoge hasta caber en la viñeta
+  for (let px = 150; px >= 60; px -= 6) {
+    ctx.font = `${px}px ${FUENTE}`;
+    if (ctx.measureText(grande).width <= S - 300) break;
+  }
+  textoContorno(ctx, grande, S / 2, 560, malo ? '#e8262a' : '#12823a', 14);
 
   ctx.font = `48px ${FUENTE}`;
   ctx.fillStyle = '#111';
-  const resumen = estado === 'ganado' ? '¡15 de 15! ¡MILLONARIO!' : `${aciertos} de 15 acertadas`;
   ctx.fillText(resumen, S / 2, 690);
   ctx.font = '36px system-ui, sans-serif';
-  ctx.fillText(estado === 'plantado' ? 'Se plantó a tiempo' : estado === 'fallado' ? 'Cayó con todo el equipo' : 'Leyenda absoluta', S / 2, 760);
+  ctx.fillText(nota, S / 2, 760);
 
   // Bocadillo con la frase del presentador
   ctx.font = 'italic 40px system-ui, sans-serif';

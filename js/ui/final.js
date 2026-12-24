@@ -1,9 +1,10 @@
-// Pantalla final: premio, comparación con el reto, retar y compartir.
+// Pantalla final: resultado, récord o comparación con el reto, retar y compartir.
 import { aciertos as contarAciertos, premioFinal, premioPorResultado, compararResultados } from '../partida.js';
 import { enlaceReto, textoComparacion } from '../reto.js';
 import { momentoFinal } from '../frases.js';
-import { dibujarTarjeta, tarjetaComoBlob } from '../tarjeta.js';
+import { dibujarTarjeta, tarjetaComoBlob, textosClasico } from '../tarjeta.js';
 import { euros } from '../formato.js';
+import { NOMBRES_TEMA } from '../config.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -21,33 +22,58 @@ async function copiar(texto) {
   try { await navigator.clipboard.writeText(texto); return true; } catch { return false; }
 }
 
+/** Títulos y textos de la pantalla final en supervivencia y por temas. */
+function resultadoSinPremio(p, tema, n, record, esRecord) {
+  const cuantos = n === 1 ? '1 acierto' : `${n} aciertos`;
+  const marca = esRecord ? '🏆 ¡Nuevo récord!' : record > 0 ? `Tu récord: ${record}` : '¡A la próxima estrenas récord!';
+  if (p.modo === 'temas') {
+    const total = p.preguntas.length;
+    return {
+      titulo: NOMBRES_TEMA[tema], grande: `${n} de ${total}`, marca, bueno: n >= 7, momento: 'finalTemas',
+      resumen: NOMBRES_TEMA[tema], nota: n === total ? 'Pleno absoluto' : 'Modo por temas',
+      texto: `He acertado ${n} de ${total} en ${NOMBRES_TEMA[tema]} jugando a ¿Te Vas a Forrar? ¿Me superas?`,
+    };
+  }
+  return {
+    titulo: p.estado === 'plantado' ? 'Lo dejas aquí' : p.estado === 'ganado' ? '¡Has acabado con todas!' : '¡Sin vidas!',
+    grande: cuantos, marca, bueno: n >= 15, momento: 'finalSupervivencia',
+    resumen: 'Supervivencia', nota: `Llegó a la pregunta ${p.indice + 1}`,
+    texto: `He aguantado ${cuantos} en el modo supervivencia de ¿Te Vas a Forrar? ¿Me superas?`,
+  };
+}
+
 /**
- * deps: { apodo, reto (o null), presentador, almacen, sonido, alJugarOtra() }
+ * deps: { apodo, reto (o null), tema (o null), record, esRecord, presentador, sonido, alJugarOtra(), alMenu() }
  */
 export function mostrarFinal(p, deps) {
-  const { apodo, reto, presentador, sonido, alJugarOtra } = deps;
+  const { apodo, reto, tema, record, esRecord, presentador, sonido, alJugarOtra, alMenu } = deps;
+  const clasico = p.modo === 'clasico';
   const n = contarAciertos(p);
-  const premio = premioFinal(p);
+  const premio = clasico ? premioFinal(p) : 0;
   const vars = { apodo, premio: euros(premio) };
+  const sin = clasico ? null : resultadoSinPremio(p, tema, n, record, esRecord);
 
-  $('final-titulo').textContent = TITULOS[p.estado] ?? '';
-  $('final-premio').textContent = euros(premio);
+  $('final-titulo').textContent = sin?.titulo ?? TITULOS[p.estado] ?? '';
+  $('final-premio').textContent = sin?.grande ?? euros(premio);
+  $('btn-retar').hidden = !clasico;
   $('aviso-copiado').hidden = true;
 
   const comp = $('final-comparacion');
-  comp.hidden = !reto;
+  comp.hidden = !reto && !sin;
+  if (sin) comp.textContent = sin.marca;
   if (reto) {
     const suyo = { aciertos: reto.aciertos, premio: premioPorResultado(reto.aciertos, reto.estado) };
     const r = compararResultados({ aciertos: n, premio }, suyo);
     comp.textContent = textoComparacion(r, reto.apodo, reto.aciertos);
   }
 
-  const bueno = p.estado === 'ganado' || n >= 10;
+  const bueno = sin ? sin.bueno || esRecord : p.estado === 'ganado' || n >= 10;
   presentador.expresion(p.estado === 'ganado' ? 'nomelocreo' : bueno ? 'contento' : 'burlon');
-  const frase = presentador.decir(momentoFinal(p.estado, n), vars);
+  const frase = presentador.decir(sin ? (esRecord ? 'record' : sin.momento) : momentoFinal(p.estado, n), vars);
 
   const resultadoReto = { apodo, aciertos: n, estado: p.estado, semilla: p.semilla, ids: p.preguntas.map((q) => q.id) };
   const base = `${location.origin}${location.pathname}`;
+  const textoCompartir = sin?.texto;
   const textoReto = `He sacado ${euros(premio)} en ¿Te Vas a Forrar? con las mismas 15 preguntas. ¿Me superas?`;
 
   $('btn-retar').onclick = async () => {
@@ -62,12 +88,12 @@ export function mostrarFinal(p, deps) {
 
   $('btn-compartir').onclick = async () => {
     sonido?.efecto('clic');
-    const canvas = dibujarTarjeta(document.createElement('canvas'), { apodo, aciertos: n, premio, frase, estado: p.estado });
+    const canvas = dibujarTarjeta(document.createElement('canvas'), { apodo, frase, ...(sin ?? textosClasico({ aciertos: n, premio, estado: p.estado })) });
     const blob = await tarjetaComoBlob(canvas);
     if (!blob) { avisar('No he podido crear la imagen.'); return; }
     const archivo = new File([blob], 'te-vas-a-forrar.png', { type: 'image/png' });
     if (navigator.canShare?.({ files: [archivo] })) {
-      try { await navigator.share({ files: [archivo], text: textoReto }); return; } catch (e) { if (e?.name === 'AbortError') return; }
+      try { await navigator.share({ files: [archivo], text: textoCompartir ?? textoReto }); return; } catch (e) { if (e?.name === 'AbortError') return; }
     }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -80,4 +106,5 @@ export function mostrarFinal(p, deps) {
   };
 
   $('btn-otra').onclick = () => { sonido?.efecto('clic'); alJugarOtra(); };
+  $('btn-menu').onclick = () => { sonido?.efecto('clic'); alMenu(); };
 }

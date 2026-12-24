@@ -1,8 +1,16 @@
 # ¿Te Vas a Forrar?
 
-Concurso de preguntas gamberro para jugar desde el móvil o el ordenador: 15 preguntas, tres comodines, un presentador que se mete contigo y retos para picar a tus colegas con las mismas preguntas.
+Concurso de preguntas gamberro para jugar desde el móvil o el ordenador: tres modos, cuatro comodines, un presentador que se mete contigo y retos para picar a tus colegas con las mismas preguntas.
 
 Es una web estática (HTML, CSS y JavaScript sin frameworks): no necesita servidor propio ni base de datos.
+
+## Modos
+
+- **Clásico:** 15 preguntas con premios hasta el millón. Un fallo acaba la partida. Es el único modo que se puede mandar como reto.
+- **Supervivencia:** 3 vidas y preguntas cada vez más difíciles hasta perderlas todas. Guarda el récord de aciertos.
+- **Por temas:** 10 preguntas de un solo tema, de fácil a difícil. Fallar no acaba la partida. Guarda un récord por tema.
+
+Las vidas, el ritmo de subida y el reparto de dificultad se cambian en `js/config.js`. Los récords se guardan en el navegador de cada jugador.
 
 ## Jugar en local
 

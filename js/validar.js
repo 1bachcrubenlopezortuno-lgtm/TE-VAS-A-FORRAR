@@ -2,8 +2,10 @@
 import { TEMAS, TRAMOS, POR_TRAMO } from './config.js';
 
 export const MOMENTOS = ['inicioPartida', 'preguntaFacil', 'preguntaMedia', 'preguntaDificil', 'tardar', 'cincuenta',
-  'llamada', 'publico', 'cambio', 'acierto', 'fallo', 'plantarse', 'ultima', 'victoria', 'finalMalo', 'finalBueno'];
-const MINIMO_REDUCIDO = ['plantarse', 'ultima', 'victoria'];
+  'llamada', 'publico', 'cambio', 'acierto', 'fallo', 'plantarse', 'ultima', 'victoria', 'finalMalo', 'finalBueno',
+  'inicioSupervivencia', 'pierdeVida', 'ultimaVida', 'finalSupervivencia', 'inicioTemas', 'finalTemas', 'record'];
+const MINIMO_REDUCIDO = ['plantarse', 'ultima', 'victoria', 'inicioSupervivencia', 'pierdeVida', 'ultimaVida',
+  'finalSupervivencia', 'inicioTemas', 'finalTemas', 'record'];
 const NIVELES_TEMA = ['domina', 'defiende', 'niidea'];
 const TONOS = ['seguro', 'dudando', 'sinidea'];
 

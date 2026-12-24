@@ -3,7 +3,8 @@ import { crearRng, semillaNueva } from './aleatorio.js';
 import { crearAlmacen } from './almacen.js';
 import { crearFrasero } from './frases.js';
 import { crearPartida, aciertos, premioFinal, premioPorResultado } from './partida.js';
-import { seleccionarPreguntas, buscarPorIds } from './seleccion.js';
+import { TEMAS, NOMBRES_TEMA, ICONOS_TEMA } from './config.js';
+import { seleccionarPreguntas, seleccionarSupervivencia, seleccionarPorTema, buscarPorIds } from './seleccion.js';
 import { leerRetoDeHash, recortarApodo } from './reto.js';
 import { validarPreguntas, validarTramos, validarFrases, validarPersonajes } from './validar.js';
 import { euros } from './formato.js';
@@ -80,6 +81,34 @@ async function arrancar() {
 
   let reto = null;
 
+  function pintarRecords() {
+    const poner = (id, texto) => { $(id).hidden = !texto; $(id).textContent = texto ? `🏆 ${texto}` : ''; };
+    const mejor = almacen.leerMejor();
+    poner('mejor', mejor && `Tu mejor marca: ${euros(mejor.premio)} (${mejor.aciertos} de 15)`);
+    const sup = almacen.leerRecord('supervivencia');
+    poner('record-supervivencia', sup && `Tu récord: ${sup === 1 ? '1 acierto' : `${sup} aciertos`}`);
+    const jugados = TEMAS.filter((t) => almacen.leerRecord(`tema:${t}`) > 0).length;
+    poner('record-temas', jugados && `Temas con récord: ${jugados} de ${TEMAS.length}`);
+
+    $('lista-temas').replaceChildren(...TEMAS.map((t) => {
+      const b = document.createElement('button');
+      b.type = 'submit';
+      b.value = `tema:${t}`;
+      b.className = 'tema-btn';
+      const r = almacen.leerRecord(`tema:${t}`);
+      b.innerHTML = '<span class="tema-icono" aria-hidden="true"></span><strong></strong><span class="modo-record"></span>';
+      b.querySelector('.tema-icono').textContent = ICONOS_TEMA[t];
+      b.querySelector('strong').textContent = NOMBRES_TEMA[t];
+      b.querySelector('.modo-record').textContent = r ? `🏆 ${r} de 10` : 'Sin récord';
+      return b;
+    }));
+  }
+
+  function quitarReto() {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    reto = null;
+  }
+
   function prepararInicio() {
     reto = null;
     const aviso = $('aviso-reto');
@@ -95,24 +124,31 @@ async function arrancar() {
       }
       aviso.hidden = false;
     }
-    const mejor = almacen.leerMejor();
-    $('mejor').hidden = !mejor;
-    if (mejor) $('mejor').textContent = `Tu mejor marca: ${euros(mejor.premio)} (${mejor.aciertos} de 15)`;
+    pintarRecords();
+    $('menu-reto').hidden = !reto;
+    $('menu-modos').hidden = Boolean(reto);
+    $('menu-temas').hidden = true;
     $('apodo').value = almacen.leerApodo();
     presInicio.expresion(reto ? 'burlon' : 'neutral');
     presInicio.decirTexto(reto
       ? `Uy, uy… ${reto.apodo} dice que no le ganas. ¿Vas a dejar que se ría de ti?`
-      : '¡Bienvenido al concurso donde te vas a forrar… o no! ¿Cómo te llamas, artista?');
+      : '¡Bienvenido al concurso donde te vas a forrar… o no! Dime cómo te llamas y elige modo.');
     mostrar('inicio');
   }
 
-  function empezar(apodo) {
+  /** `eleccion`: 'clasico', 'supervivencia' o 'tema:<tema>'. Un reto se juega siempre en clásico. */
+  function empezar(apodo, eleccion) {
+    const tema = !reto && eleccion.startsWith('tema:') ? eleccion.slice(5) : null;
+    const modo = tema ? 'temas' : !reto && eleccion === 'supervivencia' ? 'supervivencia' : 'clasico';
     const semilla = reto ? reto.semilla : semillaNueva();
-    const preguntas = reto
-      ? buscarPorIds(banco, reto.ids)
-      : seleccionarPreguntas(banco, crearRng(semilla), almacen.leerVistas());
-    const p = crearPartida(preguntas, semilla);
-    almacen.anotarVistas(preguntas.map((q) => q.id));
+    const rng = crearRng(semilla);
+    const vistas = almacen.leerVistas();
+    const preguntas = reto ? buscarPorIds(banco, reto.ids)
+      : modo === 'supervivencia' ? seleccionarSupervivencia(banco, rng, vistas)
+        : modo === 'temas' ? seleccionarPorTema(banco, tema, rng, vistas)
+          : seleccionarPreguntas(banco, rng, vistas);
+    const p = crearPartida(preguntas, semilla, { modo });
+    if (modo !== 'supervivencia') almacen.anotarVistas(preguntas.map((q) => q.id));
     const retoJugado = reto;
     mostrar('juego');
     iniciarJuego(p, {
@@ -124,14 +160,18 @@ async function arrancar() {
       apodo,
       alTerminar(partida) {
         cerrarVineta();
-        almacen.guardarSiMejor({ aciertos: aciertos(partida), premio: premioFinal(partida) });
+        const n = aciertos(partida);
+        const clave = tema ? `tema:${tema}` : modo;
+        let esRecord = false;
+        if (modo === 'clasico') almacen.guardarSiMejor({ aciertos: n, premio: premioFinal(partida) });
+        else esRecord = almacen.guardarRecord(clave, n);
+        // En supervivencia la lista es todo el banco: solo se anotan las que han salido.
+        if (modo === 'supervivencia') almacen.anotarVistas(partida.preguntas.slice(0, partida.indice + 1).map((q) => q.id));
         mostrar('final');
         mostrarFinal(partida, {
-          apodo, reto: retoJugado, presentador: presFinal, sonido,
-          alJugarOtra() {
-            if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-            prepararInicio();
-          },
+          apodo, reto: retoJugado, tema, record: almacen.leerRecord(clave), esRecord, presentador: presFinal, sonido,
+          alJugarOtra() { quitarReto(); empezar(apodo, eleccion); },
+          alMenu() { quitarReto(); prepararInicio(); },
         });
       },
     });
@@ -142,7 +182,20 @@ async function arrancar() {
     const apodo = recortarApodo($('apodo').value.trim()) || 'Concursante';
     almacen.guardarApodo(apodo);
     sonido.efecto('clic');
-    empezar(apodo);
+    empezar(apodo, ev.submitter?.value || 'clasico');
+  };
+  $('btn-sin-reto').onclick = () => { sonido.efecto('clic'); quitarReto(); prepararInicio(); };
+  $('btn-temas').onclick = () => {
+    sonido.efecto('clic');
+    $('menu-modos').hidden = true;
+    $('menu-temas').hidden = false;
+    $('titulo-temas').focus({ preventScroll: true });
+  };
+  $('btn-volver-modos').onclick = () => {
+    sonido.efecto('clic');
+    $('menu-temas').hidden = true;
+    $('menu-modos').hidden = false;
+    $('btn-temas').focus({ preventScroll: true });
   };
 
   window.addEventListener('hashchange', () => { if ($('juego').hidden) prepararInicio(); });

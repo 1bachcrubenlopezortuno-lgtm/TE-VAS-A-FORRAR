@@ -53,7 +53,7 @@
     "Llama a quien quieras. Los cuidados y la amistad también son trabajo.",
     "Marca, marca. Y que no te salga el contestador, que la gente ya no coge el teléfono.",
     "A ver si tu colega sabe más que tú. Aquí creemos en lo colectivo.",
-    "¿A quién vas a llamar, a Iván? Pues ya puedes despedirte del millón.",
+    "¿A quién vas a llamar, a Iván? Pues ya puedes darla por perdida.",
     "Llama, llama. La inteligencia colectiva gana siempre al individualismo."
   ],
   "publico": [
@@ -121,5 +121,45 @@
     "Nada mal. Tienes más cabeza que todo un consejo de ministros de derechas.",
     "Muy bien jugado. Así se demuestra que la cultura es de todas y de todos.",
     "¡Enhorabuena! Ahora a picar a los amigos. Sobre todo a Iván."
+  ],
+  "inicioSupervivencia": [
+    "Tres vidas, {apodo}. Ni una más, que aquí no se heredan privilegios.",
+    "Supervivencia. Como llegar a fin de mes pagando un alquiler, pero con preguntas.",
+    "Esto no se acaba nunca, {apodo}. Como la lucha por los derechos sociales.",
+    "Tienes tres vidas. Adminístralas mejor que algunos los fondos públicos."
+  ],
+  "pierdeVida": [
+    "Una vida menos, {apodo}. Menos mal que aquí hay sanidad pública.",
+    "¡Ay! Has perdido una vida. Pide la baja, que es un derecho.",
+    "Fallo, y vida fuera. Levántate, que de las crisis se sale entre todos.",
+    "Eso ha sido un recorte en toda regla. Una vida menos."
+  ],
+  "ultimaVida": [
+    "Te queda una vida, {apodo}. Una. Como planeta: solo tenemos uno.",
+    "Última vida. Inshallah que te dure más que un contrato temporal.",
+    "Una vida y ya está. Ahora sí que hay que organizarse, {apodo}."
+  ],
+  "finalSupervivencia": [
+    "Se acabaron las vidas, {apodo}. Pero la lucha sigue.",
+    "Hasta aquí has llegado. Descansa, que el descanso también es un derecho.",
+    "Has aguantado más que muchos gobiernos. Vuelve cuando quieras, {apodo}.",
+    "Wallah que ha sido digno. Mañana, otra vez a las barricadas."
+  ],
+  "inicioTemas": [
+    "Diez preguntas del tema que has elegido, {apodo}. Aquí se decide en libertad.",
+    "Especialista, ¿eh? Yallah, a ver si es verdad o es postureo.",
+    "Has elegido tú el tema, así que luego no le eches la culpa a la inmigración.",
+    "Diez preguntas. Si fallas, seguimos: aquí creemos en la reinserción."
+  ],
+  "finalTemas": [
+    "Ya está, {apodo}. Lo importante es aprender, que la cultura nos hace libres.",
+    "Diez de diez en participación. Lo demás, míralo tú en el marcador.",
+    "Se acabó el examen. Y sin reválida, que segrega.",
+    "Terminado. Si te ha sabido a poco, la biblioteca pública es gratis."
+  ],
+  "record": [
+    "¡Mashallah, {apodo}! ¡Récord nuevo! Esto sí que es progreso.",
+    "¡Nuevo récord! Y sin explotar a nadie, que es como hay que conseguir las cosas.",
+    "¡Récord! Esto se celebra: día festivo para toda la plantilla."
   ]
 }

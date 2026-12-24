@@ -14,6 +14,12 @@ export const TRAMOS = [
 ];
 export const POR_TRAMO = 5;
 
+/** Modo supervivencia: vidas, preguntas antes de subir de nivel y nivel desde el que ya salen todas mezcladas. */
+export const SUPERVIVENCIA = { vidas: 3, porNivel: 2, tope: 13 };
+
+/** Modo por temas: cuántas preguntas salen de cada tramo (fáciles, medias y difíciles). */
+export const REPARTO_TEMA = [4, 3, 3];
+
 /** Tiempos en milisegundos. */
 export const TIEMPOS = { primeraTardanza: 15000, entreTardanzas: 15000, suspense: 1800 };
 
@@ -37,4 +43,9 @@ export const NOMBRES_TEMA = {
   comida: 'Comida',
   tele: 'Tele y famosos',
   bar: 'Cultura general de bar',
+};
+
+export const ICONOS_TEMA = {
+  historia: '🏛️', geografia: '🌍', ciencia: '🔬', matematicas: '🧮', lengua: '📚', arte: '🎨', musica: '🎵', cine: '🎬',
+  videojuegos: '🎮', futbol: '⚽', deportes: '🎾', internet: '📱', comida: '🥘', tele: '📺', bar: '🍻',
 };

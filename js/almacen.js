@@ -2,7 +2,7 @@
 // el juego sigue funcionando sin guardar nada.
 
 const P = 'tvaf:';
-const MAX_VISTAS = 300;
+const MAX_VISTAS = 600;
 
 function storagePorDefecto() {
   try { return globalThis.localStorage; } catch { return undefined; }
@@ -25,6 +25,18 @@ export function crearAlmacen(storage = storagePorDefecto()) {
       const actual = this.leerMejor();
       if (actual && actual.premio >= premio) return false;
       escribir('mejor', JSON.stringify({ aciertos, premio }));
+      return true;
+    },
+
+    /** Récords de aciertos de los modos nuevos. Claves: 'supervivencia' y 'tema:<tema>'. */
+    leerRecord(clave) {
+      const n = leerJson('records')?.[clave];
+      return Number.isInteger(n) && n > 0 ? n : 0;
+    },
+    guardarRecord(clave, n) {
+      if (n <= this.leerRecord(clave)) return false;
+      const todos = leerJson('records');
+      escribir('records', JSON.stringify({ ...(todos && typeof todos === 'object' ? todos : {}), [clave]: n }));
       return true;
     },
 
