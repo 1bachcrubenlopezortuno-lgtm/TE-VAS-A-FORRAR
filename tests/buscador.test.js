@@ -33,7 +33,7 @@ test('lo que se llama justo así sale antes', () => {
 test('resolver acepta el apellido si solo hay uno y pide elegir si hay varios', () => {
   assert.deepEqual(resolver('messi'), ['Leo Messi']);
   assert.deepEqual(resolver('EL NEWTON'), ['Isaac Newton']);
-  assert.deepEqual(resolver('L'), ['L']);
+  assert.deepEqual(resolver('L').sort(), ['L', 'Samuel L. Jackson']);
   assert.deepEqual(resolver('quevedo').sort(), ['Francisco de Quevedo', 'Leonardo Torres Quevedo', 'Quevedo']);
   assert.deepEqual(resolver('mess'), []);
   assert.deepEqual(resolver(''), []);
