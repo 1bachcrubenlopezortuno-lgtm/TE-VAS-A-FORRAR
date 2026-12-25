@@ -36,7 +36,11 @@
         "internet": "domina",
         "comida": "niidea",
         "tele": "niidea",
-        "bar": "niidea"
+        "bar": "niidea",
+        "motor": "niidea",
+        "moda": "niidea",
+        "animales": "domina",
+        "refranes": "niidea"
       },
       "frases": {
         "seguro": [
@@ -90,7 +94,11 @@
         "internet": "niidea",
         "comida": "niidea",
         "tele": "defiende",
-        "bar": "niidea"
+        "bar": "niidea",
+        "motor": "niidea",
+        "moda": "niidea",
+        "animales": "defiende",
+        "refranes": "niidea"
       },
       "frases": {
         "seguro": [
@@ -143,7 +151,11 @@
         "internet": "domina",
         "comida": "niidea",
         "tele": "niidea",
-        "bar": "niidea"
+        "bar": "niidea",
+        "motor": "defiende",
+        "moda": "niidea",
+        "animales": "niidea",
+        "refranes": "niidea"
       },
       "frases": {
         "seguro": [
@@ -196,7 +208,11 @@
         "internet": "niidea",
         "comida": "niidea",
         "tele": "defiende",
-        "bar": "niidea"
+        "bar": "niidea",
+        "motor": "niidea",
+        "moda": "niidea",
+        "animales": "defiende",
+        "refranes": "niidea"
       },
       "frases": {
         "seguro": [
@@ -249,7 +265,11 @@
         "internet": "defiende",
         "comida": "defiende",
         "tele": "defiende",
-        "bar": "defiende"
+        "bar": "defiende",
+        "motor": "defiende",
+        "moda": "defiende",
+        "animales": "domina",
+        "refranes": "defiende"
       },
       "frases": {
         "seguro": [
@@ -288,7 +308,9 @@
         "deportes": "domina",
         "videojuegos": "defiende",
         "comida": "defiende",
-        "bar": "defiende"
+        "bar": "defiende",
+        "motor": "defiende",
+        "refranes": "defiende"
       },
       "frases": {
         "seguro": [
@@ -315,7 +337,9 @@
         "historia": "domina",
         "arte": "domina",
         "cine": "defiende",
-        "geografia": "defiende"
+        "geografia": "defiende",
+        "moda": "defiende",
+        "refranes": "domina"
       },
       "frases": {
         "seguro": [
@@ -342,7 +366,10 @@
         "musica": "domina",
         "comida": "domina",
         "internet": "defiende",
-        "bar": "defiende"
+        "bar": "defiende",
+        "moda": "domina",
+        "animales": "defiende",
+        "refranes": "domina"
       },
       "frases": {
         "seguro": [

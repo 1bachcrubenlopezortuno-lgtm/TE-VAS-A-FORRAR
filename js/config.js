@@ -91,7 +91,7 @@ export const TIEMPOS = { primeraTardanza: 15000, entreTardanzas: 15000, suspense
 
 /** Identificadores de tema (los usan preguntas y personajes). */
 export const TEMAS = ['historia', 'geografia', 'ciencia', 'matematicas', 'lengua', 'arte', 'musica', 'cine',
-  'videojuegos', 'futbol', 'deportes', 'internet', 'comida', 'tele', 'bar'];
+  'videojuegos', 'futbol', 'deportes', 'internet', 'comida', 'tele', 'bar', 'motor', 'moda', 'animales', 'refranes'];
 
 export const NOMBRES_TEMA = {
   historia: 'Historia',
@@ -109,9 +109,14 @@ export const NOMBRES_TEMA = {
   comida: 'Comida',
   tele: 'Tele y famosos',
   bar: 'Cultura general de bar',
+  motor: 'Motor',
+  moda: 'Moda',
+  animales: 'Animales',
+  refranes: 'Refranes y dichos',
 };
 
 export const ICONOS_TEMA = {
   historia: '🏛️', geografia: '🌍', ciencia: '🔬', matematicas: '🧮', lengua: '📚', arte: '🎨', musica: '🎵', cine: '🎬',
   videojuegos: '🎮', futbol: '⚽', deportes: '🎾', internet: '📱', comida: '🥘', tele: '📺', bar: '🍻',
+  motor: '🚗', moda: '👗', animales: '🐾', refranes: '💬',
 };

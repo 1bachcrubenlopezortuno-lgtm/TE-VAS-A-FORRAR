@@ -45,7 +45,7 @@ test('config', () => {
   assert.equal(PREMIOS[14], 1000000);
   assert.deepEqual(PREMIOS, [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 250000, 500000, 1000000]);
   assert.deepEqual(SEGUROS, [5, 10]);
-  assert.equal(TEMAS.length, 15);
+  assert.equal(TEMAS.length, 19);
   for (const t of TEMAS) assert.ok(NOMBRES_TEMA[t], `falta nombre de ${t}`);
   assert.deepEqual(TIEMPOS, { primeraTardanza: 15000, entreTardanzas: 15000, suspense: 1800 });
 });

@@ -52,8 +52,8 @@ Están en `datos/preguntas.json`. Cada pregunta tiene esta forma:
 }
 ```
 
-- `id`: 3 letras del tema y 3 cifras (`his`, `geo`, `cie`, `mat`, `len`, `art`, `mus`, `cin`, `vid`, `fut`, `dep`, `int`, `com`, `tel`, `bar`). No se puede repetir, y **no cambies los ids existentes**: los enlaces de reto ya enviados los usan.
-- `tema`: uno de `historia`, `geografia`, `ciencia`, `matematicas`, `lengua`, `arte`, `musica`, `cine`, `videojuegos`, `futbol`, `deportes`, `internet`, `comida`, `tele`, `bar` (el «bar» es cultura general de barra).
+- `id`: 3 letras del tema y 3 cifras (`his`, `geo`, `cie`, `mat`, `len`, `art`, `mus`, `cin`, `vid`, `fut`, `dep`, `int`, `com`, `tel`, `bar`, `mot`, `mod`, `ani`, `ref`). No se puede repetir, y **no cambies los ids existentes**: los enlaces de reto ya enviados los usan.
+- `tema`: uno de `historia`, `geografia`, `ciencia`, `matematicas`, `lengua`, `arte`, `musica`, `cine`, `videojuegos`, `futbol`, `deportes`, `internet`, `comida`, `tele`, `bar`, `motor`, `moda`, `animales`, `refranes` (el «bar» es cultura general de barra).
 - `nivel`: de 1 (regalada) a 15 (para nota).
 - `correcta`: la posición de la buena dentro de `respuestas` (0, 1, 2 o 3). Da igual dónde la pongas: el juego baraja las respuestas.
 

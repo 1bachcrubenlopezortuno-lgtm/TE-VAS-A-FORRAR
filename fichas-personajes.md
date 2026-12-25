@@ -6,7 +6,7 @@ No hace falta rellenarlo todo: deja en blanco lo que no tengas claro y ya lo dec
 **Temas disponibles en el juego** (para los apartados de «domina» y «ni idea»):
 Historia · Geografía · Ciencia y naturaleza · Matemáticas · Lengua y literatura · Arte ·
 Música · Cine y series · Videojuegos · Fútbol · Otros deportes · Internet y redes ·
-Comida · Tele y famosos · Cultura general «de bar»
+Comida · Tele y famosos · Cultura general «de bar» · Motor · Moda · Animales · Refranes y dichos
 
 Si quieres algún tema que no esté en la lista, añádelo.
 
