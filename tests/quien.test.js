@@ -22,20 +22,6 @@ test('salen 10 personajes distintos, de grupos distintos y de famosos a difícil
   }
 });
 
-test('las 4 opciones son distintas, del mismo grupo, y una es la buena', () => {
-  const grupoDe = new Map(fichas.map((f) => [f.nombre, f.grupo]));
-  const posiciones = new Set();
-  for (let s = 0; s < 50; s++) {
-    for (const x of elegidos(s)) {
-      assert.equal(new Set(x.opciones).size, 4);
-      assert.equal(x.opciones[x.correcta], x.nombre);
-      assert.ok(x.opciones.every((o) => grupoDe.get(o) === x.grupo));
-      posiciones.add(x.correcta);
-    }
-  }
-  assert.equal(posiciones.size, 4);
-});
-
 test('evita los ya vistos y, si no queda otra, repite los que salieron hace más', () => {
   const vistas = new Set(elegidos(5).map((x) => x.id));
   assert.ok(elegidos(5, vistas).every((x) => !vistas.has(x.id)));
@@ -58,14 +44,21 @@ test('cada pista baja el valor y no hay más de 5', () => {
 test('acertar suma lo que vale en ese momento y fallar no suma nada', () => {
   const p = partida();
   pedirPista(p);
-  assert.deepEqual(responderQuien(p, personajeActual(p).correcta), { acierto: true, puntos: 400 });
-  assert.equal(responderQuien(p, 0), null, 'no se puede contestar dos veces');
+  assert.deepEqual(responderQuien(p, personajeActual(p).nombre), { acierto: true, puntos: 400 });
+  assert.equal(responderQuien(p, 'Nadie'), null, 'no se puede contestar dos veces');
   assert.equal(pedirPista(p), false, 'ni pedir pistas tras contestar');
   siguientePersonaje(p);
   assert.equal(p.pistas, 1);
-  assert.deepEqual(responderQuien(p, (personajeActual(p).correcta + 1) % 4), { acierto: false, puntos: 0 });
+  assert.deepEqual(responderQuien(p, 'Nadie'), { acierto: false, puntos: 0 });
   assert.equal(p.puntos, 400);
   assert.equal(p.acertadas, 1);
+});
+
+test('rendirse cuenta como fallo y deja pasar al siguiente', () => {
+  const p = partida();
+  assert.deepEqual(responderQuien(p, null), { acierto: false, puntos: 0 });
+  assert.equal(p.acertadas, 0);
+  assert.equal(siguientePersonaje(p), true);
 });
 
 test('no se avanza sin contestar y la partida acaba tras el décimo', () => {
@@ -74,7 +67,7 @@ test('no se avanza sin contestar y la partida acaba tras el décimo', () => {
   assert.equal(p.indice, 0);
   for (let i = 0; i < 10; i++) {
     assert.equal(p.estado, 'jugando');
-    responderQuien(p, personajeActual(p).correcta);
+    responderQuien(p, personajeActual(p).nombre);
     siguientePersonaje(p);
   }
   assert.equal(p.estado, 'terminado');

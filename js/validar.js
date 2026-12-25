@@ -64,7 +64,7 @@ export function validarAfirmaciones(arr, banco) {
   return errores;
 }
 
-/** Fichas de «¿Quién soy?»: cada grupo necesita al menos 4 personajes para poder sacar las 4 opciones. */
+/** Fichas de «¿Quién soy?»: cada grupo necesita al menos 4 personajes para que las partidas varíen. */
 export function validarFichas(datos) {
   if (!Array.isArray(datos?.grupos) || !Array.isArray(datos?.fichas)) return ['personajes-quien.json debe tener «grupos» y «fichas»'];
   const errores = [];

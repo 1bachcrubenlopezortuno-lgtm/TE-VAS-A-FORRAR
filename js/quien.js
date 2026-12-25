@@ -8,10 +8,7 @@ function porFrescura(lista, rng, vistas) {
   return barajar(lista, rng).sort((a, b) => (orden.get(a.id) ?? -1) - (orden.get(b.id) ?? -1));
 }
 
-/**
- * Elige los personajes de una partida, de los más famosos a los menos, cada uno de un grupo distinto.
- * Las 3 opciones falsas salen del mismo grupo para que se parezcan a la buena.
- */
+/** Elige los personajes de una partida, de los más famosos a los menos, cada uno de un grupo distinto. */
 export function seleccionarPersonajes(fichas, rng, vistas = new Set(), reparto = QUIEN.reparto) {
   const grupos = new Set();
   return reparto.flatMap((cuantos, i) => {
@@ -23,10 +20,6 @@ export function seleccionarPersonajes(fichas, rng, vistas = new Set(), reparto =
       elegidos.push(f);
     }
     return elegidos;
-  }).map((f) => {
-    const falsas = barajar(fichas.filter((x) => x.grupo === f.grupo && x.id !== f.id), rng).slice(0, 3);
-    const opciones = barajar([f, ...falsas], rng).map((x) => x.nombre);
-    return { ...f, opciones, correcta: opciones.indexOf(f.nombre) };
   });
 }
 
@@ -50,11 +43,11 @@ export function pedirPista(p) {
   return true;
 }
 
-/** Contesta con la opción `i`. Devuelve { acierto, puntos } o null si ya se había contestado. */
-export function responderQuien(p, i) {
+/** Contesta con un nombre, o con `null` para rendirse. Devuelve { acierto, puntos } o null si ya se había contestado. */
+export function responderQuien(p, nombre) {
   if (p.respondida || p.estado !== 'jugando') return null;
   p.respondida = true;
-  const acierto = i === personajeActual(p).correcta;
+  const acierto = nombre === personajeActual(p).nombre;
   const puntos = acierto ? valorActual(p) : 0;
   p.puntos += puntos;
   if (acierto) p.acertadas++;

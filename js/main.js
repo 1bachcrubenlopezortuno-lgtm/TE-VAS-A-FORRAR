@@ -162,7 +162,7 @@ async function arrancar() {
     },
     quien: {
       crear: (semilla) => crearPartidaQuien(seleccionarPersonajes(fichas.fichas, crearRng(semilla), almacen.leerVistas('quien')), semilla),
-      iniciar: iniciarQuien, presentador: presQuien, vistas: 'quien', resultado: (p) => p.puntos,
+      iniciar: (p, deps) => iniciarQuien(p, { ...deps, nombres: fichas.fichas.map((f) => f.nombre) }), presentador: presQuien, vistas: 'quien', resultado: (p) => p.puntos,
     },
     antes: {
       crear: (semilla) => crearPartidaAntes(hechos.hechos, crearRng(semilla), semilla, almacen.leerVistas('antes')),

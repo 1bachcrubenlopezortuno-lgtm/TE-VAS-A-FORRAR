@@ -402,7 +402,16 @@ button:focus-visible, input:focus-visible {
 .pistas li.sobrante { background: #d9e3ff; }
 .btn-pista { width: 100%; min-height: 52px; }
 .btn-pista:disabled { opacity: 0.55; cursor: default; }
-#quien .respuestas { margin-top: 0; }
+.quien-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+/* Margen para que, con el teclado del móvil abierto, se vean las últimas pistas encima y las sugerencias debajo. */
+.quien-form input { width: 100%; min-height: 54px; padding: 10px 14px; font: inherit; font-size: 1.1rem; font-weight: 700; background: var(--blanco); color: var(--negro); border: var(--borde); border-radius: 0; box-shadow: var(--sombra-peque); scroll-margin-top: 130px; }
+.sugerencias { grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; background: var(--blanco); border: var(--borde); }
+.sugerencias li { display: flex; align-items: center; min-height: 44px; padding: 8px 14px; font-weight: 700; overflow-wrap: anywhere; cursor: pointer; }
+.sugerencias li + li { border-top: 2px solid var(--negro); }
+.sugerencias li:hover, .sugerencias li[aria-selected="true"] { background: var(--amarillo); }
+.quien-pega { grid-column: 1 / -1; margin: 0; font-weight: 700; }
+.quien-pega:empty { display: none; }
+#btn-rendirse { justify-self: start; }
 #quien .trola-resultado { min-height: 54px; }
 
 /* ---------- ¿Qué fue antes? ---------- */
@@ -537,7 +546,5 @@ button:focus-visible, input:focus-visible {
   #quien .bocadillo, #antes .bocadillo { min-height: 112px; }
   .pistas { font-size: 0.95rem; line-height: 1.2; }
   .hecho { padding: 10px 8px; font-size: 1rem; }
-  #quien .respuestas { grid-template-columns: 1fr 1fr; gap: 10px; }
-  #quien .respuesta { gap: 8px; padding: 8px; font-size: 0.95rem; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
   #afirmacion { min-height: 150px; }
 }

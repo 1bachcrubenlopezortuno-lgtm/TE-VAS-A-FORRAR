@@ -10,7 +10,7 @@ Es una web estática (HTML, CSS y JavaScript sin frameworks): no necesita servid
 - **Supervivencia:** 3 vidas y preguntas cada vez más difíciles hasta perderlas todas. Guarda el récord de aciertos.
 - **Por temas:** 10 preguntas de un solo tema, de fácil a difícil. Fallar no acaba la partida. Guarda un récord por tema.
 - **¿Verdad o trola?:** 20 afirmaciones contra el reloj, mitad verdad y mitad mentira. Cada acierto seguido vale más, hasta x5. Guarda el récord de puntos. En ordenador se puede jugar con las teclas V y T.
-- **¿Quién soy?:** 10 personajes con 5 pistas cada uno, de difícil a fácil, y 4 nombres para elegir. Con una pista se ganan 500 puntos; con las cinco, 100. Guarda el récord de puntos. Teclas: 1-4 para responder y P para otra pista.
+- **¿Quién soy?:** 10 personajes con 5 pistas cada uno, de difícil a fácil. El nombre se escribe a mano y debajo salen hasta 5 posibles respuestas; vale con el apellido y no importan las tildes. Solo hay un intento, pero un nombre que no existe o que no queda claro no lo gasta. Con una pista se ganan 500 puntos; con las cinco, 100. Guarda el récord de puntos. Teclas: flechas para moverse por la lista e Intro para responder.
 - **¿Qué fue antes?:** dos hechos históricos y hay que decir cuál pasó primero. Los acertados van a la línea del tiempo y cada vez están más juntos. 3 vidas y 40 rondas como mucho. Guarda el récord de aciertos. Teclas: 1 y 2.
 
 Las vidas, el ritmo de subida y el reparto de dificultad se cambian en `js/config.js`. Los récords se guardan en el navegador de cada jugador.
@@ -62,7 +62,7 @@ Están en `datos/afirmaciones.json`, una por línea, y cada una sale de una preg
 
 ## Personajes de «¿Quién soy?»
 
-Están en `datos/personajes-quien.json`: `{"id": "ciencia-01", "grupo": "ciencia", "nivel": 1, "nombre": "…", "pistas": [5 pistas, de difícil a fácil]}`. Los otros tres nombres salen del mismo grupo, así que las pistas no pueden valer para nadie más de ese grupo. Las pistas van en primera persona, sin punto final y sin decir el nombre.
+Están en `datos/personajes-quien.json`: `{"id": "ciencia-01", "grupo": "ciencia", "nivel": 1, "nombre": "…", "pistas": [5 pistas, de difícil a fácil]}`. Como la respuesta se escribe a mano, entre las cinco pistas tiene que quedar claro quién es, sin que valgan para nadie más. Las pistas van en primera persona, sin punto final y sin decir el nombre.
 
 ## Hechos de «¿Qué fue antes?»
 
