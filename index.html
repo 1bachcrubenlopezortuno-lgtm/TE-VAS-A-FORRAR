@@ -46,6 +46,10 @@
             <span class="modo-icono" aria-hidden="true">🎯</span>
             <span class="modo-texto"><strong>Por temas</strong><span>Elige tema y responde 10 preguntas solo de eso.</span><span id="record-temas" class="modo-record" hidden></span></span>
           </button>
+          <button class="modo modo-duelo" type="submit" value="duelo">
+            <span class="modo-icono" aria-hidden="true">⚔️</span>
+            <span class="modo-texto"><strong>Duelo 1 contra 1</strong><span>Dos jugadores y un móvil. Todos los modos, por turnos.</span></span>
+          </button>
           <button class="modo modo-trola" type="submit" value="trola">
             <span class="modo-icono" aria-hidden="true">🤥</span>
             <span class="modo-texto"><strong>¿Verdad o trola?</strong><span>Omar suelta algo y tú dices si cuela. A toda velocidad.</span><span id="record-trola" class="modo-record" hidden></span></span>
@@ -179,6 +183,88 @@
           <ol id="antes-linea" class="linea" tabindex="0" aria-labelledby="titulo-linea"></ol>
         </div>
         <button id="btn-salir-antes" class="btn btn-secundario btn-salir" type="button">🏠 Salir</button>
+      </div>
+    </section>
+
+    <!-- DUELO -->
+    <section id="duelo" class="pantalla" aria-label="Duelo 1 contra 1" hidden>
+      <header class="cabecera">
+        <span class="chip-logo">Duelo</span>
+        <span id="duelo-ronda" class="chip"></span>
+      </header>
+      <div class="trola-cuerpo">
+        <div id="duelo-marcador" class="duelo-marcador" hidden>
+          <div id="duelo-chip-0" class="duelo-chip" role="img"><span class="nombre"></span><strong></strong></div>
+          <span aria-hidden="true">VS</span>
+          <div id="duelo-chip-1" class="duelo-chip" role="img"><span class="nombre"></span><strong></strong></div>
+        </div>
+        <div class="presentador presentador-juego" id="presentador-duelo"></div>
+
+        <form id="duelo-preparar" class="tarjeta form-inicio duelo-preparar" autocomplete="off">
+          <fieldset class="duelo-jugador">
+            <legend>Jugador 1</legend>
+            <label for="duelo-nombre-0">Nombre</label>
+            <input id="duelo-nombre-0" maxlength="20" placeholder="Jugador 1">
+            <label for="duelo-edad-0">Edad</label>
+            <select id="duelo-edad-0"></select>
+          </fieldset>
+          <fieldset class="duelo-jugador">
+            <legend>Jugador 2</legend>
+            <label for="duelo-nombre-1">Nombre</label>
+            <input id="duelo-nombre-1" maxlength="20" placeholder="Jugador 2">
+            <label for="duelo-edad-1">Edad</label>
+            <select id="duelo-edad-1"></select>
+          </fieldset>
+          <label for="duelo-eleccion">¿A qué jugáis?</label>
+          <select id="duelo-eleccion"></select>
+          <button class="btn btn-grande" type="submit">⚔️ ¡A por ello!</button>
+        </form>
+
+        <div id="duelo-pase" class="tarjeta duelo-pase" tabindex="-1" hidden>
+          <p id="duelo-anterior" class="duelo-anterior"></p>
+          <h2 id="duelo-modo" class="titulo-temas"></h2>
+          <p id="duelo-reglas"></p>
+          <p id="duelo-toca" class="duelo-toca"></p>
+          <div id="duelo-temas" class="duelo-temas" role="group" aria-labelledby="duelo-toca" hidden></div>
+          <button id="btn-turno" class="btn btn-grande" type="button"></button>
+        </div>
+
+        <div id="duelo-prueba" class="trola-cuerpo duelo-prueba" hidden>
+          <div id="duelo-reloj" class="trola-reloj" aria-hidden="true"><span></span></div>
+          <div class="pregunta" id="duelo-panel" tabindex="-1">
+            <span id="duelo-tema" class="tema-pregunta"></span>
+            <span id="duelo-pregunta" class="texto" aria-live="polite"></span>
+            <ol id="duelo-pistas" class="pistas" hidden></ol>
+          </div>
+          <div id="duelo-opciones" role="group" aria-label="Respuestas"></div>
+          <button id="btn-pista-duelo" class="btn btn-pista" type="button" hidden></button>
+          <form id="duelo-form" class="quien-form" autocomplete="off" hidden>
+            <label for="duelo-texto" class="solo-lector">Escribe quién soy</label>
+            <input id="duelo-texto" type="text" maxlength="60" placeholder="Escribe quién soy…" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="send" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="duelo-sugerencias">
+            <button class="btn" type="submit">Responder</button>
+            <ul id="duelo-sugerencias" class="sugerencias" role="listbox" aria-label="Posibles respuestas" hidden></ul>
+            <p id="duelo-pega" class="quien-pega" role="status"></p>
+            <button id="btn-rendirse-duelo" class="btn btn-secundario" type="button">🏳️ No lo sé</button>
+          </form>
+          <p id="duelo-resultado" class="trola-resultado" role="status"></p>
+          <p id="duelo-curiosidad" class="curiosidad" hidden></p>
+          <p id="duelo-aviso" class="solo-lector" role="status"></p>
+          <button id="btn-siguiente-duelo" class="btn btn-grande" type="button" hidden></button>
+        </div>
+
+        <div id="duelo-final" class="trola-cuerpo" tabindex="-1" hidden>
+          <div class="tarjeta resultado">
+            <p id="duelo-ganador" class="final-titulo"></p>
+            <p id="duelo-tanteo" class="final-premio"></p>
+            <p id="duelo-nota" class="final-comparacion" hidden>Empate a puntos, decidido en la muerte súbita.</p>
+            <table id="duelo-tabla" class="duelo-tabla"><thead><tr></tr></thead><tbody></tbody></table>
+          </div>
+          <div class="acciones-final">
+            <button id="btn-revancha" class="btn btn-grande" type="button">⚔️ Revancha</button>
+            <button id="btn-otro-duelo" class="btn btn-secundario" type="button">🔁 Otro duelo</button>
+          </div>
+        </div>
+        <button id="btn-salir-duelo" class="btn btn-secundario btn-salir" type="button">🏠 Salir</button>
       </div>
     </section>
 

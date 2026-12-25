@@ -265,5 +265,29 @@
     "Hasta aquí tu línea del tiempo, {apodo}. La historia la seguimos escribiendo entre todos.",
     "Se acabó. Y recuerda: ningún derecho cayó del cielo.",
     "Bonita línea del tiempo. Las ocho horas de trabajo también tienen fecha, ¿eh?"
+  ],
+  "inicioDuelo": [
+    "Uno contra uno. Yo prefiero la cooperación, {apodo}, pero venga, que gane quien más haya ido a la biblioteca.",
+    "Un duelo sin armas, como tiene que ser. Aquí solo se dispara cultura.",
+    "Dos personas, las mismas oportunidades y los mismos puntos. Ojalá todo fuera así."
+  ],
+  "paseDuelo": [
+    "Suelta el móvil, que compartir es la base de todo. Te toca, {apodo}.",
+    "Turno de {apodo}. Rotación de tareas, como en una buena cooperativa.",
+    "Venga, {apodo}, demuestra lo que hace la escuela pública.",
+    "Ahora {apodo}. Sin mirar chuletas, que eso es competencia desleal.",
+    "Te toca, {apodo}. Tranquilidad: el tiempo de descanso también es un derecho.",
+    "{apodo}, al estrado. Tienes la palabra, como en toda buena asamblea."
+  ],
+  "desempateDuelo": [
+    "¡Empate! Para mí esto es la igualdad perfecta, pero me hacen desempatar. {apodo}, te toca.",
+    "Muerte súbita, {apodo}. Qué nombre más violento; yo lo llamaría consenso acelerado.",
+    "Seguimos igual. Si esto fuera el reparto de la riqueza, ya habríamos acabado. Venga, {apodo}."
+  ],
+  "finalDuelo": [
+    "¡Mashallah, {apodo}! Ganas tú. Ahora, a redistribuir los puntos.",
+    "Gana {apodo}. Y quien pierde también merece una renta digna.",
+    "¡Victoria de {apodo}! Dadle las gracias a la educación pública, los dos.",
+    "{apodo} gana el duelo. La revancha es un derecho, que conste."
   ]
 }

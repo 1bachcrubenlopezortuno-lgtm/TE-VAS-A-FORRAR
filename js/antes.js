@@ -7,8 +7,11 @@ export function etapaDe(ronda) {
   return ANTES.etapas.find((e) => ronda <= e.hasta);
 }
 
-/** Busca dos hechos sin usar que cumplan la etapa. Si no hay, afloja el nivel y luego la separación. */
-function buscarPareja(p) {
+/**
+ * Busca dos hechos sin usar que cumplan la etapa. Si no hay, afloja el nivel y luego la separación.
+ * De `p` usa { ronda, hechos, usados, vistas, rng }.
+ */
+export function buscarPareja(p) {
   const { nivel, min, max } = etapaDe(p.ronda);
   const libres = barajar(p.hechos.filter((h) => !p.usados.has(h.id)), p.rng);
   const orden = [...libres.filter((h) => !p.vistas.has(h.id)), ...libres.filter((h) => p.vistas.has(h.id))];

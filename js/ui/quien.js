@@ -3,6 +3,7 @@ import { personajeActual, valorActual, pedirPista, responderQuien, siguientePers
 import { crearBuscador } from '../buscador.js';
 import { QUIEN } from '../config.js';
 import { puntos as conPuntos } from '../formato.js';
+import { crearCuadroNombre, conRaton as hayRaton } from './cuadro-nombre.js';
 import { lanzarOnomatopeya } from './juego.js';
 
 const $ = (id) => document.getElementById(id);
@@ -11,13 +12,11 @@ const $ = (id) => document.getElementById(id);
 export function iniciarQuien(p, deps) {
   const { nombres, presentador, hablar, sonido, apodo, alTerminar, alSalir } = deps;
   const vars = { apodo };
-  const buscador = crearBuscador(nombres);
   const cuadro = $('quien-texto');
-  const lista = $('quien-sugerencias');
-  // En pantallas táctiles no se enfoca solo: el teclado taparía las pistas.
-  const conRaton = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  let sugeridos = [];
-  let marcada = -1;
+  const conRaton = hayRaton();
+  const { limpiar } = crearCuadroNombre({
+    form: $('quien-form'), cuadro, lista: $('quien-sugerencias'), pega: $('quien-pega'), buscador: crearBuscador(nombres), alElegir: contestar,
+  });
 
   function pintarMarcador() {
     $('quien-numero').textContent = `${p.indice + 1} de ${p.preguntas.length}`;
@@ -51,9 +50,7 @@ export function iniciarQuien(p, deps) {
     $('quien-resultado').className = 'trola-resultado';
     $('btn-pista').hidden = false;
     $('btn-siguiente-quien').hidden = true;
-    cuadro.value = '';
-    pintarSugerencias([]);
-    $('quien-pega').textContent = '';
+    limpiar();
     $('quien-form').hidden = false;
     presentador.expresion('neutral');
     sonido?.tension(x.nivel - 1);
@@ -74,7 +71,6 @@ export function iniciarQuien(p, deps) {
     const r = responderQuien(p, nombre);
     if (!r) return;
     hablar?.callar();
-    pintarSugerencias([]);
     $('quien-form').hidden = true;
     sonido?.efecto(r.acierto ? 'acierto' : 'fallo');
     lanzarOnomatopeya(r.acierto ? `+${r.puntos}` : nombre ? '¡NO SOY!' : '¡OTRA VEZ SERÁ!', !r.acierto);
@@ -107,50 +103,6 @@ export function iniciarQuien(p, deps) {
     (conRaton ? cuadro : $('quien-panel')).focus({ preventScroll: true });
   }
 
-  function marcar(i) {
-    marcada = i;
-    [...lista.children].forEach((li, j) => li.setAttribute('aria-selected', String(j === i)));
-    if (i >= 0) cuadro.setAttribute('aria-activedescendant', lista.children[i].id);
-    else cuadro.removeAttribute('aria-activedescendant');
-  }
-
-  function pintarSugerencias(cuales) {
-    sugeridos = cuales;
-    lista.replaceChildren(...cuales.map((nombre, i) => {
-      const li = document.createElement('li');
-      li.id = `quien-sugerencia-${i}`;
-      li.setAttribute('role', 'option');
-      li.textContent = nombre;
-      li.onclick = () => contestar(nombre);
-      return li;
-    }));
-    lista.hidden = !cuales.length;
-    if (cuales.length && conRaton) lista.scrollIntoView({ block: 'nearest' });
-    cuadro.setAttribute('aria-expanded', String(cuales.length > 0));
-    marcar(-1);
-  }
-
-  /** Si lo escrito no deja claro un nombre, avisa y no gasta el intento. */
-  function responder() {
-    if (marcada >= 0) { contestar(sugeridos[marcada]); return; }
-    const posibles = buscador.resolver(cuadro.value);
-    if (posibles.length === 1) { contestar(posibles[0]); return; }
-    pintarSugerencias(buscador.sugerir(cuadro.value));
-    $('quien-pega').textContent = !cuadro.value.trim() ? 'Escribe un nombre.'
-      : posibles.length ? 'Hay varios que se llaman así: elige uno de la lista o escribe algo más.'
-        : sugeridos.length ? '¿Es alguno de estos? Elige uno o sigue escribiendo.'
-          : 'Ese nombre no está en el juego. Prueba con otro: no pierdes el intento.';
-    cuadro.focus({ preventScroll: true });
-  }
-
-  function teclaCuadro(ev) {
-    if (ev.key === 'Escape') pintarSugerencias([]);
-    if (!sugeridos.length || !['ArrowDown', 'ArrowUp'].includes(ev.key)) return;
-    ev.preventDefault();
-    const n = sugeridos.length;
-    marcar(ev.key === 'ArrowDown' ? (marcada + 1) % n : (marcada <= 0 ? n : marcada) - 1);
-  }
-
   function cerrar() {
     $('quien-aviso').textContent = '';
     sonido?.musica(false);
@@ -164,10 +116,6 @@ export function iniciarQuien(p, deps) {
     if (!si) $('btn-siguiente-quien').hidden = true;
   }
 
-  cuadro.oninput = () => { $('quien-pega').textContent = ''; pintarSugerencias(buscador.sugerir(cuadro.value)); };
-  cuadro.onkeydown = teclaCuadro;
-  cuadro.onfocus = () => { if (!conRaton) setTimeout(() => cuadro.scrollIntoView({ block: 'start' }), 300); };
-  $('quien-form').onsubmit = (ev) => { ev.preventDefault(); responder(); };
   $('btn-rendirse').onclick = () => contestar(null);
   $('btn-pista').onclick = () => { otraPista(); if (conRaton) cuadro.focus({ preventScroll: true }); };
   $('btn-siguiente-quien').onclick = siguiente;

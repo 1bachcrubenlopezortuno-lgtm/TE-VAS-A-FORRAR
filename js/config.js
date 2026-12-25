@@ -56,6 +56,26 @@ export const ANTES = {
 };
 
 /**
+ * Duelo 1 contra 1. `rondas`: cuántas se juegan si se elige un solo modo (la mezcla lleva una de cada).
+ * Todos los modos dan como mucho 600 puntos por turno, para que ninguno pese más que otro.
+ * `niveles`: de qué nivel es cada pregunta; `reparto`: afirmaciones de cada tramo; `rondasAntes`: con qué etapa
+ * de ANTES se saca cada pareja; `fin`: un fallo acaba el turno.
+ */
+export const DUELO = {
+  rondas: 3,
+  temas: 3,
+  modos: {
+    clasico: { nombre: 'Clásico', icono: '💰', niveles: [[1, 5], [6, 10], [11, 15]], puntos: [100, 200, 300], reglas: '3 preguntas: 100, 200 y 300 puntos.' },
+    supervivencia: { nombre: 'Supervivencia', icono: '❤️', niveles: [[1, 2], [3, 4], [5, 7], [8, 10], [11, 12], [13, 15]], puntos: [100, 100, 100, 100, 100, 100], fin: true, reglas: 'Hasta 6 preguntas, cada vez más difíciles, a 100 puntos. Al primer fallo se acaba tu turno.' },
+    temas: { nombre: 'Por temas', icono: '🎯', niveles: [[1, 5], [6, 10], [11, 15]], puntos: [100, 200, 300], reglas: '3 preguntas del tema que te ha tocado: 100, 200 y 300 puntos.' },
+    trola: { nombre: '¿Verdad o trola?', icono: '🤥', reparto: [2, 2, 2], puntos: [100, 100, 100, 100, 100, 100], reglas: '6 afirmaciones contra el reloj, a 100 puntos cada una.' },
+    quien: { nombre: '¿Quién soy?', icono: '🕵️', niveles: [1, 2], puntos: [300, 240, 180, 120, 60], reglas: '2 personajes. Con una pista ganas 300 puntos; con las cinco, 60. Solo hay un intento.' },
+    antes: { nombre: '¿Qué fue antes?', icono: '📅', rondasAntes: [1, 5, 10], puntos: [100, 200, 300], reglas: '3 parejas de hechos: 100, 200 y 300 puntos. Toca el que pasó primero.' },
+  },
+  desempate: { nombre: 'Muerte súbita', icono: '⚡', niveles: [[6, 10]], puntos: [1], reglas: 'Una pregunta para cada uno. Si uno acierta y el otro falla, se acabó.' },
+};
+
+/**
  * Edades que se pueden elegir al empezar. En los datos, el campo opcional `edad` limita a quién le sale algo:
  * «-49» (hasta 49 años), «30-» (desde 30), «30-49»… Sin ese campo, sale a todo el mundo.
  */

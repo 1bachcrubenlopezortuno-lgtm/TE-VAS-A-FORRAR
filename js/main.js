@@ -22,6 +22,7 @@ import { iniciarJuego } from './ui/juego.js';
 import { iniciarTrola } from './ui/trola.js';
 import { iniciarQuien } from './ui/quien.js';
 import { iniciarAntes } from './ui/antes.js';
+import { iniciarDuelo } from './ui/duelo.js';
 import { mostrarFinal } from './ui/final.js';
 
 const $ = (id) => document.getElementById(id);
@@ -66,6 +67,7 @@ async function arrancar() {
   const presTrola = crearPresentador($('presentador-trola'), personajes, frasero);
   const presQuien = crearPresentador($('presentador-quien'), personajes, frasero);
   const presAntes = crearPresentador($('presentador-antes'), personajes, frasero);
+  const presDuelo = crearPresentador($('presentador-duelo'), personajes, frasero);
   const presFinal = crearPresentador($('presentador-final'), personajes, frasero, hablar);
   precargar(personajes);
   prepararVinetas();
@@ -213,6 +215,18 @@ async function arrancar() {
     });
   }
 
+  /** Duelo en el mismo dispositivo: cada jugador lleva su nombre y su edad, y no guarda récords. */
+  function empezarDuelo(apodo) {
+    mostrar('duelo');
+    iniciarDuelo({
+      presentador: presDuelo, hablar, sonido, apodo, edad, rng: crearRng(semillaNueva()),
+      datos: { banco, afirmaciones, fichas: fichas.fichas, hechos: hechos.hechos },
+      leerVistas: () => ({ preguntas: almacen.leerVistas(), quien: almacen.leerVistas('quien'), antes: almacen.leerVistas('antes') }),
+      alVer: (tipo, ids) => almacen.anotarVistas(ids, tipo === 'preguntas' ? undefined : tipo),
+      alSalir: prepararInicio,
+    });
+  }
+
   /** `eleccion`: 'clasico', 'supervivencia' o 'tema:<tema>'. Un reto se juega siempre en clásico. */
   function empezar(apodo, eleccion) {
     const tema = !reto && eleccion.startsWith('tema:') ? eleccion.slice(5) : null;
@@ -261,7 +275,8 @@ async function arrancar() {
     almacen.guardarApodo(apodo);
     sonido.efecto('clic');
     const eleccion = ev.submitter?.value || 'clasico';
-    if (Object.hasOwn(MODOS_PROPIOS, eleccion) && !reto) empezarModoPropio(eleccion, apodo);
+    if (eleccion === 'duelo' && !reto) empezarDuelo(apodo);
+    else if (Object.hasOwn(MODOS_PROPIOS, eleccion) && !reto) empezarModoPropio(eleccion, apodo);
     else empezar(apodo, eleccion);
   };
   $('btn-sin-reto').onclick = () => { sonido.efecto('clic'); quitarReto(); prepararInicio(); };
@@ -278,7 +293,7 @@ async function arrancar() {
     $('btn-temas').focus({ preventScroll: true });
   };
 
-  window.addEventListener('hashchange', () => { if (['juego', 'trola', 'quien', 'antes'].every((id) => $(id).hidden)) prepararInicio(); });
+  window.addEventListener('hashchange', () => { if (['juego', 'trola', 'quien', 'antes', 'duelo'].every((id) => $(id).hidden)) prepararInicio(); });
   prepararInicio();
 }
 

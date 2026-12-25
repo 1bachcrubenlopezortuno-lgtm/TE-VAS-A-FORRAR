@@ -1,5 +1,5 @@
 // Cambia de pantalla.
-const IDS = ['inicio', 'juego', 'trola', 'quien', 'antes', 'final'];
+const IDS = ['inicio', 'juego', 'trola', 'quien', 'antes', 'duelo', 'final'];
 
 export function mostrar(id) {
   for (const p of IDS) document.getElementById(p).hidden = p !== id;

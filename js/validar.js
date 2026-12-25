@@ -7,10 +7,11 @@ export const MOMENTOS = ['inicioPartida', 'preguntaFacil', 'preguntaMedia', 'pre
   'inicioSupervivencia', 'pierdeVida', 'ultimaVida', 'finalSupervivencia', 'inicioTemas', 'finalTemas', 'record',
   'inicioTrola', 'trolaAcierto', 'trolaRacha', 'trolaPicaste', 'trolaDesconfiado', 'trolaTiempo', 'finalTrola',
   'inicioQuien', 'quienPrimera', 'quienAcierto', 'quienFallo', 'finalQuien',
-  'inicioAntes', 'antesAcierto', 'antesFallo', 'finalAntes'];
+  'inicioAntes', 'antesAcierto', 'antesFallo', 'finalAntes',
+  'inicioDuelo', 'paseDuelo', 'desempateDuelo', 'finalDuelo'];
 const MINIMO_REDUCIDO = ['plantarse', 'ultima', 'victoria', 'inicioSupervivencia', 'pierdeVida', 'ultimaVida',
   'finalSupervivencia', 'inicioTemas', 'finalTemas', 'record', 'inicioTrola', 'trolaRacha', 'trolaTiempo', 'finalTrola',
-  'inicioQuien', 'quienPrimera', 'finalQuien', 'inicioAntes', 'finalAntes'];
+  'inicioQuien', 'quienPrimera', 'finalQuien', 'inicioAntes', 'finalAntes', 'inicioDuelo', 'desempateDuelo', 'finalDuelo'];
 const NIVELES_TEMA = ['domina', 'defiende', 'niidea'];
 const TONOS = ['seguro', 'dudando', 'sinidea'];
 
