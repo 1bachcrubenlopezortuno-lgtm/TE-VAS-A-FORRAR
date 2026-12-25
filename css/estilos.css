@@ -178,6 +178,14 @@ button:focus-visible, input:focus-visible {
   box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.15);
   min-height: 48px;
 }
+.edades { border: 0; margin: 0; padding: 0; min-width: 0; }
+.edades legend { font-weight: 800; font-size: 1.1rem; padding: 0; margin-bottom: 8px; }
+.lista-edades { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.form-inicio .lista-edades label { position: relative; font-size: 1rem; cursor: pointer; }
+.form-inicio .lista-edades input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.lista-edades span { display: grid; place-items: center; min-height: 44px; padding: 4px 8px; text-align: center; background: #fff; border: var(--borde); }
+.lista-edades input:checked + span { background: var(--negro); color: #fff; }
+.lista-edades input:focus-visible + span { outline: 3px solid var(--azul); outline-offset: 2px; }
 .modos { display: grid; gap: 12px; }
 .modo, .tema-btn {
   font: inherit;

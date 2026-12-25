@@ -1,6 +1,8 @@
 // Guardado local en el navegador. Si localStorage no está disponible (modo privado, cuota llena…),
 // el juego sigue funcionando sin guardar nada.
 
+import { edadValida } from './edad.js';
+
 const P = 'tvaf:';
 const MAX_VISTAS = 2000;
 
@@ -16,6 +18,9 @@ export function crearAlmacen(storage = storagePorDefecto()) {
   return {
     leerApodo: () => leer('apodo') ?? '',
     guardarApodo: (s) => escribir('apodo', s),
+
+    leerEdad: () => edadValida(leer('edad')),
+    guardarEdad: (id) => escribir('edad', id),
 
     leerMejor() {
       const m = leerJson('mejor');

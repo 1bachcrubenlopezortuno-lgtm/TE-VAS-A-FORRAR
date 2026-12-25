@@ -55,6 +55,17 @@ export const ANTES = {
   ],
 };
 
+/**
+ * Edades que se pueden elegir al empezar. En los datos, el campo opcional `edad` limita a quién le sale algo:
+ * «-49» (hasta 49 años), «30-» (desde 30), «30-49»… Sin ese campo, sale a todo el mundo.
+ */
+export const EDADES = [
+  { id: 'todas', nombre: 'Todas' },
+  { id: 'joven', nombre: 'Menos de 30', desde: 0, hasta: 29 },
+  { id: 'media', nombre: 'De 30 a 49', desde: 30, hasta: 49 },
+  { id: 'mayor', nombre: '50 o más', desde: 50, hasta: Infinity },
+];
+
 /** Tiempos en milisegundos. */
 export const TIEMPOS = { primeraTardanza: 15000, entreTardanzas: 15000, suspense: 1800 };
 

@@ -1,5 +1,6 @@
 // Comprueba que los datos editados a mano están bien. Devuelve errores legibles (vacío = todo bien).
 import { TEMAS, TRAMOS, POR_TRAMO, QUIEN } from './config.js';
+import { rangoValido } from './edad.js';
 
 export const MOMENTOS = ['inicioPartida', 'preguntaFacil', 'preguntaMedia', 'preguntaDificil', 'tardar', 'cincuenta',
   'llamada', 'publico', 'cambio', 'acierto', 'fallo', 'plantarse', 'ultima', 'victoria', 'finalMalo', 'finalBueno',
@@ -14,6 +15,7 @@ const NIVELES_TEMA = ['domina', 'defiende', 'niidea'];
 const TONOS = ['seguro', 'dudando', 'sinidea'];
 
 const textoValido = (s) => typeof s === 'string' && s.trim().length > 0;
+const errorEdad = (x, d) => (x?.edad === undefined || rangoValido(x.edad) ? [] : [`${d}: «edad» debe ser -29, -49, 30-, 50- o 30-49`]);
 
 export function validarPreguntas(arr) {
   const errores = [];
@@ -24,6 +26,7 @@ export function validarPreguntas(arr) {
     if (typeof q?.id !== 'string' || !/^[a-z]{3}\d{3}$/.test(q.id)) errores.push(`${d}: id con formato incorrecto (3 letras + 3 cifras, p. ej. geo001)`);
     else if (vistos.has(q.id)) errores.push(`${d}: id repetido`);
     else vistos.add(q.id);
+    errores.push(...errorEdad(q, d));
     if (!TEMAS.includes(q?.tema)) errores.push(`${d}: tema desconocido «${q?.tema}»`);
     if (!Number.isInteger(q?.nivel) || q.nivel < 1 || q.nivel > 15) errores.push(`${d}: el nivel debe ser un entero de 1 a 15`);
     if (!textoValido(q?.pregunta)) errores.push(`${d}: falta el texto de la pregunta`);
@@ -79,6 +82,7 @@ export function validarFichas(datos) {
     nombres.add(f?.nombre);
     if (cuenta.has(f?.grupo)) cuenta.set(f.grupo, cuenta.get(f.grupo) + 1);
     else errores.push(`${d}: grupo desconocido «${f?.grupo}»`);
+    errores.push(...errorEdad(f, d));
     if (![1, 2, 3].includes(f?.nivel)) errores.push(`${d}: el nivel debe ser 1, 2 o 3`);
     if (!Array.isArray(f?.pistas) || f.pistas.length !== QUIEN.puntos.length || !f.pistas.every(textoValido)) errores.push(`${d}: debe tener ${QUIEN.puntos.length} pistas`);
   });
@@ -97,6 +101,7 @@ export function validarHechos(datos) {
     if (!textoValido(h?.id) || ids.has(h.id)) errores.push(`${d}: id vacío o repetido`);
     ids.add(h?.id);
     if (!Number.isInteger(h?.y) || h.y === 0) errores.push(`${d}: «y» debe ser un año`);
+    errores.push(...errorEdad(h, d));
     if (![1, 2, 3].includes(h?.n)) errores.push(`${d}: el nivel debe ser 1, 2 o 3`);
     if (!textoValido(h?.t) || textos.has(h.t)) errores.push(`${d}: texto vacío o repetido`);
     textos.add(h?.t);

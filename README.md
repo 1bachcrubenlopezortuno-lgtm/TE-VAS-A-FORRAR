@@ -68,6 +68,10 @@ Están en `datos/personajes-quien.json`: `{"id": "ciencia-01", "grupo": "ciencia
 
 Están en `datos/hechos.json`, uno por línea: `{"id": "he001", "y": 1492, "n": 1, "t": "Colón llega a América"}`. `y` es el año (negativo si es antes de Cristo), `n` la dificultad (1 a 3) y `aprox: true` marca las fechas aproximadas. El texto no puede llevar el año.
 
+## Filtro de edad
+
+Al empezar se elige edad (todas, menos de 30, de 30 a 49, 50 o más) y vale para todos los modos. Las preguntas, los personajes y los hechos pueden llevar al final un campo `"edad"` que limita a quién le salen: `"-49"` (a los de 50 o más no), `"30-"` (a los de menos de 30 no), `"30-49"`, `"50-"` o `"-29"`. Sin ese campo salen a todo el mundo. Las afirmaciones de «¿Verdad o trola?» usan la edad de su pregunta. Los retos llevan las mismas preguntas para los dos, sin filtro.
+
 ### Meter muchas preguntas de golpe
 
 Para meter muchas de golpe puedes escribirlas en un `.txt`, una por línea:

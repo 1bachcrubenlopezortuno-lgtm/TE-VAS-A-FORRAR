@@ -3,7 +3,8 @@ import { crearRng, semillaNueva } from './aleatorio.js';
 import { crearAlmacen } from './almacen.js';
 import { crearFrasero } from './frases.js';
 import { crearPartida, aciertos, premioFinal, premioPorResultado } from './partida.js';
-import { TEMAS, NOMBRES_TEMA, ICONOS_TEMA } from './config.js';
+import { TEMAS, NOMBRES_TEMA, ICONOS_TEMA, EDADES } from './config.js';
+import { filtrarPorEdad, edadValida } from './edad.js';
 import { seleccionarPreguntas, seleccionarSupervivencia, seleccionarPorTema, buscarPorIds } from './seleccion.js';
 import { leerRetoDeHash, recortarApodo } from './reto.js';
 import { seleccionarAfirmaciones, crearPartidaTrola } from './trola.js';
@@ -91,6 +92,24 @@ async function arrancar() {
   btnVoz.onclick = () => { voz.activar(!voz.activa()); pintarVoz(); };
   pintarVoz();
 
+  // Edad de quien juega: decide qué sale en todos los modos.
+  let edad = almacen.leerEdad();
+  const porId = new Map(banco.map((q) => [q.id, q]));
+  const deEdad = (lista) => filtrarPorEdad(lista, edad);
+  $('lista-edades').replaceChildren(...EDADES.map(({ id, nombre }) => {
+    const l = document.createElement('label');
+    const r = document.createElement('input');
+    r.type = 'radio';
+    r.name = 'edad';
+    r.value = id;
+    r.checked = id === edad;
+    r.onchange = () => { edad = edadValida(r.value); almacen.guardarEdad(edad); sonido.efecto('clic'); };
+    const s = document.createElement('span');
+    s.textContent = nombre;
+    l.append(r, s);
+    return l;
+  }));
+
   let reto = null;
 
   function pintarRecords() {
@@ -143,6 +162,7 @@ async function arrancar() {
       aviso.hidden = false;
     }
     pintarRecords();
+    $('elegir-edad').hidden = Boolean(reto);
     $('menu-reto').hidden = !reto;
     $('menu-modos').hidden = Boolean(reto);
     $('menu-temas').hidden = true;
@@ -157,15 +177,15 @@ async function arrancar() {
   /** Modos con pantalla y datos propios: cómo se crea la partida, qué pantalla la lleva y dónde se apunta lo visto. */
   const MODOS_PROPIOS = {
     trola: {
-      crear: (semilla) => crearPartidaTrola(seleccionarAfirmaciones(afirmaciones, banco, crearRng(semilla), almacen.leerVistas()), semilla),
+      crear: (semilla) => crearPartidaTrola(seleccionarAfirmaciones(filtrarPorEdad(afirmaciones, edad, (a) => porId.get(a.id)), banco, crearRng(semilla), almacen.leerVistas()), semilla),
       iniciar: iniciarTrola, presentador: presTrola, vistas: undefined, resultado: (p) => p.puntos,
     },
     quien: {
-      crear: (semilla) => crearPartidaQuien(seleccionarPersonajes(fichas.fichas, crearRng(semilla), almacen.leerVistas('quien')), semilla),
+      crear: (semilla) => crearPartidaQuien(seleccionarPersonajes(deEdad(fichas.fichas), crearRng(semilla), almacen.leerVistas('quien')), semilla),
       iniciar: (p, deps) => iniciarQuien(p, { ...deps, nombres: fichas.fichas.map((f) => f.nombre) }), presentador: presQuien, vistas: 'quien', resultado: (p) => p.puntos,
     },
     antes: {
-      crear: (semilla) => crearPartidaAntes(hechos.hechos, crearRng(semilla), semilla, almacen.leerVistas('antes')),
+      crear: (semilla) => crearPartidaAntes(deEdad(hechos.hechos), crearRng(semilla), semilla, almacen.leerVistas('antes')),
       iniciar: iniciarAntes, presentador: presAntes, vistas: 'antes', resultado: (p) => p.acertadas,
     },
   };
@@ -200,10 +220,11 @@ async function arrancar() {
     const semilla = reto ? reto.semilla : semillaNueva();
     const rng = crearRng(semilla);
     const vistas = almacen.leerVistas();
+    const bancoEdad = deEdad(banco);
     const preguntas = reto ? buscarPorIds(banco, reto.ids)
-      : modo === 'supervivencia' ? seleccionarSupervivencia(banco, rng, vistas)
-        : modo === 'temas' ? seleccionarPorTema(banco, tema, rng, vistas)
-          : seleccionarPreguntas(banco, rng, vistas);
+      : modo === 'supervivencia' ? seleccionarSupervivencia(bancoEdad, rng, vistas)
+        : modo === 'temas' ? seleccionarPorTema(bancoEdad, tema, rng, vistas)
+          : seleccionarPreguntas(bancoEdad, rng, vistas);
     const p = crearPartida(preguntas, semilla, { modo });
     if (modo !== 'supervivencia') almacen.anotarVistas(preguntas.map((q) => q.id));
     const retoJugado = reto;
@@ -212,7 +233,7 @@ async function arrancar() {
       presentador: presJuego,
       sonido,
       personajes,
-      banco,
+      banco: reto ? banco : bancoEdad,
       rng: crearRng(semillaNueva()),
       apodo,
       alTerminar(partida) {
@@ -222,7 +243,7 @@ async function arrancar() {
         let esRecord = false;
         if (modo === 'clasico') almacen.guardarSiMejor({ aciertos: n, premio: premioFinal(partida) });
         else esRecord = almacen.guardarRecord(clave, n);
-        // En supervivencia la lista es todo el banco: solo se anotan las que han salido.
+        // En supervivencia la lista es todo el banco de su edad: solo se anotan las que han salido.
         if (modo === 'supervivencia') almacen.anotarVistas(partida.preguntas.slice(0, partida.indice + 1).map((q) => q.id));
         mostrar('final');
         mostrarFinal(partida, {
